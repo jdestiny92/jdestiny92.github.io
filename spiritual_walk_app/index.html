@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Church in Edison - Spiritual Walk App</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Pinyin generator for the Chinese Name field (exposes window.pinyinPro) -->
+    <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.18.2/dist/index.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FBF9F5',
+                        stoneBg: '#F3F0EA',
+                        charcoal: '#2C2A29',
+                        olive: '#4A5D4E',
+                        terracotta: '#A65D37',
+                        gold: '#D4A373'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FBF9F5;
+            color: #2C2A29;
+        }
+        h1, h2, h3, .serif-font {
+            font-family: 'Lora', serif;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Header -->
+    <header class="bg-stoneBg border-b border-stone-200 sticky top-0 z-50 px-4 py-3 flex justify-between items-center shadow-sm">
+        <div class="flex items-center space-x-3">
+            <span class="text-2xl">⛪</span>
+            <div>
+                <h1 class="text-lg font-bold serif-font text-charcoal">The Church in Edison</h1>
+                <p class="text-xs text-stone-600" data-i18n="appTagline">Spiritual Walk App</p>
+            </div>
+        </div>
+        <!-- Sound toggle: pauses / resumes the background music -->
+        <div>
+            <button id="soundToggle" onclick="toggleMusic()" aria-label="Pause music" title="Pause music" class="text-2xl leading-none p-1.5 rounded-lg hover:bg-stone-200 transition">🔊</button>
+        </div>
+    </header>
+
+    <!-- Main App Container -->
+    <div class="flex-1 flex flex-col md:flex-row max-w-7xl w-full mx-auto">
+
+        <!-- Sidebar Navigation (Desktop / Laptop) -->
+        <aside class="hidden md:flex flex-col w-64 bg-stoneBg border-r border-stone-200 p-6 space-y-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-500 mb-2" id="navCategoryLabel" data-i18n="navMyJourney">My Spiritual Journey</p>
+            <button onclick="switchTab('home')" class="nav-btn w-full text-left px-4 py-2.5 rounded-lg font-medium transition flex items-center space-x-3 bg-olive text-white" data-tab="home">
+                <span>🏠</span> <span data-i18n="navHome">Home</span>
+            </button>
+            <button onclick="switchTab('journal')" class="nav-btn w-full text-left px-4 py-2.5 rounded-lg font-medium transition flex items-center space-x-3 text-charcoal hover:bg-stone-200" data-tab="journal">
+                <span>📖</span> <span data-i18n="navJournal">Faith Journal</span>
+            </button>
+            <button onclick="switchTab('goals')" class="nav-btn w-full text-left px-4 py-2.5 rounded-lg font-medium transition flex items-center space-x-3 text-charcoal hover:bg-stone-200" data-tab="goals">
+                <span>📈</span> <span data-i18n="navGoals">Spiritual Goals</span>
+            </button>
+            <button onclick="switchTab('prayers')" class="nav-btn w-full text-left px-4 py-2.5 rounded-lg font-medium transition flex items-center space-x-3 text-charcoal hover:bg-stone-200" data-tab="prayers">
+                <span>🙏</span> <span data-i18n="navPrayers">Prayer Burdens</span>
+            </button>
+            <button onclick="switchTab('christian-life')" class="nav-btn w-full text-left px-4 py-2.5 rounded-lg font-medium transition flex items-center space-x-3 text-charcoal hover:bg-stone-200" data-tab="christian-life">
+                <span>🛤️</span> <span data-i18n="navLife">My Christian Life</span>
+            </button>
+            <button onclick="switchTab('profile')" class="nav-btn w-full text-left px-4 py-2.5 rounded-lg font-medium transition flex items-center space-x-3 text-charcoal hover:bg-stone-200" data-tab="profile">
+                <span>👤</span> <span data-i18n="navProfile">Profile</span>
+            </button>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 p-4 md:p-8 pb-24 md:pb-8 overflow-y-auto max-w-4xl">
+
+            <!-- VIEW: HOME -->
+            <div id="tab-home" class="space-y-8 tab-content">
+                <!-- Daily Verse Banner -->
+                <div class="bg-gradient-to-r from-olive to-emerald-800 text-white p-6 rounded-2xl shadow-md">
+                    <span class="text-xs uppercase bg-white bg-opacity-20 px-2.5 py-1 rounded-full font-semibold" data-i18n="dailyEncouragement">Daily Encouragement</span>
+                    <h2 class="text-xl md:text-2xl serif-font mt-3 italic" data-i18n="verseText">"Thy word is a lamp unto my feet, and a light unto my path."</h2>
+                    <p class="text-sm mt-2 text-stone-200" data-i18n="verseRef">— Psalm 119:105</p>
+                </div>
+
+                <!-- Welcome Message -->
+                <div class="text-xl md:text-2xl serif-font font-bold text-charcoal" style="text-align: center;">
+                    <i id="homeWelcome"></i> 🙏
+                </div>
+
+                <!-- Accomplishments to Celebrate -->
+                <div class="space-y-3">
+                    <div>
+                        <h3 class="text-xl serif-font font-bold text-charcoal" data-i18n="accomplishments">🎉 Accomplishments to Celebrate</h3>
+                        <p class="text-xs text-stone-600" data-i18n="accompSub">Look back on how the Lord has been leading your steps.</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <!-- Journal Entries Card -->
+                        <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm flex flex-col justify-between">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-sm font-bold text-charcoal" data-i18n="cardJournal">Journal Entries Posted</span>
+                                <span class="text-lg">📖</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-stone-100 text-center">
+                                <div class="bg-stone-50 p-2 rounded-lg">
+                                    <p class="text-2xl font-bold text-olive" id="statJournalLifetime">0</p>
+                                    <p class="text-[10px] uppercase font-semibold text-stone-500" data-i18n="lifetime">Lifetime</p>
+                                </div>
+                                <div class="bg-stone-50 p-2 rounded-lg">
+                                    <p class="text-2xl font-bold text-terracotta" id="statJournalYTD">0</p>
+                                    <p class="text-[10px] uppercase font-semibold text-stone-500" data-i18n="ytd">Year to Date</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Milestones Achieved Card -->
+                        <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm flex flex-col justify-between">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-sm font-bold text-charcoal" data-i18n="cardGoals">Goals Achieved</span>
+                                <span class="text-lg">📈</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-stone-100 text-center">
+                                <div class="bg-stone-50 p-2 rounded-lg">
+                                    <p class="text-2xl font-bold text-olive" id="statMilestoneLifetime">0</p>
+                                    <p class="text-[10px] uppercase font-semibold text-stone-500" data-i18n="lifetime">Lifetime</p>
+                                </div>
+                                <div class="bg-stone-50 p-2 rounded-lg">
+                                    <p class="text-2xl font-bold text-terracotta" id="statMilestoneYTD">0</p>
+                                    <p class="text-[10px] uppercase font-semibold text-stone-500" data-i18n="ytd">Year to Date</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Prayer Burdens Answered Card -->
+                        <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm flex flex-col justify-between">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-sm font-bold text-charcoal" data-i18n="cardPrayers">Prayers Answered</span>
+                                <span class="text-lg">🙏</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-stone-100 text-center">
+                                <div class="bg-stone-50 p-2 rounded-lg">
+                                    <p class="text-2xl font-bold text-olive" id="statPrayerLifetime">0</p>
+                                    <p class="text-[10px] uppercase font-semibold text-stone-500" data-i18n="lifetime">Lifetime</p>
+                                </div>
+                                <div class="bg-stone-50 p-2 rounded-lg">
+                                    <p class="text-2xl font-bold text-terracotta" id="statPrayerYTD">0</p>
+                                    <p class="text-[10px] uppercase font-semibold text-stone-500" data-i18n="ytd">Year to Date</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Church Events Section on Home Page -->
+                <div class="space-y-3">
+                    <div>
+                        <h3 class="text-xl serif-font font-bold text-charcoal" data-i18n="eventsTitle">📅 The Church in Edison Events</h3>
+                        <p class="text-xs text-stone-600" data-i18n="eventsSub">Upcoming gatherings and community fellowships.</p>
+                    </div>
+                    <div id="eventsList" class="space-y-3">
+                        <!-- Dynamic Events -->
+                    </div>
+                </div>
+
+                <!-- View another member's shared journey -->
+                <div class="flex justify-center">
+                    <button onclick="openSaintModal()" class="text-sm bg-stone-800 text-white px-4 py-2 rounded-lg font-medium hover:bg-opacity-90 transition shadow" data-i18n="saintBtn">View a Saint's Journey</button>
+                </div>
+            </div>
+
+            <!-- VIEW: FAITH JOURNAL -->
+            <div id="tab-journal" class="space-y-6 tab-content hidden">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl serif-font font-bold" data-i18n="navJournal">Faith Journal</h2>
+                        <p class="text-sm text-stone-600" data-i18n="journalSub">Private reflections on your daily walk with the Lord.</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button onclick="openSharingModal('journals')" class="sharing-btn text-xs font-semibold text-charcoal bg-white border border-stone-300 hover:border-olive px-3 py-1.5 rounded-lg shadow-sm transition max-w-[16rem] truncate"><span class="text-stone-500 font-normal" data-i18n="sharingWith">Sharing With:</span> <span id="sharingSummary-journals"></span></button>
+                        <button onclick="openModal('journalModal')" class="bg-olive text-white text-sm font-semibold px-4 py-2 rounded-lg shadow hover:bg-opacity-90 transition" data-i18n="newEntry">+ New Entry</button>
+                    </div>
+                </div>
+                <div id="journalsTopicFilter"class="flex flex-wrap items-center gap-2"></div>
+                <div id="journalList" class="space-y-4">
+                    <!-- Dynamic Journal Items injected here -->
+                </div>
+            </div>
+
+            <!-- VIEW: SPIRITUAL GOALS -->
+            <div id="tab-goals" class="space-y-6 tab-content hidden">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl serif-font font-bold" data-i18n="navGoals">Spiritual Goals</h2>
+                        <p class="text-sm text-stone-600" data-i18n="goalsSub">Your step-by-step spiritual milestones and habits at The Church in Edison.</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button onclick="openSharingModal('milestones')" class="sharing-btn text-xs font-semibold text-charcoal bg-white border border-stone-300 hover:border-olive px-3 py-1.5 rounded-lg shadow-sm transition max-w-[16rem] truncate"><span class="text-stone-500 font-normal" data-i18n="sharingWith">Sharing With:</span> <span id="sharingSummary-milestones"></span></button>
+                        <button onclick="openModal('goalModal')" class="bg-olive text-white text-sm font-semibold px-4 py-2 rounded-lg shadow hover:bg-opacity-90 transition" data-i18n="addGoal">+ Spiritual Goal</button>
+                    </div>
+                </div>
+                <div id="milestonesTopicFilter" class="flex flex-wrap items-center gap-2"></div>
+                <div id="milestonesList" class="space-y-3">
+                    <!-- Dynamic Milestones injected here -->
+                </div>
+            </div>
+
+            <!-- VIEW: PRAYER BURDENS -->
+            <div id="tab-prayers" class="space-y-6 tab-content hidden">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl serif-font font-bold" data-i18n="navPrayers">Prayer Burdens</h2>
+                        <p class="text-sm text-stone-600" data-i18n="prayersSub">Lifting requests and burdens up to the Lord.</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button onclick="openSharingModal('prayers')" class="sharing-btn text-xs font-semibold text-charcoal bg-white border border-stone-300 hover:border-olive px-3 py-1.5 rounded-lg shadow-sm transition max-w-[16rem] truncate"><span class="text-stone-500 font-normal" data-i18n="sharingWith">Sharing With:</span> <span id="sharingSummary-prayers"></span></button>
+                        <button onclick="openModal('prayerModal')" class="bg-olive text-white text-sm font-semibold px-4 py-2 rounded-lg shadow hover:bg-opacity-90 transition" data-i18n="addPrayer">+ Prayer Burden</button>
+                    </div>
+                </div>
+                <div id="prayersTopicFilter" class="flex flex-wrap items-center gap-2"></div>
+                <div id="prayerList" class="space-y-3">
+                    <!-- Dynamic Prayers injected here -->
+                </div>
+            </div>
+
+            <!-- VIEW: MY CHRISTIAN LIFE -->
+            <div id="tab-christian-life" class="space-y-6 tab-content hidden">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-2xl serif-font font-bold" data-i18n="navLife">My Christian Life</h2>
+                        <p class="text-sm text-stone-600" data-i18n="lifeSub">A chronicle of your personal history and spiritual experience.</p>
+                    </div>
+                    <button onclick="openSharingModal('christianLife')" class="sharing-btn text-xs font-semibold text-charcoal bg-white border border-stone-300 hover:border-olive px-3 py-1.5 rounded-lg shadow-sm transition max-w-[16rem] truncate"><span class="text-stone-500 font-normal" data-i18n="sharingWith">Sharing With:</span> <span id="sharingSummary-christianLife"></span></button>
+                </div>
+
+                <!-- Callout Message -->
+                <div class="bg-amber-50 border-l-4 border-gold p-4 rounded-r-xl shadow-sm">
+                    <div class="flex items-start space-x-3">
+                        <span class="text-xl">💡</span>
+                        <p class="text-sm text-charcoal font-medium leading-relaxed" data-i18n="lifeCallout">
+                            Please fill in each section with as much detail as possible. Mention any meaningful human and spiritual events in your life. Especially describe your Christian walk to date.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Four Life Stage Sections -->
+                <div class="space-y-5">
+                    <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm space-y-2">
+                        <div class="flex justify-between items-center">
+                            <label class="block text-sm font-bold serif-font text-charcoal" data-i18n="stageChildhood">1. Childhood</label>
+                            <span class="text-[11px] bg-emerald-50 text-emerald-700 font-medium px-2 py-0.5 rounded" data-i18n="autosaved">Autosaved</span>
+                        </div>
+                        <textarea id="lifeChildhood" rows="4" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-3 text-sm focus:outline-none focus:border-olive" data-i18n-placeholder="phChildhood" placeholder="Describe your family background, early memories, and any initial exposure to faith during childhood..." oninput="updateChristianLifeStage('childhood', this.value)"></textarea>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm space-y-2">
+                        <div class="flex justify-between items-center">
+                            <label class="block text-sm font-bold serif-font text-charcoal" data-i18n="stageAdolescence">2. Adolescence</label>
+                            <span class="text-[11px] bg-emerald-50 text-emerald-700 font-medium px-2 py-0.5 rounded" data-i18n="autosaved">Autosaved</span>
+                        </div>
+                        <textarea id="lifeAdolescence" rows="4" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-3 text-sm focus:outline-none focus:border-olive" data-i18n-placeholder="phAdolescence" placeholder="Share key turning points, youth experiences, struggles, or spiritual awakenings in your teen years..." oninput="updateChristianLifeStage('adolescence', this.value)"></textarea>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm space-y-2">
+                        <div class="flex justify-between items-center">
+                            <label class="block text-sm font-bold serif-font text-charcoal" data-i18n="stageYoungAdult">3. Young Adulthood</label>
+                            <span class="text-[11px] bg-emerald-50 text-emerald-700 font-medium px-2 py-0.5 rounded" data-i18n="autosaved">Autosaved</span>
+                        </div>
+                        <textarea id="lifeYoungAdulthood" rows="4" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-3 text-sm focus:outline-none focus:border-olive" data-i18n-placeholder="phYoung" placeholder="Detail your college/early career years, salvation experience, baptism, and growth in the church life..." oninput="updateChristianLifeStage('youngAdulthood', this.value)"></textarea>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm space-y-2">
+                        <div class="flex justify-between items-center">
+                            <label class="block text-sm font-bold serif-font text-charcoal" data-i18n="stageAdult">4. Adulthood</label>
+                            <span class="text-[11px] bg-emerald-50 text-emerald-700 font-medium px-2 py-0.5 rounded" data-i18n="autosaved">Autosaved</span>
+                        </div>
+                        <textarea id="lifeAdulthood" rows="4" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-3 text-sm focus:outline-none focus:border-olive" data-i18n-placeholder="phAdult" placeholder="Describe your mature Christian walk, family life, service in the Body, and recent dealings with the Lord..." oninput="updateChristianLifeStage('adulthood', this.value)"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: PROFILE -->
+            <div id="tab-profile" class="space-y-6 tab-content hidden">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-2xl serif-font font-bold" data-i18n="navProfile">Profile</h2>
+                        <p class="text-sm text-stone-600" data-i18n="profileSub">Your personal and spiritual profile at The Church in Edison.</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button onclick="openSharingModal('profile')" class="sharing-btn text-xs font-semibold text-charcoal bg-white border border-stone-300 hover:border-olive px-3 py-1.5 rounded-lg shadow-sm transition max-w-[16rem] truncate"><span class="text-stone-500 font-normal" data-i18n="sharingWith">Sharing With:</span> <span id="sharingSummary-profile"></span></button>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm space-y-6">
+                    <!-- Profile Picture Section -->
+                    <div class="flex items-center space-x-5 pb-5 border-b border-stone-100">
+                        <div id="profilePicPreview" class="w-20 h-20 rounded-full bg-stone-200 border-2 border-stone-300 flex items-center justify-center text-stone-500 text-2xl font-bold overflow-hidden">
+                            👤
+                        </div>
+                        <div class="space-y-1 flex-1">
+                            <label class="block text-xs font-bold text-stone-500 uppercase" data-i18n="profilePicLabel">Profile Picture URL (Optional)</label>
+                            <input type="text" id="profilePicture" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2 text-sm" data-i18n-placeholder="phPicture" placeholder="Leave blank or paste image URL..." oninput="updateProfileField('profilePicture', this.value)">
+                            <p class="text-[11px] text-stone-400" data-i18n="picDefault">Currently blank by default.</p>
+                        </div>
+                    </div>
+
+                    <!-- Language Selector (saved on this device only) -->
+                    <div class="pb-5 border-b border-stone-100">
+                        <label for="languageSelect" class="block text-xs font-bold text-stone-500 uppercase mb-1" data-i18n="languageLabel">Language</label>
+                        <select id="languageSelect" class="w-full max-w-xs bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm" onchange="setLanguage(this.value)">
+                            <option value="en">English</option>
+                            <option value="zh-Hans">中文（简体）</option>
+                            <option value="es">Español</option>
+                            <option value="ko">한국어</option>
+                        </select>
+                        <p class="text-[11px] text-stone-400 mt-1" data-i18n="languageHint">Saved automatically on this device.</p>
+                    </div>
+
+                    <!-- Personal Details Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <!-- English Name -->
+                        <div>
+                            <label class="block text-xs font-bold text-stone-500 uppercase mb-1" data-i18n="englishName">English Name</label>
+                            <input type="text" id="profileEnglishName" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm" oninput="updateProfileField('englishName', this.value)">
+                        </div>
+
+                        <!-- Chinese Name -->
+                        <div>
+                            <label class="block text-xs font-bold text-stone-500 uppercase mb-1">
+                                <span data-i18n="chineseName">Chinese Name</span>
+                            </label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <input type="text" id="profileChineseName" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm" data-i18n-placeholder="phChinese" placeholder="Chinese characters" oninput="updateProfileField('chineseName', this.value)">
+                                <input type="text" id="profileChinesePinyin"data-i18n-placeholder="phPinyin" placeholder="Pinyin" readonly tabindex="-1" title="Generated automatically from the Chinese Name" class="w-full bg-stone-100 border border-stone-300 rounded-lg p-2.5 text-sm text-stone-600 cursor-not-allowed">
+                            </div>
+                        </div>
+
+                        <!-- Year Born -->
+                        <div>
+                            <label class="block text-xs font-bold text-stone-500 uppercase mb-1">
+                                <span data-i18n="yearBorn">Year Born</span> <span class="text-olive font-bold" id="calcAge"></span>
+                            </label>
+                            <input type="number" id="profileYearBorn" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm" data-i18n-placeholder="phYearBorn" placeholder="e.g. 1995" oninput="updateProfileField('yearBorn', this.value)">
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div>
+                            <label class="block text-xs font-bold text-stone-500 uppercase mb-1" data-i18n="phoneNumber">Phone Number</label>
+                            <input type="text" id="profilePhone" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm" oninput="updateProfileField('phoneNumber', this.value)">
+                        </div>
+
+                        <!-- Year Saved -->
+                        <div>
+                            <label class="block text-xs font-bold text-stone-500 uppercase mb-1">
+                                <span data-i18n="yearSaved">Year Saved</span> <span class="text-olive font-bold" id="calcYearsSaved"></span>
+                            </label>
+                            <input type="number" id="profileYearSaved" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm" oninput="updateProfileField('yearSaved', this.value)">
+                        </div>
+
+                        <!-- Year Baptized -->
+                        <div>
+                            <label class="block text-xs font-bold text-stone-500 uppercase mb-1">
+                                <span data-i18n="yearBaptized">Year Baptized</span> <span class="text-olive font-bold" id="calcYearsBaptized"></span>
+                            </label>
+                            <input type="number" id="profileYearBaptized" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm" oninput="updateProfileField('yearBaptized', this.value)">
+                        </div>
+
+                        <!-- Small Group -->
+                        <div>
+                            <label class="block text-xs font-bold text-stone-500 uppercase mb-1" data-i18n="smallGroup">Small Group</label>
+                            <input type="text" id="profileSmallGroup" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm" oninput="updateProfileField('smallGroup', this.value)">
+                        </div>
+
+                        <!-- Function in the Body of Christ -->
+                        <div>
+                            <label class="block text-xs font-bold text-stone-500 uppercase mb-1" data-i18n="functionBody">Function in the Body of Christ</label>
+                            <input type="text" id="profileFunctionInBody" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm" oninput="updateProfileField('functionInBody', this.value)">
+                        </div>
+
+                        <!-- Frequency of Bible Reading -->
+                        <div>
+                            <label class="block text-xs font-bold text-stone-500 uppercase mb-1" data-i18n="bibleFreq">Frequency of Bible Reading</label>
+                            <select id="profileBibleFreq" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm" onchange="updateProfileField('bibleReadingFreq', this.value)">
+                                <option value="Daily" data-i18n="freqDaily">Daily</option>
+                                <option value="Several times a week" data-i18n="freqSeveral">Several times a week</option>
+                                <option value="Weekly" data-i18n="freqWeekly">Weekly</option>
+                                <option value="Monthly" data-i18n="freqMonthly">Monthly</option>
+                                <option value="Occasionally" data-i18n="freqOccasionally">Occasionally</option>
+                                <option value="Never" data-i18n="freqNever">Never</option>
+                            </select>
+                        </div>
+
+                        <!-- I Have Read (portion of the Bible read) -->
+                        <div>
+                            <label class="block text-xs font-bold text-stone-500 uppercase mb-1" data-i18n="bibleReadLabel">I Have Read:</label>
+                            <select id="profileBibleRead" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm" onchange="updateProfileField('bibleRead', this.value)">
+                                <option value="" disabled data-i18n="selectOne">Select one</option>
+                                <option value="All of the Bible" data-i18n="readAllBible">All of the Bible</option>
+                                <option value="All of the New Testament" data-i18n="readAllNT">All of the New Testament</option>
+                                <option value="All of the Old Testament" data-i18n="readAllOT">All of the Old Testament</option>
+                                <option value="Parts of both" data-i18n="readPartsBoth">Parts of both</option>
+                                <option value="Parts of the New Testament" data-i18n="readPartsNT">Parts of the New Testament</option>
+                                <option value="Parts of the Old Testament" data-i18n="readPartsOT">Parts of the Old Testament</option>
+                                <option value="Never Read the Bible" data-i18n="readNeverBible">Never Read the Bible</option>
+                            </select>
+                        </div>
+
+                        <!-- Frequency of Speaking / Leading from the Lord -->
+                        <div>
+                            <label class="block text-xs font-bold text-stone-500 uppercase mb-1" data-i18n="speakFreq">Frequency of Speaking / Leading from the Lord</label>
+                            <select id="profileSpeakingFreq" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm" onchange="updateProfileField('speakingLeadingFreq', this.value)">
+                                <option value="Daily" data-i18n="freqDaily">Daily</option>
+                                <option value="Several times a week" data-i18n="freqSeveral">Several times a week</option>
+                                <option value="Weekly" data-i18n="freqWeekly">Weekly</option>
+                                <option value="Monthly" data-i18n="freqMonthly">Monthly</option>
+                                <option value="Occasionally" data-i18n="freqOccasionally">Occasionally</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VIEW: VIEWING ANOTHER MEMBER'S SHARED JOURNEY (read-only, filled by script) -->
+            <div id="tab-viewer" class="space-y-8 tab-content hidden"></div>
+
+        </main>
+    </div>
+
+    <!-- Bottom Navigation Bar (Phone Only) -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-stoneBg border-t border-stone-200 flex justify-around py-2.5 px-1 z-50">
+        <button onclick="switchTab('home')" class="mobile-nav-btn flex flex-col items-center text-olive" data-tab="home">
+            <span class="text-lg">🏠</span>
+            <span class="text-[10px] font-medium mt-0.5" data-i18n="navHome">Home</span>
+        </button>
+        <button onclick="switchTab('journal')" class="mobile-nav-btn flex flex-col items-center text-stone-500" data-tab="journal">
+            <span class="text-lg">📖</span>
+            <span class="text-[10px] font-medium mt-0.5" data-i18n="mJournal">Journal</span>
+        </button>
+        <button onclick="switchTab('goals')" class="mobile-nav-btn flex flex-col items-center text-stone-500" data-tab="goals">
+            <span class="text-lg">📈</span>
+            <span class="text-[10px] font-medium mt-0.5" data-i18n="mGoals">Goals</span>
+        </button>
+        <button onclick="switchTab('prayers')" class="mobile-nav-btn flex flex-col items-center text-stone-500" data-tab="prayers">
+            <span class="text-lg">🙏</span>
+            <span class="text-[10px] font-medium mt-0.5" data-i18n="mPrayers">Prayers</span>
+        </button>
+        <button onclick="switchTab('christian-life')" class="mobile-nav-btn flex flex-col items-center text-stone-500" data-tab="christian-life">
+            <span class="text-lg">🛤️</span>
+            <span class="text-[10px] font-medium mt-0.5" data-i18n="mLife">My Life</span>
+        </button>
+        <button onclick="switchTab('profile')" class="mobile-nav-btn flex flex-col items-center text-stone-500" data-tab="profile">
+            <span class="text-lg">👤</span>
+            <span class="text-[10px] font-medium mt-0.5" data-i18n="navProfile">Profile</span>
+        </button>
+    </nav>
+
+    <!-- MODAL: NEW JOURNAL ENTRY -->
+    <div id="journalModal" class="fixed inset-0 bg-black bg-opacity-40 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+            <h3 class="text-lg font-bold serif-font" data-i18n="newJournalTitle">New Faith Journal Entry</h3>
+            <div>
+                <label class="block text-xs font-bold text-stone-500 uppercase mb-1" data-i18n="reflectionLabel">Reflection / Notes</label>
+                <textarea id="newJournalContent" rows="5" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm" data-i18n-placeholder="phReflection" placeholder="What is God speaking to you today?"></textarea>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-stone-500 uppercase mb-1" data-i18n="topicLabel">Topic (optional)</label>
+                <input type="text" id="newJournalTopic" list="topicSuggestions" maxlength="60" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm" data-i18n-placeholder="phTopic" placeholder="e.g. Family, Church, Work">
+            </div>
+            <div class="flex justify-end space-x-3 pt-4 border-t border-stone-100">
+                <button onclick="closeModal('journalModal')" class="px-4 py-2 text-sm text-stone-600 hover:bg-stone-100 rounded-lg font-medium" data-i18n="cancel">Cancel</button>
+                <button onclick="saveJournalEntry()" class="px-4 py-2 text-sm bg-olive text-white rounded-lg font-medium hover:bg-opacity-90" data-i18n="saveEntry">Save Entry</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: NEW SPIRITUAL GOAL -->
+    <div id="goalModal" class="fixed inset-0 bg-black bg-opacity-40 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+            <h3 class="text-lg font-bold serif-font" data-i18n="addGoalTitle">Add Spiritual Goal</h3>
+            <div>
+                <label class="block text-xs font-bold text-stone-500 uppercase mb-1" data-i18n="goalLabel">Goal / Milestone</label>
+                <input type="text" id="newGoalTitle" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm" data-i18n-placeholder="phGoal" placeholder="e.g. Read through the New Testament">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-stone-500 uppercase mb-1" data-i18n="topicLabel">Topic (optional)</label>
+                <input type="text" id="newGoalTopic" list="topicSuggestions" maxlength="60" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm" data-i18n-placeholder="phTopic" placeholder="e.g. Family, Church, Work">
+            </div>
+            <div class="flex justify-end space-x-3 pt-4 border-t border-stone-100">
+                <button onclick="closeModal('goalModal')" class="px-4 py-2 text-sm text-stone-600 hover:bg-stone-100 rounded-lg font-medium" data-i18n="cancel">Cancel</button>
+                <button onclick="saveGoalEntry()" class="px-4 py-2 text-sm bg-olive text-white rounded-lg font-medium hover:bg-opacity-90" data-i18n="addGoalBtn">Add Goal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: NEW PRAYER BURDEN -->
+    <div id="prayerModal" class="fixed inset-0 bg-black bg-opacity-40 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+            <h3 class="text-lg font-bold serif-font" data-i18n="addPrayerTitle">Add Prayer Burden</h3>
+            <div>
+                <label class="block text-xs font-bold text-stone-500 uppercase mb-1" data-i18n="prayerLabel">Prayer Burden / Request</label>
+                <input type="text" id="newPrayerTitle" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm" data-i18n-placeholder="phPrayer" placeholder="e.g. Salvation of a family member">
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-stone-500 uppercase mb-1" data-i18n="topicLabel">Topic (optional)</label>
+                <input type="text" id="newPrayerTopic" list="topicSuggestions" maxlength="60" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm" data-i18n-placeholder="phTopic" placeholder="e.g. Family, Church, Work">
+            </div>
+            <div class="flex justify-end space-x-3 pt-4 border-t border-stone-100">
+                <button onclick="closeModal('prayerModal')" class="px-4 py-2 text-sm text-stone-600 hover:bg-stone-100 rounded-lg font-medium" data-i18n="cancel">Cancel</button>
+                <button onclick="savePrayerEntry()" class="px-4 py-2 text-sm bg-olive text-white rounded-lg font-medium hover:bg-opacity-90" data-i18n="addPrayerBtn">Add Prayer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Suggestions for the Topic input (filled from existing topics in render) -->
+    <datalist id="topicSuggestions"></datalist>
+
+    <!-- MODAL: PERMANENT DELETE CONFIRMATION -->
+    <div id="deleteConfirmModal" class="fixed inset-0 bg-black bg-opacity-40 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full shadow-xl p-6">
+            <h3 class="text-lg font-bold serif-font text-red-700" data-i18n="deleteConfirmTitle">Delete permanently?</h3>
+            <p class="text-sm text-stone-600 mt-3" data-i18n="deleteConfirmBody">This will permanently delete this item. It cannot be undone.</p>
+            <div class="flex justify-end space-x-3 mt-6">
+                <button onclick="closeDeleteConfirm()" class="px-4 py-2 text-sm text-stone-600 hover:bg-stone-100 rounded-lg font-medium" data-i18n="cancel">Cancel</button>
+                <button onclick="runPendingDelete()" class="px-4 py-2 text-sm bg-red-600 text-white rounded-lg font-medium hover:bg-red-700" data-i18n="deleteConfirmYes">Delete permanently</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: VIEW A SAINT'S JOURNEY (people who shared with you) -->
+    <div id="saintModal" class="fixed inset-0 bg-black bg-opacity-40 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-xl flex flex-col max-h-[85vh]">
+            <div class="p-6 pb-4 border-b border-stone-100">
+                <h3 class="text-lg font-bold serif-font" data-i18n="saintBtn">View a Saint's Journey</h3>
+                <p class="text-xs text-stone-500 mt-1" data-i18n="saintSub">Members who have shared at least one section with you. View only.</p>
+            </div>
+            <div id="saintList" class="overflow-y-auto flex-1"></div>
+            <div class="flex justify-end p-4 border-t border-stone-100">
+                <button onclick="closeModal('saintModal')" class="px-4 py-2 text-sm text-stone-600 hover:bg-stone-100 rounded-lg font-medium" data-i18n="close">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: SHARING WITH (small groups and individuals) -->
+    <div id="sharingModal" class="fixed inset-0 bg-black bg-opacity-40 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-xl flex flex-col max-h-[85vh]">
+            <div class="p-6 pb-4 border-b border-stone-100">
+                <h3 id="sharingTitle" class="text-lg font-bold serif-font">Sharing With</h3>
+                <p class="text-xs text-stone-500 mt-1" data-i18n="sharingSub">Check a whole small group or individual people. Nothing changes until you press Save.</p>
+            </div>
+            <div id="sharingList" class="overflow-y-auto flex-1"></div>
+            <div class="flex justify-end space-x-3 p-4 border-t border-stone-100">
+                <button onclick="closeModal('sharingModal')" class="px-4 py-2 text-sm text-stone-600 hover:bg-stone-100 rounded-lg font-medium" data-i18n="cancel">Cancel</button>
+                <button onclick="saveSharing()" class="px-4 py-2 text-sm bg-olive text-white rounded-lg font-medium hover:bg-opacity-90" data-i18n="save">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic & LocalStorage State Management -->
+    <script>
+        const CURRENT_YEAR = new Date().getFullYear();
+
+        // ---- Language ----
+        // Translates interface text only. Anything a member typed, and the seeded sample data, is shown as stored.
+        const LANG_STORAGE_KEY = 'edison_church_app_language';
+        const TRANSLATIONS = {
+            en: {
+                appTagline: "Spiritual Walk App",
+                navMyJourney: "My Spiritual Journey",
+                navHome: "Home",
+                navJournal: "Faith Journal",
+                navGoals: "Spiritual Goals",
+                navPrayers: "Prayer Burdens",
+                navLife: "My Christian Life",
+                navProfile: "Profile",
+                mJournal: "Journal",
+                mGoals: "Goals",
+                mPrayers: "Prayers",
+                mLife: "My Life",
+                soundPause: "Pause music",
+                soundPlay: "Play music",
+                member: "Member",
+                dailyEncouragement: "Daily Encouragement",
+                verseText: "\"Thy word is a lamp unto my feet, and a light unto my path.\"",
+                verseRef: "— Psalm 119:105",
+                welcomeBack: "Welcome back {name}. God bless you always",
+                accomplishments: "🎉 Accomplishments to Celebrate",
+                accompSub: "Look back on how the Lord has been leading your steps.",
+                cardJournal: "Journal Entries Posted",
+                cardGoals: "Goals Achieved",
+                cardPrayers: "Prayers Answered",
+                lifetime: "Lifetime",
+                ytd: "Year to Date",
+                eventsTitle: "📅 The Church in Edison Events",
+                eventsSub: "Upcoming gatherings and community fellowships.",
+                saintBtn: "View a Saint's Journey",
+                sharingWith: "Sharing With:",
+                sharingNoOne: "No one",
+                sharingTitle: "Sharing {section} With",
+                sharingSub: "Check a whole small group or individual people. Nothing changes until you press Save.",
+                journalSub: "Private reflections on your daily walk with the Lord.",
+                newEntry: "+ New Entry",
+                goalsSub: "Your step-by-step spiritual milestones and habits at The Church in Edison.",
+                addGoal: "+ Spiritual Goal",
+                prayersSub: "Lifting requests and burdens up to the Lord.",
+                addPrayer: "+ Prayer Burden",
+                lifeSub: "A chronicle of your personal history and spiritual experience.",
+                lifeCallout: "Please fill in each section with as much detail as possible. Mention any meaningful human and spiritual events in your life. Especially describe your Christian walk to date.",
+                stageChildhood: "1. Childhood",
+                stageAdolescence: "2. Adolescence",
+                stageYoungAdult: "3. Young Adulthood",
+                stageAdult: "4. Adulthood",
+                autosaved: "Autosaved",
+                phChildhood: "Describe your family background, early memories, and any initial exposure to faith during childhood...",
+                phAdolescence: "Share key turning points, youth experiences, struggles, or spiritual awakenings in your teen years...",
+                phYoung: "Detail your college/early career years, salvation experience, baptism, and growth in the church life...",
+                phAdult: "Describe your mature Christian walk, family life, service in the Body, and recent dealings with the Lord...",
+                profileSub: "Your personal and spiritual profile at The Church in Edison.",
+                profilePicLabel: "Profile Picture URL (Optional)",
+                phPicture: "Leave blank or paste image URL...",
+                picDefault: "Currently blank by default.",
+                languageLabel: "Language",
+                languageHint: "Saved automatically on this device.",
+                englishName: "English Name",
+                chineseName: "Chinese Name",
+                phChinese: "Chinese characters",
+                phPinyin: "Pinyin",
+                yearBorn: "Year Born",
+                phYearBorn: "e.g. 1995",
+                ageLabel: "(Age: {n})",
+                phoneNumber: "Phone Number",
+                yearSaved: "Year Saved",
+                yearBaptized: "Year Baptized",
+                yearsSince: "{n} yrs since",
+                smallGroup: "Small Group",
+                functionBody: "Function in the Body of Christ",
+                bibleFreq: "Frequency of Bible Reading",
+                speakFreq: "Frequency of Speaking / Leading from the Lord",
+                freqDaily: "Daily",
+                freqSeveral: "Several times a week",
+                freqWeekly: "Weekly",
+                freqMonthly: "Monthly",
+                freqOccasionally: "Occasionally",
+                freqNever: "Never",
+                bibleReadLabel: "I Have Read:",
+                selectOne: "Select one",
+                readAllBible: "All of the Bible",
+                readAllNT: "All of the New Testament",
+                readAllOT: "All of the Old Testament",
+                readPartsBoth: "Parts of both",
+                readPartsNT: "Parts of the New Testament",
+                readPartsOT: "Parts of the Old Testament",
+                readNeverBible: "Never Read the Bible",
+                journalsEmpty: "No journal entries yet.",
+                goalsEmpty: "No active spiritual goals.",
+                prayersEmpty: "No active prayer burdens.",
+                milestonesEmpty: "No spiritual goals yet.",
+                prayerBurdensEmpty: "No prayer burdens yet.",
+                nothingWritten: "Nothing written yet.",
+                entryOne: "{n} entry",
+                entryMany: "{n} entries",
+                memberOne: "{n} member",
+                memberMany: "{n} members",
+                personOne: "{n} person",
+                personMany: "{n} people",
+                addedLabel: "Added: {date}",
+                achievedLabel: "Achieved: {date}",
+                answeredLabel: "Answered: {date}",
+                sharedLine: "Shared: {list}",
+                delete: "Delete",
+                deleteConfirmTitle: "Delete permanently?",
+                deleteConfirmBody: "This will permanently delete this item. It cannot be undone.",
+                deleteConfirmYes: "Delete permanently",
+                markAchieved: "Mark as achieved",
+                achievedAria: "Achieved",
+                markAnswered: "Mark as answered",
+                answeredAria: "Answered",
+                statusActive: "Active",
+                statusAchieved: "Achieved",
+                statusAnswered: "Answered",
+                grpEnglish: "English",
+                grpEdison1: "Edison 1",
+                grpEdison2: "Edison 2",
+                grpWestfield: "Westfield",
+                grpOther: "Other",
+                newJournalTitle: "New Faith Journal Entry",
+                reflectionLabel: "Reflection / Notes",
+                phReflection: "What is God speaking to you today?",
+                cancel: "Cancel",
+                saveEntry: "Save Entry",
+                addGoalTitle: "Add Spiritual Goal",
+                goalLabel: "Goal / Milestone",
+                phGoal: "e.g. Read through the New Testament",
+                addGoalBtn: "Add Goal",
+                addPrayerTitle: "Add Prayer Burden",
+                prayerLabel: "Prayer Burden / Request",
+                phPrayer: "e.g. Salvation of a family member",
+                addPrayerBtn: "Add Prayer",
+                saintSub: "Members who have shared at least one section with you. View only.",
+                close: "Close",
+                noSharedYet: "No one has shared a section with you yet.",
+                save: "Save",
+                noMembers: "No members yet.",
+                alertReflection: "Please enter a reflection.",
+                alertGoal: "Please enter a goal.",
+                topicLabel: "Topic (optional)",
+                phTopic: "e.g. Family, Church, Work",
+                filterByTopic: "Filter by topic:",
+                clearTopics: "Clear",
+                noTopicMatch: "No entries match the selected topics.",
+                alertPrayer: "Please enter a prayer request.",
+                readOnly: "Read-only",
+                viewingJourney: "Viewing {name}'s Journey",
+                backToOwn: "Back to Your Journey",
+                notSharedWithYou: "Not shared with you",
+                readOnlyJourney: "Read-only · {name}'s journey",
+                notShared: "{name} has not shared this section with you.",
+                fAge: "Age"
+            },
+            'zh-Hans': {
+                appTagline: "属灵行程应用",
+                navMyJourney: "我的属灵历程",
+                navHome: "首页",
+                navJournal: "信心日记",
+                navGoals: "属灵目标",
+                navPrayers: "代祷事项",
+                navLife: "我的基督徒生活",
+                navProfile: "个人资料",
+                mJournal: "日记",
+                mGoals: "目标",
+                mPrayers: "代祷",
+                mLife: "我的生活",
+                soundPause: "暂停音乐",
+                soundPlay: "播放音乐",
+                member: "成员",
+                dailyEncouragement: "每日勉励",
+                verseText: "\"你的话是我脚前的灯，是我路上的光。\"",
+                verseRef: "— 诗篇 119:105",
+                welcomeBack: "欢迎回来，{name}。愿神时时赐福给你",
+                accomplishments: "🎉 值得庆祝的成就",
+                accompSub: "回顾主如何带领你的脚步。",
+                cardJournal: "已发表的日记",
+                cardGoals: "已达成的目标",
+                cardPrayers: "已蒙应允的祷告",
+                lifetime: "累计",
+                ytd: "年初至今",
+                eventsTitle: "📅 The Church in Edison 活动",
+                eventsSub: "即将举行的聚会与团契。",
+                saintBtn: "查看圣徒的历程",
+                sharingWith: "分享给：",
+                sharingNoOne: "无人",
+                sharingTitle: "与谁分享{section}",
+                sharingSub: "勾选整个小组或个人。按下保存前不会有任何改动。",
+                journalSub: "你与主每日同行的私密反思。",
+                newEntry: "+ 新日记",
+                goalsSub: "你在 The Church in Edison 中的属灵里程碑与习惯。",
+                addGoal: "+ 属灵目标",
+                prayersSub: "将请求与重担交托给主。",
+                addPrayer: "+ 代祷事项",
+                lifeSub: "记录你个人的历史与属灵经历。",
+                lifeCallout: "请尽量详细地填写每一部分。请写下生命中有意义的人生与属灵事件，特别是描述你至今的基督徒生活。",
+                stageChildhood: "1. 童年",
+                stageAdolescence: "2. 青少年",
+                stageYoungAdult: "3. 青年",
+                stageAdult: "4. 成年",
+                autosaved: "自动保存",
+                phChildhood: "描述你的家庭背景、早期记忆，以及童年时期最初接触信仰的经历……",
+                phAdolescence: "分享你青少年时期的关键转折、青春经历、挣扎或属灵觉醒……",
+                phYoung: "详述你的大学或初入职场时期、得救经历、受洗以及在教会生活中的成长……",
+                phAdult: "描述你成熟的基督徒生活、家庭生活、在身体中的服事，以及近期与主的交通……",
+                profileSub: "你在 The Church in Edison 的个人与属灵档案。",
+                profilePicLabel: "头像图片网址（可选）",
+                phPicture: "留空或粘贴图片网址……",
+                picDefault: "目前默认为空。",
+                languageLabel: "语言",
+                languageHint: "将自动保存在此设备上。",
+                englishName: "英文名",
+                chineseName: "中文名",
+                phChinese: "汉字",
+                phPinyin: "拼音",
+                yearBorn: "出生年份",
+                phYearBorn: "例如 1995",
+                ageLabel: "（年龄：{n}）",
+                phoneNumber: "电话号码",
+                yearSaved: "得救年份",
+                yearBaptized: "受洗年份",
+                yearsSince: "{n} 年前",
+                smallGroup: "小组",
+                functionBody: "在基督身体中的职事",
+                bibleFreq: "读经频率",
+                speakFreq: "从主领受并说出的频率",
+                freqDaily: "每天",
+                freqSeveral: "每周数次",
+                freqWeekly: "每周",
+                freqMonthly: "每月",
+                freqOccasionally: "偶尔",
+                freqNever: "从不",
+                bibleReadLabel: "我已读过：",
+                selectOne: "请选择",
+                readAllBible: "全本圣经",
+                readAllNT: "全部新约",
+                readAllOT: "全部旧约",
+                readPartsBoth: "新旧约的部分",
+                readPartsNT: "新约的部分",
+                readPartsOT: "旧约的部分",
+                readNeverBible: "从未读过圣经",
+                journalsEmpty: "还没有日记。",
+                goalsEmpty: "目前没有进行中的属灵目标。",
+                prayersEmpty: "目前没有进行中的代祷事项。",
+                milestonesEmpty: "还没有属灵目标。",
+                prayerBurdensEmpty: "还没有代祷事项。",
+                nothingWritten: "尚未填写。",
+                entryOne: "{n} 条",
+                entryMany: "{n} 条",
+                memberOne: "{n} 位成员",
+                memberMany: "{n} 位成员",
+                personOne: "{n} 人",
+                personMany: "{n} 人",
+                addedLabel: "添加于：{date}",
+                achievedLabel: "达成于：{date}",
+                answeredLabel: "应允于：{date}",
+                sharedLine: "分享内容：{list}",
+                delete: "删除",
+                deleteConfirmTitle: "永久删除？",
+                deleteConfirmBody: "此操作将永久删除该内容，无法撤销。",
+                deleteConfirmYes: "永久删除",
+                markAchieved: "标记为已达成",
+                achievedAria: "已达成",
+                markAnswered: "标记为已应允",
+                answeredAria: "已应允",
+                statusActive: "进行中",
+                statusAchieved: "已达成",
+                statusAnswered: "已应允",
+                grpEnglish: "英文小组",
+                grpEdison1: "Edison 1",
+                grpEdison2: "Edison 2",
+                grpWestfield: "Westfield",
+                grpOther: "其他",
+                newJournalTitle: "新信心日记",
+                reflectionLabel: "反思 / 笔记",
+                phReflection: "今天神对你说了什么？",
+                cancel: "取消",
+                saveEntry: "保存日记",
+                addGoalTitle: "添加属灵目标",
+                goalLabel: "目标 / 里程碑",
+                phGoal: "例如：通读新约",
+                addGoalBtn: "添加目标",
+                addPrayerTitle: "添加代祷事项",
+                prayerLabel: "代祷事项 / 请求",
+                phPrayer: "例如：家人得救",
+                addPrayerBtn: "添加代祷",
+                saintSub: "与你分享过至少一部分内容的成员。仅供查看。",
+                close: "关闭",
+                noSharedYet: "还没有人与你分享任何内容。",
+                save: "保存",
+                noMembers: "还没有成员。",
+                alertReflection: "请输入反思内容。",
+                alertGoal: "请输入目标。",
+                alertPrayer: "请输入代祷请求。",
+                readOnly: "只读",
+                viewingJourney: "正在查看{name}的历程",
+                backToOwn: "返回我的历程",
+                notSharedWithYou: "未与你分享",
+                readOnlyJourney: "只读 · {name}的历程",
+                notShared: "{name} 尚未与你分享此部分。",
+                fAge: "年龄"
+            },
+            es: {
+                appTagline: "App de Caminar Espiritual",
+                navMyJourney: "Mi camino espiritual",
+                navHome: "Inicio",
+                navJournal: "Diario de fe",
+                navGoals: "Metas espirituales",
+                navPrayers: "Cargas de oración",
+                navLife: "Mi vida cristiana",
+                navProfile: "Perfil",
+                mJournal: "Diario",
+                mGoals: "Metas",
+                mPrayers: "Oración",
+                mLife: "Mi vida",
+                soundPause: "Pausar música",
+                soundPlay: "Reproducir música",
+                member: "Miembro",
+                dailyEncouragement: "Ánimo diario",
+                verseText: "\"Lámpara es a mis pies tu palabra, y lumbrera a mi camino.\"",
+                verseRef: "— Salmo 119:105",
+                welcomeBack: "Bienvenido de nuevo, {name}. Que Dios te bendiga siempre",
+                accomplishments: "🎉 Logros para celebrar",
+                accompSub: "Mira atrás y observa cómo el Señor ha guiado tus pasos.",
+                cardJournal: "Entradas de diario publicadas",
+                cardGoals: "Metas alcanzadas",
+                cardPrayers: "Oraciones respondidas",
+                lifetime: "Total",
+                ytd: "Año en curso",
+                eventsTitle: "📅 Eventos de The Church in Edison",
+                eventsSub: "Próximas reuniones y comunión comunitaria.",
+                saintBtn: "Ver el recorrido de un santo",
+                sharingWith: "Compartido con:",
+                sharingNoOne: "Nadie",
+                sharingTitle: "Compartir {section} con",
+                sharingSub: "Marca un grupo pequeño completo o personas individuales. Nada cambia hasta que pulses Guardar.",
+                journalSub: "Reflexiones privadas sobre tu caminar diario con el Señor.",
+                newEntry: "+ Nueva entrada",
+                goalsSub: "Tus hitos y hábitos espirituales paso a paso en The Church in Edison.",
+                addGoal: "+ Meta espiritual",
+                prayersSub: "Presentando peticiones y cargas al Señor.",
+                addPrayer: "+ Carga de oración",
+                lifeSub: "Una crónica de tu historia personal y experiencia espiritual.",
+                lifeCallout: "Por favor, completa cada sección con el mayor detalle posible. Menciona los acontecimientos humanos y espirituales significativos de tu vida. Describe especialmente tu caminar cristiano hasta hoy.",
+                stageChildhood: "1. Infancia",
+                stageAdolescence: "2. Adolescencia",
+                stageYoungAdult: "3. Juventud",
+                stageAdult: "4. Adultez",
+                autosaved: "Guardado automático",
+                phChildhood: "Describe tu trasfondo familiar, tus primeros recuerdos y cualquier contacto inicial con la fe en la infancia...",
+                phAdolescence: "Comparte los puntos de inflexión, experiencias juveniles, luchas o despertares espirituales de tu adolescencia...",
+                phYoung: "Detalla tus años de universidad o inicio de carrera, tu experiencia de salvación, tu bautismo y tu crecimiento en la vida de iglesia...",
+                phAdult: "Describe tu caminar cristiano maduro, tu vida familiar, tu servicio en el Cuerpo y tu trato reciente con el Señor...",
+                profileSub: "Tu perfil personal y espiritual en The Church in Edison.",
+                profilePicLabel: "URL de la foto de perfil (opcional)",
+                phPicture: "Déjalo en blanco o pega la URL de una imagen...",
+                picDefault: "Actualmente en blanco por defecto.",
+                languageLabel: "Idioma",
+                languageHint: "Se guarda automáticamente en este dispositivo.",
+                englishName: "Nombre en inglés",
+                chineseName: "Nombre en chino",
+                phChinese: "Caracteres chinos",
+                phPinyin: "Pinyin",
+                yearBorn: "Año de nacimiento",
+                phYearBorn: "p. ej. 1995",
+                ageLabel: "(Edad: {n})",
+                phoneNumber: "Número de teléfono",
+                yearSaved: "Año de salvación",
+                yearBaptized: "Año de bautismo",
+                yearsSince: "hace {n} años",
+                smallGroup: "Grupo pequeño",
+                functionBody: "Función en el Cuerpo de Cristo",
+                bibleFreq: "Frecuencia de lectura bíblica",
+                speakFreq: "Frecuencia de hablar o recibir dirección del Señor",
+                freqDaily: "Diariamente",
+                freqSeveral: "Varias veces a la semana",
+                freqWeekly: "Semanalmente",
+                freqMonthly: "Mensualmente",
+                freqOccasionally: "Ocasionalmente",
+                freqNever: "Nunca",
+                bibleReadLabel: "He leído:",
+                selectOne: "Seleccione una opción",
+                readAllBible: "Toda la Biblia",
+                readAllNT: "Todo el Nuevo Testamento",
+                readAllOT: "Todo el Antiguo Testamento",
+                readPartsBoth: "Partes de ambos",
+                readPartsNT: "Partes del Nuevo Testamento",
+                readPartsOT: "Partes del Antiguo Testamento",
+                readNeverBible: "Nunca he leído la Biblia",
+                journalsEmpty: "Aún no hay entradas de diario.",
+                goalsEmpty: "No hay metas espirituales activas.",
+                prayersEmpty: "No hay cargas de oración activas.",
+                milestonesEmpty: "Aún no hay metas espirituales.",
+                prayerBurdensEmpty: "Aún no hay cargas de oración.",
+                nothingWritten: "Aún no hay nada escrito.",
+                entryOne: "{n} entrada",
+                entryMany: "{n} entradas",
+                memberOne: "{n} miembro",
+                memberMany: "{n} miembros",
+                personOne: "{n} persona",
+                personMany: "{n} personas",
+                addedLabel: "Añadido: {date}",
+                achievedLabel: "Logrado: {date}",
+                answeredLabel: "Respondido: {date}",
+                sharedLine: "Compartido: {list}",
+                delete: "Eliminar",
+                deleteConfirmTitle: "¿Eliminar permanentemente?",
+                deleteConfirmBody: "Esto eliminará este elemento de forma permanente. No se puede deshacer.",
+                deleteConfirmYes: "Eliminar permanentemente",
+                markAchieved: "Marcar como lograda",
+                achievedAria: "Lograda",
+                markAnswered: "Marcar como respondida",
+                answeredAria: "Respondida",
+                statusActive: "Activa",
+                statusAchieved: "Lograda",
+                statusAnswered: "Respondida",
+                grpEnglish: "Inglés",
+                grpEdison1: "Edison 1",
+                grpEdison2: "Edison 2",
+                grpWestfield: "Westfield",
+                grpOther: "Otro",
+                newJournalTitle: "Nueva entrada de diario de fe",
+                reflectionLabel: "Reflexión / Notas",
+                phReflection: "¿Qué te está diciendo Dios hoy?",
+                cancel: "Cancelar",
+                saveEntry: "Guardar entrada",
+                addGoalTitle: "Añadir meta espiritual",
+                goalLabel: "Meta / Hito",
+                phGoal: "p. ej. Leer todo el Nuevo Testamento",
+                addGoalBtn: "Añadir meta",
+                addPrayerTitle: "Añadir carga de oración",
+                prayerLabel: "Carga de oración / Petición",
+                phPrayer: "p. ej. La salvación de un familiar",
+                addPrayerBtn: "Añadir oración",
+                saintSub: "Miembros que han compartido al menos una sección contigo. Solo lectura.",
+                close: "Cerrar",
+                noSharedYet: "Aún nadie ha compartido una sección contigo.",
+                save: "Guardar",
+                noMembers: "Aún no hay miembros.",
+                alertReflection: "Por favor, escribe una reflexión.",
+                alertGoal: "Por favor, escribe una meta.",
+                alertPrayer: "Por favor, escribe una petición de oración.",
+                readOnly: "Solo lectura",
+                viewingJourney: "Viendo el recorrido de {name}",
+                backToOwn: "Volver a tu recorrido",
+                notSharedWithYou: "No compartido contigo",
+                readOnlyJourney: "Solo lectura · recorrido de {name}",
+                notShared: "{name} aún no ha compartido esta sección contigo.",
+                fAge: "Edad"
+            },
+            ko: {
+                appTagline: "영적 여정 앱",
+                navMyJourney: "나의 영적 여정",
+                navHome: "홈",
+                navJournal: "신앙 일기",
+                navGoals: "영적 목표",
+                navPrayers: "기도 제목",
+                navLife: "나의 그리스도인 삶",
+                navProfile: "프로필",
+                mJournal: "일기",
+                mGoals: "목표",
+                mPrayers: "기도",
+                mLife: "나의 삶",
+                soundPause: "음악 일시정지",
+                soundPlay: "음악 재생",
+                member: "성도",
+                dailyEncouragement: "오늘의 격려",
+                verseText: "\"주의 말씀은 내 발의 등이요 내 길의 빛이니이다.\"",
+                verseRef: "— 시편 119:105",
+                welcomeBack: "{name}님, 다시 오신 것을 환영합니다. 항상 하나님의 축복이 함께하기를",
+                accomplishments: "🎉 기념할 만한 성취",
+                accompSub: "주님이 여러분의 걸음을 어떻게 인도하셨는지 돌아보세요.",
+                cardJournal: "게시된 일기",
+                cardGoals: "달성한 목표",
+                cardPrayers: "응답받은 기도",
+                lifetime: "누적",
+                ytd: "올해",
+                eventsTitle: "📅 The Church in Edison 행사",
+                eventsSub: "다가오는 모임과 교제.",
+                saintBtn: "성도의 여정 보기",
+                sharingWith: "공유 대상:",
+                sharingNoOne: "없음",
+                sharingTitle: "{section} 공유 대상",
+                sharingSub: "소그룹 전체 또는 개인을 선택하세요. 저장을 누르기 전까지는 아무것도 바뀌지 않습니다.",
+                journalSub: "주님과 함께하는 매일의 걸음에 대한 개인적인 묵상.",
+                newEntry: "+ 새 일기",
+                goalsSub: "The Church in Edison에서 걸어가는 단계별 영적 이정표와 습관.",
+                addGoal: "+ 영적 목표",
+                prayersSub: "요청과 짐을 주님께 올려드립니다.",
+                addPrayer: "+ 기도 제목",
+                lifeSub: "나의 개인사와 영적 체험을 기록합니다.",
+                lifeCallout: "각 항목을 최대한 자세히 작성해 주세요. 삶에서 의미 있었던 인간적·영적 사건을 적어 주시고, 특히 지금까지의 그리스도인 여정을 자세히 묘사해 주세요.",
+                stageChildhood: "1. 어린 시절",
+                stageAdolescence: "2. 사춘기",
+                stageYoungAdult: "3. 청년기",
+                stageAdult: "4. 장년기",
+                autosaved: "자동 저장됨",
+                phChildhood: "가정 배경, 어린 시절의 기억, 어린 시절 신앙을 처음 접한 경험을 적어 주세요...",
+                phAdolescence: "사춘기 시절의 중요한 전환점, 청소년기의 경험, 어려움 또는 영적 깨어남을 나눠 주세요...",
+                phYoung: "대학 또는 사회 초년 시절, 구원의 경험, 세례, 교회 생활 속의 성장을 자세히 적어 주세요...",
+                phAdult: "성숙한 그리스도인 여정, 가정생활, 몸 된 교회에서의 섬김, 최근 주님과의 교제를 적어 주세요...",
+                profileSub: "The Church in Edison에서의 개인 및 영적 프로필입니다.",
+                profilePicLabel: "프로필 사진 URL (선택)",
+                phPicture: "비워 두거나 이미지 URL을 붙여넣으세요...",
+                picDefault: "현재 기본값은 비어 있습니다.",
+                languageLabel: "언어",
+                languageHint: "이 기기에 자동으로 저장됩니다.",
+                englishName: "영어 이름",
+                chineseName: "중국어 이름",
+                phChinese: "중국어 한자",
+                phPinyin: "병음",
+                yearBorn: "출생 연도",
+                phYearBorn: "예: 1995",
+                ageLabel: "(나이: {n})",
+                phoneNumber: "전화번호",
+                yearSaved: "구원받은 해",
+                yearBaptized: "세례 받은 해",
+                yearsSince: "{n}년 전",
+                smallGroup: "소그룹",
+                functionBody: "그리스도의 몸 안에서의 역할",
+                bibleFreq: "성경 읽기 빈도",
+                speakFreq: "주님께 받은 말씀과 인도를 나누는 빈도",
+                freqDaily: "매일",
+                freqSeveral: "주 여러 번",
+                freqWeekly: "매주",
+                freqMonthly: "매월",
+                freqOccasionally: "가끔",
+                freqNever: "전혀 안 함",
+                bibleReadLabel: "읽은 범위:",
+                selectOne: "선택하세요",
+                readAllBible: "성경 전체",
+                readAllNT: "신약 전체",
+                readAllOT: "구약 전체",
+                readPartsBoth: "구약과 신약의 일부",
+                readPartsNT: "신약의 일부",
+                readPartsOT: "구약의 일부",
+                readNeverBible: "성경을 읽은 적이 없음",
+                journalsEmpty: "아직 일기가 없습니다.",
+                goalsEmpty: "진행 중인 영적 목표가 없습니다.",
+                prayersEmpty: "진행 중인 기도 제목이 없습니다.",
+                milestonesEmpty: "아직 영적 목표가 없습니다.",
+                prayerBurdensEmpty: "아직 기도 제목이 없습니다.",
+                nothingWritten: "아직 작성된 내용이 없습니다.",
+                entryOne: "{n}개",
+                entryMany: "{n}개",
+                memberOne: "{n}명",
+                memberMany: "{n}명",
+                personOne: "{n}명",
+                personMany: "{n}명",
+                addedLabel: "추가: {date}",
+                achievedLabel: "달성: {date}",
+                answeredLabel: "응답: {date}",
+                sharedLine: "공유됨: {list}",
+                delete: "삭제",
+                deleteConfirmTitle: "영구적으로 삭제하시겠습니까?",
+                deleteConfirmBody: "이 항목이 영구적으로 삭제됩니다. 이 작업은 되돌릴 수 없습니다.",
+                deleteConfirmYes: "영구 삭제",
+                markAchieved: "달성으로 표시",
+                achievedAria: "달성",
+                markAnswered: "응답됨으로 표시",
+                answeredAria: "응답됨",
+                statusActive: "진행 중",
+                statusAchieved: "달성",
+                statusAnswered: "응답됨",
+                grpEnglish: "영어 소그룹",
+                grpEdison1: "Edison 1",
+                grpEdison2: "Edison 2",
+                grpWestfield: "Westfield",
+                grpOther: "기타",
+                newJournalTitle: "새 신앙 일기",
+                reflectionLabel: "묵상 / 메모",
+                phReflection: "오늘 하나님이 당신에게 무엇을 말씀하고 계신가요?",
+                cancel: "취소",
+                saveEntry: "일기 저장",
+                addGoalTitle: "영적 목표 추가",
+                goalLabel: "목표 / 이정표",
+                phGoal: "예: 신약 성경 통독하기",
+                addGoalBtn: "목표 추가",
+                addPrayerTitle: "기도 제목 추가",
+                prayerLabel: "기도 제목 / 요청",
+                phPrayer: "예: 가족의 구원",
+                addPrayerBtn: "기도 추가",
+                saintSub: "나와 최소 한 개 항목을 공유한 성도들입니다. 보기 전용입니다.",
+                close: "닫기",
+                noSharedYet: "아직 나와 항목을 공유한 성도가 없습니다.",
+                save: "저장",
+                noMembers: "아직 성도가 없습니다.",
+                alertReflection: "묵상 내용을 입력해 주세요.",
+                alertGoal: "목표를 입력해 주세요.",
+                alertPrayer: "기도 요청을 입력해 주세요.",
+                readOnly: "읽기 전용",
+                viewingJourney: "{name}님의 여정 보기",
+                backToOwn: "내 여정으로 돌아가기",
+                notSharedWithYou: "나와 공유되지 않음",
+                readOnlyJourney: "읽기 전용 · {name}님의 여정",
+                notShared: "{name}님이 이 항목을 아직 공유하지 않았습니다.",
+                fAge: "나이"
+            }
+        };
+
+        function loadSavedLanguage() {
+            try {
+                const saved = localStorage.getItem(LANG_STORAGE_KEY);
+                return TRANSLATIONS[saved] ? saved : 'en';
+            } catch (e) {
+                return 'en';
+            }
+        }
+
+        let currentLang = loadSavedLanguage();
+        let currentTab = 'home';
+
+        // Looks up a UI string in the current language, falling back to English, then to the key itself.
+        // {placeholders} are filled from vars. Pass already-escaped values when the result goes into innerHTML.
+        function t(key, vars = {}) {
+            const text = (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.en[key] || key;
+            return text.replace(/\{(\w+)\}/g, (match, name) => (name in vars ? vars[name] : match));
+        }
+
+        const SECTION_KEYS = { journals: 'navJournal', milestones: 'navGoals', prayers: 'navPrayers', christianLife: 'navLife', profile: 'navProfile' };
+        function sectionLabel(key) { return t(SECTION_KEYS[key]); }
+
+        const GROUP_KEYS = { English: 'grpEnglish', 'Edison 1': 'grpEdison1', 'Edison 2': 'grpEdison2', Westfield: 'grpWestfield', Other: 'grpOther' };
+        function groupName(g) { return t(GROUP_KEYS[g] || g); }
+
+        const FREQ_KEYS = { Daily: 'freqDaily', 'Several times a week': 'freqSeveral', Weekly: 'freqWeekly', Monthly: 'freqMonthly', Occasionally: 'freqOccasionally', Never: 'freqNever' };
+        function freqName(v) { return FREQ_KEYS[v] ? t(FREQ_KEYS[v]) : v; }
+
+        const STATUS_KEYS = { Active: 'statusActive', Achieved: 'statusAchieved', Answered: 'statusAnswered' };
+        function statusName(s) { return STATUS_KEYS[s] ? t(STATUS_KEYS[s]) : s; }
+
+        function countEntries(n) { return t(n === 1 ? 'entryOne' : 'entryMany', { n }); }
+        function countMembers(n) { return t(n === 1 ? 'memberOne' : 'memberMany', { n }); }
+        function countPeople(n) { return t(n === 1 ? 'personOne' : 'personMany', { n }); }
+
+        // Small groups and sections that support "Sharing With"
+        const SMALL_GROUPS = ["English", "Edison 1", "Edison 2", "Westfield", "Other"];
+        const SHARING_SECTIONS = ["journals", "milestones", "prayers", "christianLife", "profile"];
+
+        // Church roster used by the "Sharing With" popup.
+        // PLACEHOLDER entries: replace with the real church list.
+        const defaultMembers = [
+            { id: "julian", name: "Julian", group: "English" },
+            { id: "david-miller", name: "David Miller", group: "English" },
+            { id: "rachel-adams", name: "Rachel Adams", group: "Other" },
+            { id: "placeholder-e1-1", name: "Placeholder Member 1", group: "Edison 1" },
+            { id: "placeholder-e2-1", name: "Placeholder Member 2", group: "Edison 2" },
+            { id: "placeholder-w-1", name: "Placeholder Member 3", group: "Westfield" }
+        ];
+
+        // ---- Viewing other members' journeys (read-only) ----
+        const VIEWER_ID = "julian"; // the person using this app
+        const SECTION_TAB = { journals: "journal", milestones: "goals", prayers: "prayers", christianLife: "christian-life", profile: "profile" };
+
+        // PLACEHOLDER: sample journeys of other members, including what they shared.
+        // Replace with real data once the app has a shared database.
+        const sampleJourneys = {
+            "david-miller": {
+                name: "David Miller",
+                profile: {
+                    sharedWith: { groups: ["English", "Edison 1"], people: [] },
+                    englishName: "David Miller", chineseName: "", chinesePinyin: "",
+                    yearBorn: 1990, yearSaved: 2018, yearBaptized: 2019,
+                    smallGroup: "English", functionInBody: "Teaching",
+                    bibleReadingFreq: "Daily", speakingLeadingFreq: "Weekly", phoneNumber: ""
+                },
+                christianLife: {
+                    sharedWith: { groups: ["English"], people: [] },
+                    childhood: "Grew up in a family that attended church on Sundays.",
+                    adolescence: "", youngAdulthood: "", adulthood: ""
+                },
+                journals: {
+                    sharedWith: { groups: ["English"], people: [] },
+                    items: [
+                        { id: 1, content: "Teaching this week reminded me that the Word does the work, not my words.", dateAdded: `${CURRENT_YEAR}-02-14` },
+                        { id: 2, content: "Grateful for a long talk with a new believer after the Friday gathering.", dateAdded: `${CURRENT_YEAR - 1}-09-03` }
+                    ]
+                },
+                milestones: {
+                    sharedWith: { groups: [], people: [] },
+                    items: [
+                        { id: 1, title: "Led a Bible study series", status: "Achieved", dateAdded: `${CURRENT_YEAR - 1}-04-01`, dateAchieved: `${CURRENT_YEAR - 1}-06-30` }
+                    ]
+                },
+                prayers: {
+                    sharedWith: { groups: ["Edison 1"], people: [VIEWER_ID] },
+                    items: [
+                        { id: 1, title: "Wisdom for the teaching ministry", status: "Active", dateAdded: `${CURRENT_YEAR}-01-08`, dateAnswered: "" },
+                        { id: 2, title: "Healing for a family member", status: "Answered", dateAdded: `${CURRENT_YEAR - 2}-05-20`, dateAnswered: `${CURRENT_YEAR - 2}-12-01` }
+                    ]
+                }
+            },
+            "rachel-adams": {
+                name: "Rachel Adams",
+                profile: {
+                    sharedWith: { groups: [], people: [] },
+                    englishName: "Rachel Adams", chineseName: "", chinesePinyin: "",
+                    yearBorn: 1999, yearSaved: 2021, yearBaptized: 2021,
+                    smallGroup: "Other", functionInBody: "Serving",
+                    bibleReadingFreq: "Several times a week", speakingLeadingFreq: "Monthly", phoneNumber: ""
+                },
+                christianLife: { sharedWith: { groups: [], people: [] }, childhood: "", adolescence: "", youngAdulthood: "", adulthood: "" },
+                journals: { sharedWith: { groups: [], people: [] }, items: [] },
+                milestones: { sharedWith: { groups: [], people: [] }, items: [] },
+                prayers: {
+                    sharedWith: { groups: [], people: [VIEWER_ID] },
+                    items: [
+                        { id: 1, title: "Courage to share the gospel at school", status: "Active", dateAdded: `${CURRENT_YEAR}-03-02`, dateAnswered: "" }
+                    ]
+                }
+            }
+        };
+
+        // Initial Default State for v3
+        const defaultData = {
+            profile: {
+                englishName: "Julian",
+                chineseName: "",
+                chinesePinyin: "",
+                profilePicture: "",
+                yearBorn: 1998,
+                yearSaved: 2020,
+                yearBaptized: 2021,
+                smallGroup: "English",
+                phoneNumber: "(732) 555-0194",
+                bibleReadingFreq: "Weekly",
+                speakingLeadingFreq: "Weekly",
+                functionInBody: "Shepard",
+                shared: true
+            },
+            christianLife: {
+                childhood: "",
+                adolescence: "",
+                youngAdulthood: "",
+                adulthood: "",
+                shared: true
+            },
+            journals: {
+                shared: true,
+                items: [
+                    { id: 1, content: "Abiding in the vine requires a constant turning of our heart to the Lord throughout the day.", dateAdded: `${CURRENT_YEAR}-03-10` },
+                    { id: 2, content: "Enjoyed sweet fellowship and mutual shepherding with the English small group.", dateAdded: `${CURRENT_YEAR}-01-22` },
+                    { id: 3, content: "Learning from the Lord how to care for the younger ones in the church life.", dateAdded: `${CURRENT_YEAR - 1}-11-14` }
+                ]
+            },
+            milestones: {
+                shared: true,
+                items: [
+                    { id: 1, title: "Accepted Jesus Christ as Savior", status: "Achieved", dateAdded: "2020-05-10", dateAchieved: "2020-05-10" },
+                    { id: 2, title: "Baptized into the Body", status: "Achieved", dateAdded: "2021-04-01", dateAchieved: "2021-04-18" },
+                    { id: 3, title: "Joined the English Small Group", status: "Achieved", dateAdded: "2021-05-15", dateAchieved: "2021-06-01" },
+                    { id: 4, title: "Read Through the New Testament", status: "Achieved", dateAdded: `${CURRENT_YEAR}-01-01`, dateAchieved: `${CURRENT_YEAR}-02-15` },
+                    { id: 5, title: "Regularly Shepherding a New Believer", status: "Achieved", dateAdded: `${CURRENT_YEAR}-03-01`, dateAchieved: `${CURRENT_YEAR}-05-01` },
+                    { id: 6, title: "Complete Full-Time or Local Truth Pursuit", status: "Active", dateAdded: `${CURRENT_YEAR}-06-01`, dateAchieved: "" }
+                ]
+            },
+            prayers: {
+                shared: true,
+                items: [
+                    { id: 1, title: "Growth and building up of the English Small Group", status: "Active", dateAdded: `${CURRENT_YEAR}-02-01`, dateAnswered: "" },
+                    { id: 2, title: "Salvation of college classmate", status: "Answered", dateAdded: `${CURRENT_YEAR}-01-10`, dateAnswered: `${CURRENT_YEAR}-04-12` },
+                    { id: 3, title: "Clear leading for job relocation to Edison", status: "Answered", dateAdded: "2024-08-01", dateAnswered: "2024-11-20" }
+                ]
+            },
+            events: [
+                { id: 1, title: "Lord's Table & Prophesying Meeting", time: "Sunday @ 10:00 AM", location: "Main Meeting Hall" },
+                { id: 2, title: "Church-wide Prayer Meeting", time: "Tuesday @ 7:30 PM", location: "Zoom / Fellowship Room" },
+                { id: 3, title: "English Small Group Gathering", time: "Friday @ 7:00 PM", location: "Homes of the Saints" }
+            ]
+        };
+
+        // Converts older saved data (boolean "shared") to the "sharedWith" model.
+        // Old "shared: true" becomes "shared with every small group" so nothing is lost.
+        function migrateData(data) {
+            if (!data.members) data.members = structuredClone(defaultMembers);
+            SHARING_SECTIONS.forEach(key => {
+                if (!data[key]) data[key] = {};
+                if (!data[key].sharedWith) {
+                    data[key].sharedWith = data[key].shared
+                        ? { groups: [...SMALL_GROUPS], people: [] }
+                        : { groups: [], people: [] };
+                }
+                delete data[key].shared;
+            });
+            return data;
+        }
+
+        // Load or Initialize LocalStorage (using v3 key to cleanly load new schema)
+        // Storage can be blocked (private windows, strict privacy settings) or hold unreadable data.
+        // In that case fall back to the example data instead of letting the whole page fail to start.
+        function loadStoredData() {
+            try {
+                return JSON.parse(localStorage.getItem('edison_church_app_v3'));
+            } catch (e) {
+                return null;
+            }
+        }
+        let appData = migrateData(loadStoredData() || structuredClone(defaultData));
+        let viewingId = null; // null = your own journey; otherwise a key in sampleJourneys
+
+        // Sharing helpers
+        function isSharing(sec) {
+            return sec.sharedWith.groups.length + sec.sharedWith.people.length > 0;
+        }
+
+        function sharingSummary(sec) {
+            const { groups, people } = sec.sharedWith;
+            if (!groups.length && !people.length) return t('sharingNoOne');
+            const extra = people.filter(id => {
+                const m = appData.members.find(x => x.id === id);
+                return !m || !groups.includes(m.group);
+            }).length;
+            const parts = SMALL_GROUPS.filter(g => groups.includes(g)).map(groupName);
+            if (extra) parts.push(countPeople(extra));
+            return parts.join(', ');
+        }
+
+        function escapeHtml(s) {
+            return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        // Escapes text and turns http(s):// or www. URLs into links that open in a new tab.
+        function linkifyText(raw) {
+            const text = raw ?? '';
+            const re = /(?:https?:\/\/|www\.)\S+/gi;
+            let out = '';
+            let last = 0;
+            let m;
+            while ((m = re.exec(text)) !== null) {
+                let url = m[0];
+                const trailing = url.match(/[.,;:!?)\]"']+$/);
+                if (trailing) url = url.slice(0, -trailing[0].length);
+                if (!url) continue;
+                out += escapeHtml(text.slice(last, m.index));
+                const href = /^www\./i.test(url) ? 'https://' + url : url;
+                out += `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline hover:text-blue-800 break-all">${escapeHtml(url)}</a>`;
+                last = m.index + url.length;
+                re.lastIndex = last;
+            }
+            return out + escapeHtml(text.slice(last));
+        }
+
+        function saveData(shouldRender = true) {
+            try {
+                localStorage.setItem('edison_church_app_v3', JSON.stringify(appData));
+            } catch (e) {
+                // Storage unavailable: changes still show this visit but won't be kept after closing
+            }
+            if (shouldRender) render();
+        }
+
+        // ---- Language switching ----
+        // Static text is updated from data-i18n attributes; dynamic text is rebuilt by render() and switchTab().
+        function applyStaticTranslations() {
+            document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+        }
+
+        function applyLanguage() {
+            document.documentElement.lang = currentLang;
+            document.title = `The Church in Edison - ${t('appTagline')}`;
+            applyStaticTranslations();
+            document.getElementById('languageSelect').value = currentLang;
+            updateSoundIcon();
+            render();
+            switchTab(currentTab);
+        }
+
+        function setLanguage(code) {
+            currentLang = TRANSLATIONS[code] ? code : 'en';
+            try {
+                localStorage.setItem(LANG_STORAGE_KEY, currentLang);
+            } catch (e) {
+                // Storage unavailable: the choice still applies for this visit
+            }
+            applyLanguage();
+        }
+
+        // Tab Navigation
+        function switchTab(tabId) {
+            const journey = viewingId ? sampleJourneys[viewingId] : null;
+            if (journey && tabId !== 'home' && !visibleSections(journey).includes(sectionFor(tabId))) {
+                tabId = 'home';
+            }
+            currentTab = tabId;
+
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            if (journey) {
+                const viewer = document.getElementById('tab-viewer');
+                viewer.innerHTML = renderViewer(tabId);
+                viewer.classList.remove('hidden');
+            } else {
+                const target = document.getElementById(`tab-${tabId}`);
+                if (target) target.classList.remove('hidden');
+            }
+
+            // While viewing someone's journey, only Home and the sections shared with you are shown in navigation
+            const allowedTabs = journey ? ['home', ...visibleSections(journey).map(k => SECTION_TAB[k])] : null;
+            document.querySelectorAll('.nav-btn, .mobile-nav-btn').forEach(btn => {
+                btn.style.display = (!allowedTabs || allowedTabs.includes(btn.dataset.tab)) ? '' : 'none';
+            });
+
+            // Update Desktop Sidebar Styles
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.className = "nav-btn w-full text-left px-4 py-2.5 rounded-lg font-medium transition flex items-center space-x-3 bg-olive text-white";
+                } else {
+                    btn.className = "nav-btn w-full text-left px-4 py-2.5 rounded-lg font-medium transition flex items-center space-x-3 text-charcoal hover:bg-stone-200";
+                }
+            });
+
+            // Update Mobile Bottom Nav Styles
+            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabId) {
+                    btn.className = "mobile-nav-btn flex flex-col items-center text-olive";
+                } else {
+                    btn.className = "mobile-nav-btn flex flex-col items-center text-stone-500";
+                }
+            });
+        }
+
+        // ---- Viewing another member's journey (read-only) ----
+        function sectionFor(tabId) {
+            return Object.keys(SECTION_TAB).find(k => SECTION_TAB[k] === tabId);
+        }
+
+        function canView(journey, key) {
+            const sw = journey[key].sharedWith;
+            return sw.people.includes(VIEWER_ID) || sw.groups.includes(appData.profile.smallGroup);
+        }
+
+        function visibleSections(journey) {
+            return SHARING_SECTIONS.filter(key => canView(journey, key));
+        }
+
+        function openSaintModal() {
+            const rows = Object.entries(sampleJourneys)
+                .filter(([id]) => id !== VIEWER_ID)
+                .map(([id, j]) => ({ id, j, shared: visibleSections(j) }))
+                .filter(r => r.shared.length > 0);
+            document.getElementById('saintList').innerHTML = rows.length
+                ? rows.map(r => `
+                    <button onclick="viewJourney('${r.id}')" class="w-full text-left px-5 py-3 border-b border-stone-100 hover:bg-stone-50 flex items-center justify-between">
+                        <span>
+                            <span class="block text-sm font-bold text-charcoal">${escapeHtml(r.j.name)}</span>
+                            <span class="block text-xs text-stone-500">${escapeHtml(t('sharedLine', { list: r.shared.map(sectionLabel).join(', ') }))}</span>
+                        </span>
+                        <span class="text-stone-400 text-lg">›</span>
+                    </button>`).join('')
+                : `<p class="p-5 text-sm text-stone-500">${t('noSharedYet')}</p>`;
+            openModal('saintModal');
+        }
+
+        function viewJourney(id) {
+            closeModal('saintModal');
+            viewingId = id;
+            switchTab('home');
+        }
+
+        function backToOwnJourney() {
+            viewingId = null;
+            switchTab('home');
+        }
+
+        function renderViewer(tabId) {
+            const j = sampleJourneys[viewingId];
+            if (tabId === 'home') return viewerHome(j);
+            return viewerSection(j, sectionFor(tabId));
+        }
+
+        function viewerHome(j) {
+            const yr = String(CURRENT_YEAR);
+            const journals = j.journals.items;
+            const achieved = j.milestones.items.filter(m => m.status === 'Achieved');
+            const answered = j.prayers.items.filter(p => p.status === 'Answered');
+            const stat = (title, icon, key, lifetime, ytd) => `
+                <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-3"><span class="text-sm font-bold text-charcoal">${title}</span><span class="text-lg">${icon}</span></div>
+                    ${canView(j, key) ? `
+                        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-stone-100 text-center">
+                            <div class="bg-stone-50 p-2 rounded-lg"><p class="text-2xl font-bold text-olive">${lifetime}</p><p class="text-[10px] uppercase font-semibold text-stone-500">${t('lifetime')}</p></div>
+                            <div class="bg-stone-50 p-2 rounded-lg"><p class="text-2xl font-bold text-terracotta">${ytd}</p><p class="text-[10px] uppercase font-semibold text-stone-500">${t('ytd')}</p></div>
+                        </div>` : `<p class="text-xs text-stone-400 pt-2 border-t border-stone-100">${t('notSharedWithYou')}</p>`}
+                </div>`;
+            return `
+                <div class="bg-gradient-to-r from-olive to-emerald-800 text-white p-6 rounded-2xl shadow-md">
+                    <span class="text-xs uppercase bg-white bg-opacity-20 px-2.5 py-1 rounded-full font-semibold">${t('dailyEncouragement')}</span>
+                    <h2 class="text-xl md:text-2xl serif-font mt-3 italic">${t('verseText')}</h2>
+                    <p class="text-sm mt-2 text-stone-200">${t('verseRef')}</p>
+                </div>
+
+                <div class="text-center space-y-3">
+                    <p class="text-xs uppercase tracking-wider text-stone-500 font-semibold">${t('readOnly')}</p>
+                    <h2 class="text-xl md:text-2xl serif-font font-bold text-charcoal">${t('viewingJourney', { name: escapeHtml(j.name) })}</h2>
+                    <button onclick="backToOwnJourney()" class="text-sm bg-stone-800 text-white px-4 py-2 rounded-lg font-medium hover:bg-opacity-90 transition shadow">${t('backToOwn')}</button>
+                </div>
+
+                <div class="space-y-3">
+                    <h3 class="text-xl serif-font font-bold text-charcoal">${t('accomplishments')}</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        ${stat(t('cardJournal'), '📖', 'journals', journals.length, journals.filter(x => x.dateAdded.startsWith(yr)).length)}
+                        ${stat(t('cardGoals'), '📈', 'milestones', achieved.length, achieved.filter(m => (m.dateAchieved || '').startsWith(yr)).length)}
+                        ${stat(t('cardPrayers'), '🙏', 'prayers', answered.length, answered.filter(p => (p.dateAnswered || '').startsWith(yr)).length)}
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <h3 class="text-xl serif-font font-bold text-charcoal">${t('eventsTitle')}</h3>
+                    ${appData.events.map(e => `
+                        <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm">
+                            <h3 class="font-bold text-charcoal text-sm">${escapeHtml(e.title)}</h3>
+                            <p class="text-xs text-stone-600 mt-0.5">🕒 ${escapeHtml(e.time)} &nbsp;|&nbsp; 📍 ${escapeHtml(e.location)}</p>
+                        </div>`).join('')}
+                </div>`;
+        }
+
+        function viewerSection(j, key) {
+            const header = `
+                <div>
+                    <h2 class="text-2xl serif-font font-bold">${sectionLabel(key)}</h2>
+                    <p class="text-sm text-stone-600">${t('readOnlyJourney', { name: escapeHtml(j.name) })}</p>
+                </div>`;
+            if (!canView(j, key)) {
+                return header + `<div class="bg-white p-6 rounded-xl border border-stone-200 text-center text-sm text-stone-500">${t('notShared', { name: escapeHtml(j.name) })}</div>`;
+            }
+            const itemCard = (title, status, dates, good) => `
+                <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm">
+                    <p class="text-sm font-medium text-charcoal">${escapeHtml(title)}</p>
+                    <div class="flex items-center flex-wrap gap-2 mt-1">
+                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded ${good ? 'text-emerald-600 bg-emerald-50' : 'text-amber-600 bg-amber-50'}">${statusName(status)}</span>
+                        <span class="text-[11px] text-stone-400">${dates}</span>
+                    </div>
+                </div>`;
+
+            if (key === 'journals') {
+                return header + renderYearGroups(j.journals.items, e => `
+                    <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm space-y-3">
+                        <p class="text-sm text-stone-700 whitespace-pre-line leading-relaxed">${escapeHtml(e.content)}</p>
+                        <p class="pt-3 border-t border-stone-100 text-xs text-stone-400">${e.dateAdded}</p>
+                    </div>`, e => e.dateAdded, `view-${viewingId}-journals`, t('journalsEmpty'));
+            }
+            if (key === 'milestones') {
+                return header + renderYearGroups(j.milestones.items, m => itemCard(m.title, m.status,
+                    `${t('addedLabel', { date: m.dateAdded })}${m.dateAchieved ? ' | ' + t('achievedLabel', { date: m.dateAchieved }) : ''}`, m.status === 'Achieved'),
+                    m => m.dateAdded, `view-${viewingId}-milestones`, t('milestonesEmpty'));
+            }
+            if (key === 'prayers') {
+                return header + renderYearGroups(j.prayers.items, pr => itemCard(pr.title, pr.status,
+                    `${t('addedLabel', { date: pr.dateAdded })}${pr.dateAnswered ? ' | ' + t('answeredLabel', { date: pr.dateAnswered }) : ''}`, pr.status === 'Answered'),
+                    pr => pr.dateAdded, `view-${viewingId}-prayers`, t('prayerBurdensEmpty'));
+            }
+            if (key === 'christianLife') {
+                const c = j.christianLife;
+                const stages = [[t('stageChildhood'), c.childhood], [t('stageAdolescence'), c.adolescence], [t('stageYoungAdult'), c.youngAdulthood], [t('stageAdult'), c.adulthood]];
+                return header + stages.map(([title, text]) => `
+                    <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm space-y-2">
+                        <h3 class="text-sm font-bold serif-font">${title}</h3>
+                        <p class="text-sm text-stone-700 whitespace-pre-line leading-relaxed">${text ? escapeHtml(text) : `<span class="text-stone-400">${t('nothingWritten')}</span>`}</p>
+                    </div>`).join('');
+            }
+            // profile
+            const p = j.profile;
+            const fields = [
+                [t('englishName'), p.englishName],
+                [t('chineseName'), [p.chineseName, p.chinesePinyin ? `(${p.chinesePinyin})` : ''].filter(Boolean).join(' ')],
+                [t('fAge'), p.yearBorn ? CURRENT_YEAR - p.yearBorn : ''],
+                [t('yearSaved'), p.yearSaved],
+                [t('yearBaptized'), p.yearBaptized],
+                [t('smallGroup'), p.smallGroup],
+                [t('functionBody'), p.functionInBody],
+                [t('bibleFreq'), freqName(p.bibleReadingFreq)],
+                [t('speakFreq'), freqName(p.speakingLeadingFreq)],
+                [t('phoneNumber'), p.phoneNumber]
+            ];
+            return header + `
+                <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    ${fields.filter(([, v]) => v !== '' && v !== undefined && v !== null).map(([label, v]) => `
+                        <div>
+                            <p class="text-xs font-bold text-stone-500 uppercase">${label}</p>
+                            <p class="text-sm text-charcoal">${escapeHtml(v)}</p>
+                        </div>`).join('')}
+                </div>`;
+        }
+
+        // Helper for YearCalculations
+        function formatYearDiff(yearVal, suffixLabel) {
+            const yr = parseInt(yearVal, 10);
+            if (!yr || isNaN(yr)) return "";
+            const diff = Math.max(0, CURRENT_YEAR - yr);
+            return `(${diff} ${suffixLabel})`;
+        }
+
+        // Update Calculated Labels on Profile
+        function updateProfileCalculatedLabels() {
+            const p = appData.profile;
+
+            // Pinyin is always derived from the Chinese Name (never typed by the user)
+            p.chinesePinyin = toPinyin(p.chineseName);
+            document.getElementById('profileChinesePinyin').value = p.chinesePinyin;
+
+
+            // Age, Years Saved, Years Baptized
+            const ageNum = parseInt(p.yearBorn, 10);
+            document.getElementById('calcAge').textContent = (!isNaN(ageNum) && ageNum > 1900) ? t('ageLabel', { n: Math.max(0, CURRENT_YEAR - ageNum) }) : '';
+
+            const savedNum = parseInt(p.yearSaved, 10);
+            document.getElementById('calcYearsSaved').textContent = (!isNaN(savedNum) && savedNum > 1900) ? `(${t('yearsSince', { n: Math.max(0, CURRENT_YEAR - savedNum) })})` : '';
+
+            const bapNum = parseInt(p.yearBaptized, 10);
+            document.getElementById('calcYearsBaptized').textContent = (!isNaN(bapNum) && bapNum > 1900) ? `(${t('yearsSince', { n: Math.max(0, CURRENT_YEAR - bapNum) })})` : '';
+
+            // Profile Picture Preview
+            const picPreview = document.getElementById('profilePicPreview');
+            if (p.profilePicture && p.profilePicture.trim() !== '') {
+                picPreview.innerHTML = `<img src="${p.profilePicture}" alt="Profile" class="w-full h-full object-cover">`;
+            } else {
+                picPreview.innerHTML = `👤`;
+            }
+        }
+
+        // Year sections for Journal, Goals and Prayers (grouped by the year submitted).
+        // The current year starts expanded; past years start collapsed.
+        // Open/closed choices are remembered across re-renders.
+        const yearOpenState = {};
+
+        function setYearOpen(stateKey, isOpen) {
+            yearOpenState[stateKey] = isOpen;
+        }
+
+        function renderYearGroups(items, renderItem, dateOf, sectionKey, emptyMsg) {
+            if (!items.length) return `<p class="text-sm text-stone-500">${emptyMsg}</p>`;
+            const years = [...new Set(items.map(i => String(dateOf(i)).slice(0, 4)))].sort((a, b) => b.localeCompare(a));
+            return years.map(year => {
+                const group = items.filter(i => String(dateOf(i)).slice(0, 4) === year);
+                const stateKey = `${sectionKey}-${year}`;
+                const isOpen = stateKey in yearOpenState ? yearOpenState[stateKey] : year === String(CURRENT_YEAR);
+                return `
+                    <details class="group/year bg-stone-50/60 rounded-xl border border-stone-200" ${isOpen ? 'open' : ''} ontoggle="setYearOpen('${stateKey}', this.open)">
+                        <summary class="flex items-center justify-between px-4 py-3 cursor-pointer select-none">
+                            <span class="font-bold text-charcoal serif-font">${year}</span>
+                            <span class="text-xs text-stone-500">${countEntries(group.length)}</span>
+                        </summary>
+                        <div class="space-y-3 p-3 pt-0">
+                            ${group.map(renderItem).join('')}
+                        </div>
+                    </details>`;
+            }).join('');
+        }
+
+        // ---- Topics (optional label on Journal, Goal and Prayer entries) ----
+        // topicFilters holds the topics ticked in each section's filter bar. Nothing ticked = show everything.
+        const topicFilters = { journals: new Set(), milestones: new Set(), prayers: new Set() };
+
+        function normalizeTopic(s) { return String(s ?? '').trim(); }
+
+        function topicBadge(topic) {
+            const tp = normalizeTopic(topic);
+            return tp ? `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-stone-100 text-stone-600 border border-stone-200">${escapeHtml(tp)}</span>` : '';
+        }
+
+        // Draws the multi-select topic chips for one section, using only the topics that exist in that section.
+        function renderTopicFilter(sectionKey, items) {
+            const el = document.getElementById(`${sectionKey}TopicFilter`);
+            const topics = [...new Set(items.map(i => normalizeTopic(i.topic)).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+            const active = topicFilters[sectionKey];
+            [...active].forEach(tp => { if (!topics.includes(tp)) active.delete(tp); }); // forget topics that no longer exist
+            if (!topics.length) { el.innerHTML = ''; return; }
+            const chips = topics.map(tp => {
+                const on = active.has(tp);
+                return `<button type="button" data-topic="${escapeHtml(tp)}" onclick="toggleTopicFilter('${sectionKey}', this.dataset.topic)" aria-pressed="${on}" class="text-xs px-3 py-1 rounded-full border transition ${on ? 'bg-olive text-white border-olive' : 'bg-white text-stone-600 border-stone-300 hover:border-olive'}">${escapeHtml(tp)}</button>`;
+            }).join('');
+            const clear = active.size ? `<button type="button" onclick="clearTopicFilter('${sectionKey}')" class="text-xs text-stone-500 underline px-2">${t('clearTopics')}</button>` : '';
+            el.innerHTML = `<span class="text-xs font-bold text-stone-500 uppercase mr-1">${t('filterByTopic')}</span>${chips}${clear}`;
+        }
+
+        function toggleTopicFilter(sectionKey, topic) {
+            const s = topicFilters[sectionKey];
+            if (s.has(topic)) s.delete(topic); else s.add(topic);
+            render();
+        }
+
+        function clearTopicFilter(sectionKey) {
+            topicFilters[sectionKey].clear();
+            render();
+        }
+
+        // Keeps entries whose topic matches any ticked topic. Nothing ticked = all entries.
+        function applyTopicFilter(sectionKey, items) {
+            const s = topicFilters[sectionKey];
+            return s.size ? items.filter(i => s.has(normalizeTopic(i.topic))) : items;
+        }
+
+        function emptyFor(sectionKey, emptyKey) {
+            return topicFilters[sectionKey].size ? t('noTopicMatch') : t(emptyKey);
+        }
+
+        // Render Data to UI
+        function render() {
+            const p = appData.profile;
+
+            // Welcome Message & Profile Inputs
+            document.getElementById('homeWelcome').textContent = t('welcomeBack', { name: p.englishName || t('member') });
+            document.getElementById('profileEnglishName').value = p.englishName || '';
+            document.getElementById('profileChineseName').value = p.chineseName || '';
+            document.getElementById('profileChinesePinyin').value = p.chinesePinyin || '';
+            document.getElementById('profilePicture').value = p.profilePicture || '';
+            document.getElementById('profileYearBorn').value = p.yearBorn || '';
+            document.getElementById('profileYearSaved').value = p.yearSaved || '';
+            document.getElementById('profileYearBaptized').value = p.yearBaptized || '';
+            document.getElementById('profileSmallGroup').value = p.smallGroup || '';
+            document.getElementById('profilePhone').value = p.phoneNumber || '';
+            document.getElementById('profileBibleFreq').value = p.bibleReadingFreq || 'Weekly';
+            document.getElementById('profileSpeakingFreq').value = p.speakingLeadingFreq || 'Weekly';
+            document.getElementById('profileBibleRead').value = p.bibleRead || '';
+            document.getElementById('profileFunctionInBody').value = p.functionInBody || '';
+
+            updateProfileCalculatedLabels();
+
+            // Update "Sharing With" button labels for each section
+            SHARING_SECTIONS.forEach(key => {
+                document.getElementById(`sharingSummary-${key}`).textContent = sharingSummary(appData[key]);
+            });
+
+            // Populate My Christian Life Inputs
+            const cl = appData.christianLife || {};
+            document.getElementById('lifeChildhood').value = cl.childhood || '';
+            document.getElementById('lifeAdolescence').value = cl.adolescence || '';
+            document.getElementById('lifeYoungAdulthood').value = cl.youngAdulthood || '';
+            document.getElementById('lifeAdulthood').value = cl.adulthood || '';
+
+            // Calculate Accomplishments (Lifetime & YTD)
+            const yearPrefix = String(CURRENT_YEAR);
+            const journalLifetime = appData.journals.items.length;
+            const journalYTD = appData.journals.items.filter(j => j.dateAdded && j.dateAdded.startsWith(yearPrefix)).length;
+
+            const completedMilestones = appData.milestones.items.filter(m => m.status === 'Achieved');
+            const milestoneLifetime = completedMilestones.length;
+            const milestoneYTD = completedMilestones.filter(m => m.dateAchieved && m.dateAchieved.startsWith(yearPrefix)).length;
+
+            const answeredPrayers = appData.prayers.items.filter(pr => pr.status === 'Answered');
+            const prayerLifetime = answeredPrayers.length;
+            const prayerYTD = answeredPrayers.filter(pr => pr.dateAnswered && pr.dateAnswered.startsWith(yearPrefix)).length;
+
+            document.getElementById('statJournalLifetime').textContent = journalLifetime;
+            document.getElementById('statJournalYTD').textContent = journalYTD;
+            document.getElementById('statMilestoneLifetime').textContent = milestoneLifetime;
+            document.getElementById('statMilestoneYTD').textContent = milestoneYTD;
+            document.getElementById('statPrayerLifetime').textContent = prayerLifetime;
+            document.getElementById('statPrayerYTD').textContent = prayerYTD;
+
+            // Topic suggestions for the Topic inputs in the add-entry popups
+            const allTopics = [...new Set([...appData.journals.items, ...appData.milestones.items, ...appData.prayers.items].map(i => normalizeTopic(i.topic)).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+            document.getElementById('topicSuggestions').innerHTML = allTopics.map(tp => `<option value="${escapeHtml(tp)}"></option>`).join('');
+
+            // Render Journals (No Titles)
+            renderTopicFilter('journals', appData.journals.items);
+            const journalList = document.getElementById('journalList');
+            journalList.innerHTML = renderYearGroups(applyTopicFilter('journals', appData.journals.items), j => `
+                <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm space-y-3">
+                    <p class="text-sm text-stone-700 whitespace-pre-line leading-relaxed">${linkifyText(j.content)}</p>
+                    <div class="pt-3 border-t border-stone-100 flex justify-between items-center text-xs">
+                        <span class="flex items-center gap-2 flex-wrap"><span class="text-stone-400 font-medium">${j.dateAdded}</span>${topicBadge(j.topic)}</span>
+                        <button onclick="confirmPermanentDelete(() => deleteJournal(${j.id}))" class="text-xs text-red-500 hover:bg-red-50 px-2 py-1.5 rounded">${t('delete')}</button>
+                    </div>
+                </div>
+            `, j => j.dateAdded, 'journals', emptyFor('journals', 'journalsEmpty'));
+
+            // Sort and Render Spiritual Goals
+            const goals = [...appData.milestones.items].sort((a, b) => {
+                if (a.status === 'Active' && b.status === 'Achieved') return -1;
+                if (a.status === 'Achieved' && b.status === 'Active') return 1;
+                const dateA = a.status === 'Achieved' ? a.dateAchieved : a.dateAdded;
+                const dateB = b.status === 'Achieved' ? b.dateAchieved : b.dateAdded;
+                return new Date(dateB) - new Date(dateA);
+            });
+            renderTopicFilter('milestones', appData.milestones.items);
+            const milestonesList = document.getElementById('milestonesList');
+            milestonesList.innerHTML = renderYearGroups(applyTopicFilter('milestones', goals), m => `
+                <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-charcoal ${m.status === 'Achieved' ? 'line-through text-stone-400' : ''}">${linkifyText(m.title)}</p>
+                        <div class="flex items-center space-x-2 mt-1">
+                            ${topicBadge(m.topic)}
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded ${m.status === 'Achieved' ? 'text-emerald-600 bg-emerald-50' : 'text-amber-600 bg-amber-50'}">
+                                ${statusName(m.status)}
+                            </span>
+                            <span class="text-[11px] text-stone-400">
+                                ${t('addedLabel', { date: m.dateAdded })} ${m.status === 'Achieved' && m.dateAchieved ? `| ${t('achievedLabel', { date: m.dateAchieved })}` : ''}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <input type="checkbox" class="w-3.5 h-3.5 rounded accent-emerald-600 focus:ring-emerald-600 cursor-pointer" title="${t('markAchieved')}" aria-label="${t('achievedAria')}" ${m.status === 'Achieved' ? 'checked' : ''} onchange="toggleMilestoneStatus(${m.id})">
+                        <button onclick="confirmPermanentDelete(() => deleteMilestone(${m.id}))" class="text-xs text-red-500 hover:bg-red-50 px-2 py-1.5 rounded">${t('delete')}</button>
+                    </div>
+                </div>
+            `, m => m.dateAdded, 'milestones', emptyFor('milestones', 'goalsEmpty'));
+
+            // Sort and Render Prayers
+            const prayers = [...appData.prayers.items].sort((a, b) => {
+                if (a.status === 'Active' && b.status === 'Answered') return -1;
+                if (a.status === 'Answered' && b.status === 'Active') return 1;
+                const dateA = a.status === 'Answered' ? a.dateAnswered : a.dateAdded;
+                const dateB = b.status === 'Answered' ? b.dateAnswered : b.dateAdded;
+                return new Date(dateB) - new Date(dateA);
+            });
+            renderTopicFilter('prayers', appData.prayers.items);
+            const prayerList = document.getElementById('prayerList');
+            prayerList.innerHTML = renderYearGroups(applyTopicFilter('prayers', prayers), pr => `
+                <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-charcoal">${linkifyText(pr.title)}</p>
+                        <div class="flex items-center space-x-2 mt-1">
+                            ${topicBadge(pr.topic)}
+                            <span class="text-[11px] font-semibold px-2 py-0.5 rounded ${pr.status === 'Answered' ? 'text-emerald-600 bg-emerald-50' : 'text-amber-600 bg-amber-50'}">
+                                ${statusName(pr.status)}
+                            </span>
+                            <span class="text-[11px] text-stone-400">
+                                ${t('addedLabel', { date: pr.dateAdded })} ${pr.status === 'Answered' && pr.dateAnswered ? `| ${t('answeredLabel', { date: pr.dateAnswered })}` : ''}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <input type="checkbox" class="w-3.5 h-3.5 rounded accent-emerald-600 focus:ring-emerald-600 cursor-pointer" title="${t('markAnswered')}" aria-label="${t('answeredAria')}" ${pr.status === 'Answered' ? 'checked' : ''} onchange="togglePrayerStatus(${pr.id})">
+                        <button onclick="confirmPermanentDelete(() => deletePrayer(${pr.id}))" class="text-xs text-red-500 hover:bg-red-50 px-2 py-1.5 rounded">${t('delete')}</button>
+                    </div>
+                </div>
+            `, pr => pr.dateAdded, 'prayers', emptyFor('prayers', 'prayersEmpty'));
+
+            // Render Events on Home Page
+            const eventsList = document.getElementById('eventsList');
+            eventsList.innerHTML = appData.events.map(e => `
+                <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm flex justify-between items-center">
+                    <div>
+                        <h3 class="font-bold text-charcoal text-sm">${e.title}</h3>
+                        <p class="text-xs text-stone-600 mt-0.5">🕒 ${e.time} &nbsp;|&nbsp; 📍 ${e.location}</p>
+                    </div>
+                    <span class="text-xs bg-stone-100 text-stone-700 px-3 py-1.5 rounded-lg font-medium">The Church in Edison</span>
+                </div>
+            `).join('');
+        }
+
+        // Actions & State Modifiers
+        // Converts Chinese characters to space-separated pinyin, e.g. "伟" -> "Wei". Returns "" if the library is unavailable.
+        function toPinyin(hanzi) {
+            if (!hanzi || !window.pinyinPro) return '';
+            try {
+                return pinyinPro.pinyin(hanzi, { toneType: 'none', type: 'array' })
+                    .map(s => String(s).trim())
+                    .filter(s => /[a-z]/i.test(s))
+                    .map(s => s.charAt(0).toUpperCase() + s.slice(1))
+                    .join(' ');
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function updateProfileField(field, value) {
+            appData.profile[field] = value;
+            saveData(false);
+            updateProfileCalculatedLabels();
+        }
+
+        function updateChristianLifeStage(stage, value) {
+            appData.christianLife[stage] = value;
+            saveData(false);
+        }
+
+        // "Sharing With" popup: draft is edited here and only written to appData on Save
+        let sharingDraft = { groups: [], people: [] };
+        let sharingSection = null;
+        let sharingOpenGroups = new Set();
+
+        function openSharingModal(key) {
+            sharingSection = key;
+            const sw = appData[key].sharedWith;
+            sharingDraft = { groups: [...sw.groups], people: [...sw.people] };
+            sharingOpenGroups = new Set(SMALL_GROUPS);
+            document.getElementById('sharingTitle').textContent = t('sharingTitle', { section: sectionLabel(key) });
+            renderSharingList();
+            openModal('sharingModal');
+        }
+
+        function renderSharingList() {
+            const d = sharingDraft;
+            document.getElementById('sharingList').innerHTML = SMALL_GROUPS.map(g => {
+                const members = appData.members
+                    .filter(m => m.group === g)
+                    .sort((a, b) => a.name.localeCompare(b.name));
+                const groupChecked = d.groups.includes(g);
+                const rows = members.map(m => {
+                    const checked = groupChecked || d.people.includes(m.id);
+                    return `
+                        <label class="flex items-center space-x-3 px-4 py-2 pl-12 hover:bg-stone-50 ${groupChecked ? 'opacity-60' : 'cursor-pointer'}">
+                            <input type="checkbox" class="rounded text-olive focus:ring-olive" ${checked ? 'checked' : ''} ${groupChecked ? 'disabled' : ''} onchange="toggleSharingPerson('${m.id}', this.checked)">
+                            <span class="text-sm text-charcoal">${escapeHtml(m.name)}</span>
+                        </label>`;
+                }).join('');
+                return `
+                    <details class="border-b border-stone-200" ${sharingOpenGroups.has(g) ? 'open' : ''} ontoggle="setSharingGroupOpen('${g}', this.open)">
+                        <summary class="flex items-center justify-between px-4 py-3 bg-stoneBg cursor-pointer select-none">
+                            <span class="flex items-center space-x-3">
+                                <input type="checkbox" class="rounded text-olive focus:ring-olive" ${groupChecked ? 'checked' : ''} onclick="event.stopPropagation()" onchange="toggleSharingGroup('${g}', this.checked)">
+                                <span class="text-sm font-bold text-charcoal">${groupName(g)}</span>
+                            </span>
+                            <span class="text-xs text-stone-500">${countMembers(members.length)}</span>
+                        </summary>
+                        ${rows || `<p class="px-4 py-2 pl-12 text-xs text-stone-500">${t('noMembers')}</p>`}
+                    </details>`;
+            }).join('');
+        }
+
+        function setSharingGroupOpen(g, isOpen) {
+            if (isOpen) sharingOpenGroups.add(g); else sharingOpenGroups.delete(g);
+        }
+
+        function toggleSharingGroup(g, checked) {
+            sharingDraft.groups = sharingDraft.groups.filter(x => x !== g);
+            if (checked) sharingDraft.groups.push(g);
+            renderSharingList();
+        }
+
+        function toggleSharingPerson(id, checked) {
+            sharingDraft.people = sharingDraft.people.filter(x => x !== id);
+            if (checked) sharingDraft.people.push(id);
+            renderSharingList();
+        }
+
+        function saveSharing() {
+            appData[sharingSection].sharedWith = { groups: [...sharingDraft.groups], people: [...sharingDraft.people] };
+            closeModal('sharingModal');
+            saveData();
+        }
+
+        function toggleMilestoneStatus(id) {
+            const m = appData.milestones.items.find(item => item.id === id);
+            if (m) {
+                if (m.status === 'Active') {
+                    m.status = 'Achieved';
+                    m.dateAchieved = new Date().toISOString().split('T')[0];
+                } else {
+                    m.status = 'Active';
+                    m.dateAchieved = '';
+                }
+                saveData();
+            }
+        }
+
+        function togglePrayerStatus(id) {
+            const p = appData.prayers.items.find(item => item.id === id);
+            if (p) {
+                if (p.status === 'Active') {
+                    p.status = 'Answered';
+                    p.dateAnswered = new Date().toISOString().split('T')[0];
+                } else {
+                    p.status = 'Active';
+                    p.dateAnswered = '';
+                }
+                saveData();
+            }
+        }
+
+        let pendingDelete = null;
+
+        function confirmPermanentDelete(deleteFn) {
+            pendingDelete = deleteFn;
+            openModal('deleteConfirmModal');
+        }
+
+        function closeDeleteConfirm() {
+            pendingDelete = null;
+            closeModal('deleteConfirmModal');
+        }
+
+        function runPendingDelete() {
+            const fn = pendingDelete;
+            closeDeleteConfirm();
+            if (fn) fn();
+        }
+
+        function deleteJournal(id) {
+            appData.journals.items = appData.journals.items.filter(j => j.id !== id);
+            saveData();
+        }
+
+        function deleteMilestone(id) {
+            appData.milestones.items = appData.milestones.items.filter(m => m.id !== id);
+            saveData();
+        }
+
+        function deletePrayer(id) {
+            appData.prayers.items = appData.prayers.items.filter(p => p.id !== id);
+            saveData();
+        }
+
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+
+        function saveJournalEntry() {
+            const content = document.getElementById('newJournalContent').value.trim();
+            if (!content) {
+                alert(t('alertReflection'));
+                return;
+            }
+
+            appData.journals.items.unshift({
+                id: Date.now(),
+                content,
+                dateAdded: new Date().toISOString().split('T')[0],
+                topic: normalizeTopic(document.getElementById('newJournalTopic').value)
+            });
+
+            document.getElementById('newJournalContent').value = '';
+            document.getElementById('newJournalTopic').value = '';
+            closeModal('journalModal');
+            saveData();
+        }
+
+        function saveGoalEntry() {
+            const title = document.getElementById('newGoalTitle').value.trim();
+            if (!title) {
+                alert(t('alertGoal'));
+                return;
+            }
+
+            appData.milestones.items.unshift({
+                id: Date.now(),
+                title,
+                status: 'Active',
+                dateAdded: new Date().toISOString().split('T')[0],
+                dateAchieved: '',
+                topic: normalizeTopic(document.getElementById('newGoalTopic').value)
+            });
+
+            document.getElementById('newGoalTitle').value = '';
+            document.getElementById('newGoalTopic').value = '';
+            closeModal('goalModal');
+            saveData();
+        }
+
+        function savePrayerEntry() {
+            const title = document.getElementById('newPrayerTitle').value.trim();
+            if (!title) {
+                alert(t('alertPrayer'));
+                return;
+            }
+
+            appData.prayers.items.unshift({
+                id: Date.now(),
+                title,
+                status: 'Active',
+                dateAdded: new Date().toISOString().split('T')[0],
+                dateAnswered: '',
+                topic: normalizeTopic(document.getElementById('newPrayerTopic').value)
+            });
+
+            document.getElementById('newPrayerTitle').value = '';
+            document.getElementById('newPrayerTopic').value = '';
+            closeModal('prayerModal');
+            saveData();
+        }
+
+        // ---- Background music (starts on load, loops, toggled by the header sound icon) ----
+        const bgMusic = new Audio('Christ-is-the-Tree-of-Life.mp3');
+        bgMusic.loop = true;
+        let musicPaused = false; // true only when the user has pressed the icon to pause
+
+        function updateSoundIcon() {
+            const btn = document.getElementById('soundToggle');
+            if (musicPaused) {
+                btn.textContent = '🔇';
+                btn.setAttribute('aria-label', t('soundPlay'));
+                btn.title = t('soundPlay');
+            } else {
+                btn.textContent = '🔊';
+                btn.setAttribute('aria-label', t('soundPause'));
+                btn.title = t('soundPause');
+            }
+        }
+
+        function playMusic() {
+            return bgMusic.play().catch(() => { /* blocked by browser until a user gesture */ });
+        }
+
+        function toggleMusic() {
+            // Decide from what is actually happening, so a click while autoplay is still blocked starts the music
+            if (bgMusic.paused) {
+                musicPaused = false;
+                playMusic();
+            } else {
+                musicPaused = true;
+                bgMusic.pause();
+            }
+            updateSoundIcon();
+        }
+
+        // Browsers often block audio that starts without a user gesture.
+        // If the autoplay attempt is blocked, start the music on the first click, tap or key press instead.
+        const AUTOPLAY_EVENTS = ['pointerdown', 'keydown', 'touchstart', 'touchend', 'wheel', 'touchmove', 'scroll'];
+        function onFirstGesture(e) {
+            if (musicPaused) return;
+            // The sound button handles its own click; starting here too would make it pause right after
+            if (e.target.closest && e.target.closest('#soundToggle')) return;
+            playMusic().then(() => {
+                if (!bgMusic.paused) {
+                    AUTOPLAY_EVENTS.forEach(evt => document.removeEventListener(evt, onFirstGesture, true));
+                }
+            });
+        }
+
+        try {
+            playMusic().then(() => {
+                if (!bgMusic.paused) return;
+                AUTOPLAY_EVENTS.forEach(evt => document.addEventListener(evt, onFirstGesture, { capture: true, passive: true }));
+            });
+        } catch (e) {
+            AUTOPLAY_EVENTS.forEach(evt => document.addEventListener(evt, onFirstGesture, { capture: true, passive: true }));
+        }
+
+        // Initial render on load, in the language the member chose last time on this device
+        applyLanguage();
+    </script>
+</body>
+</html>

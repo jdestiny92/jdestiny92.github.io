@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#101827" />
-  <meta name="description" content="Choose a game to play: Auto-Battler or Flip or Skip." />
-  <title>Choose Your Game</title>
+  <meta name="description" content="Choose an app to open: Auto-Battler, Flip or Skip, or Spiritual Walk." />
+  <title>Choose Your Application</title>
   <style>
     :root {
       color-scheme: dark;
@@ -53,7 +53,7 @@
       line-height: 1.6;
       text-align: center;
     }
-    .games { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .games { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
     .game {
       --accent: #8aa7ff;
       position: relative;
@@ -92,6 +92,7 @@
     .game:focus-visible { box-shadow: 0 0 0 3px var(--accent), 0 20px 55px rgba(0, 0, 0, .22); }
     .auto { --accent: #89a5ff; }
     .flip { --accent: #e7bd69; }
+    .walk { --accent: #8fc3a0; }
     .icon {
       display: grid;
       width: 58px;
@@ -132,25 +133,31 @@
 </head>
 <body>
   <main>
-    <p class="eyebrow">Julian’s Games</p>
-    <h1>Choose your game</h1>
-    <p class="intro">Pick a game and jump right in.</p>
+    <p class="eyebrow">Julian’s Applications</p>
+    <h1>Choose your application</h1>
+    <p class="intro">Pick an application and jump right in.</p>
 
-    <nav class="games" aria-label="Available games">
-      <a class="game auto" href="./autobattler/" aria-label="Play Auto-Battler">
+    <nav class="games" aria-label="Available applications">
+      <a class="game auto" href="./autobattler/index.html" aria-label="Play Auto-Battler">
         <span class="icon" aria-hidden="true">⚔</span>
         <h2>Auto-Battler</h2>
         <p class="description">Build your team, plan your formation, and battle your way to victory.</p>
         <span class="launch">Play Auto-Battler <span class="arrow" aria-hidden="true">→</span></span>
       </a>
-      <a class="game flip" href="./flip_or_skip/" aria-label="Play Flip or Skip">
+      <a class="game flip" href="./flip_or_skip/index.html" aria-label="Play Flip or Skip">
         <span class="icon" aria-hidden="true">♠</span>
         <h2>Flip or Skip</h2>
         <p class="description">Test your luck and make the right call in this card game.</p>
         <span class="launch">Play Flip or Skip <span class="arrow" aria-hidden="true">→</span></span>
       </a>
+      <a class="game walk" href="./spiritual_walk_app/index.html" aria-label="Open Spiritual Walk App">
+        <span class="icon" aria-hidden="true">✝</span>
+        <h2>Spiritual Walk</h2>
+        <p class="description">Reflect, pray, and track your spiritual journey with The Church in Edison.</p>
+        <span class="launch">Open Spiritual Walk <span class="arrow" aria-hidden="true">→</span></span>
+      </a>
     </nav>
-    <footer>Choose a game to open it.</footer>
+    <footer>Choose an application to open it.</footer>
   </main>
 </body>
 </html>
