@@ -88,13 +88,18 @@
                 <!-- Daily Verse Banner -->
                 <div class="bg-gradient-to-r from-olive to-emerald-800 text-white p-6 rounded-2xl shadow-md">
                     <span class="text-xs uppercase bg-white bg-opacity-20 px-2.5 py-1 rounded-full font-semibold" data-i18n="dailyEncouragement">Daily Encouragement</span>
-                    <h2 class="text-xl md:text-2xl serif-font mt-3 italic" data-i18n="verseText">"Thy word is a lamp unto my feet, and a light unto my path."</h2>
-                    <p class="text-sm mt-2 text-stone-200" data-i18n="verseRef">— Psalm 119:105</p>
+                    <h2 id="dailyVerseText" class="text-xl md:text-2xl serif-font mt-3 italic"></h2>
+                    <p id="dailyVerseRef" class="text-sm mt-2 text-stone-200"></p>
                 </div>
 
                 <!-- Welcome Message -->
                 <div class="text-xl md:text-2xl serif-font font-bold text-charcoal" style="text-align: center;">
                     <i id="homeWelcome"></i> 🙏
+                </div>
+
+                <!-- View another member's shared journey -->
+                <div class="flex justify-center">
+                    <button onclick="openSaintModal()" class="text-sm bg-stone-800 text-white px-4 py-2 rounded-lg font-medium hover:bg-opacity-90 transition shadow" data-i18n="saintBtn">View a Saint's Journey</button>
                 </div>
 
                 <!-- Accomplishments to Celebrate -->
@@ -160,6 +165,15 @@
                     </div>
                 </div>
 
+                <!-- Activity Feed: recent activity from people who have shared with you -->
+                <div class="space-y-3">
+                    <div>
+                        <h3 class="text-xl serif-font font-bold text-charcoal" data-i18n="feedTitle">📣 Activity Feed</h3>
+                        <p class="text-xs text-stone-600" data-i18n="feedSub">Recent updates from saints who have shared with you.</p>
+                    </div>
+                    <div id="activityFeed" class="space-y-2"></div>
+                </div>
+
                 <!-- Church Events Section on Home Page -->
                 <div class="space-y-3">
                     <div>
@@ -171,10 +185,6 @@
                     </div>
                 </div>
 
-                <!-- View another member's shared journey -->
-                <div class="flex justify-center">
-                    <button onclick="openSaintModal()" class="text-sm bg-stone-800 text-white px-4 py-2 rounded-lg font-medium hover:bg-opacity-90 transition shadow" data-i18n="saintBtn">View a Saint's Journey</button>
-                </div>
             </div>
 
             <!-- VIEW: FAITH JOURNAL -->
@@ -302,9 +312,10 @@
                 <div class="bg-white p-6 rounded-xl border border-stone-200 shadow-sm space-y-6">
                     <!-- Profile Picture Section -->
                     <div class="flex items-center space-x-5 pb-5 border-b border-stone-100">
-                        <div id="profilePicPreview" class="w-20 h-20 rounded-full bg-stone-200 border-2 border-stone-300 flex items-center justify-center text-stone-500 text-2xl font-bold overflow-hidden">
+                        <button type="button" id="profilePicPreview" onclick="document.getElementById('profilePicFile').click()" data-i18n-title="picUpload" title="Upload a photo" class="w-20 h-20 shrink-0 rounded-full bg-stone-200 border-2 border-stone-300 hover:border-olive cursor-pointer flex items-center justify-center text-stone-500 text-2xl font-bold overflow-hidden transition">
                             👤
-                        </div>
+                        </button>
+                        <input type="file" id="profilePicFile" accept="image/*" class="hidden" onchange="handleProfilePicUpload(this)">
                         <div class="space-y-1 flex-1">
                             <label class="block text-xs font-bold text-stone-500 uppercase" data-i18n="profilePicLabel">Profile Picture URL (Optional)</label>
                             <input type="text" id="profilePicture" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2 text-sm" data-i18n-placeholder="phPicture" placeholder="Leave blank or paste image URL..." oninput="updateProfileField('profilePicture', this.value)">
@@ -565,6 +576,18 @@
 
     <!-- JavaScript Application Logic & LocalStorage State Management -->
     <script>
+        // Daily verse: one per day of the year, from 365_randomized_bible_verses.csv ([reference, text], day 1 first).
+        // Embedded here because browsers block reading a local CSV when the page is opened from disk.
+        const DAILY_VERSES = [["Ephesians 5:8","For you were once darkness, but now you are light in the Lord. Live as children of light"],["Matthew 5:10","Blessed are those who are persecuted because of righteousness, for theirs is the kingdom of heaven."],["Psalm 28:7","The Lord is my strength and my shield; my heart trusts in Him."],["1 Peter 2:2-5","Like newborn babies, crave pure spiritual milk, so that by it you may grow up in your salvation, now that you have tasted that the Lord is good. As you come to Him, the living Stone...you also, like living stones, are being built into a spiritual house to be a holy priesthood, offering spiritual sacrifices acceptable to God through Jesus Christ."],["Matthew 21:22","If you believe, you will receive whatever you ask for in prayer."],["John 14:26","The Holy Spirit, whom the Father will send in My name, will teach you all things and will remind you of everything I have said to you."],["Psalm 94:12-14","Blessed is the man you discipline, O Lord, the man you teach from your law; you grant Him relief from the days of trouble, till a pit is dug for the wicked. For the Lord will not reject His people; He will never forsake His inheritance."],["Ephesians 1:4","He chose us in Him before the creation of the world to be holy and blameless in His sight."],["1 John 2:23","Whoever acknowledges the Son has the Father also."],["Romans 9:16","It does not, therefore, depend on man's desire or effort, but on God's mercy."],["Isaiah 40:11","He tends His flock like a shepherd: He gathers the lambs in His arms and carries them close to His heart; He gently leads those that have young."],["Romans 4:5","To the man who does not work but trusts God who justifies the wicked, His faith is credited as righteousness."],["Ephesians 5:25-27","Christ loved the church and gave Himself up for her to make her holy, cleansing her by the washing with water through the word, and to present her to Himself as a radiant church, without stain or wrinkle or any other blemish."],["Psalm 91:4","He will cover you with His feathers, and under His wings you will find refuge; His faithfulness will be your shield and rampart."],["Jeremiah 32:40","I will never stop doing good to them."],["James 4:10","Humble yourselves before the Lord, and He will lift you up."],["Psalm 73:25-26","Whom have I in heaven but you? And being with you, I desire nothing on earth. My flesh and my heart may fail, but God is the strength of my heart and my portion forever."],["2 Corinthians 1:7","And our hope for you is firm, because we know that just as you share in our sufferings, so also you share in our comfort."],["Isaiah 25:8","The Sovereign Lord will wipe away the tears from all faces."],["Psalm 67:7","God will bless us, and all the ends of the earth will fear Him."],["John 10:28","I give them eternal life, and they shall never perish; no one can snatch them out of My hand."],["Psalm 142:3","When my spirit grows faint within me, it is you who knows my way."],["Matthew 7:9-11","Which of you, if His Son asks for bread, will give Him a stone? Or if He asks for a fish, will give Him a snake? If you, then, though you are evil, know how to give good gifts to your children, how much more will your Father in heaven give good gifts to those who ask Him?"],["Jeremiah 31:34","I will forgive their wickedness and will remember their sins no more."],["Jeremiah 17:14","Heal me, O Lord, and I will be healed; save me and I will be saved, for you are the one I praise."],["Psalm 23:6","Surely goodness and love will follow me all the days of my life, and I will dwell in the house of the Lord forever."],["Isaiah 49:25","I will contend with those who contend with you, and your children I will save."],["Psalm 65:2,5","O you who hear prayer, to you all men will come...You answer us with awesome deeds of righteousness, O God our Savior."],["1 John 5:11-12","God has given us eternal life, and this life is in His Son. He who has the Son has life; He who does not have the Son of God does not have life."],["Jeremiah 15:19","If you repent, I will restore you that you may serve."],["2 Corinthians 5:17","Therefore, if anyone is in Christ, He is a new creation; the old has gone, the new has come!"],["Jeremiah 24:7","I will give them a heart to know Me, that I am the Lord. They will be My people, and I will be their God, for they will return to Me with all their heart."],["Romans 8:26-27","The Spirit helps us in our weakness. We do not know what we ought to pray, but the Spirit Himself intercedes for us with groans that words cannot express. And He who searches our hearts knows the mind of the Spirit, because the Spirit intercedes for the saints in accordance with God's will."],["Proverbs 3:5-6","Trust in the Lord with all your heart and lean not on your own understanding; in all your ways acknowledge Him, and He will make your paths straight."],["John 1:12","To all who received Him, to those who believed in His name, He gave the right to become children of God."],["2 Chronicles 7:14","If My people, who are called by My name, will humble themselves and pray and seek My face and turn from their wicked ways, then I will hear from heaven and will forgive their sin and will heal their land."],["Psalm 10:14","But you, O God, do see trouble and grief; you consider it to take it in hand. The victim commits Himself to you; you are the helper of the fatherless."],["Jeremiah 31:13","I will give them comfort and joy instead of sorrow."],["Isaiah 55:7","Let the wicked forsake his way and the evil man his thoughts. Let him turn to the Lord, and He will have mercy on him, and to our God, for He will freely pardon."],["Isaiah 57:15","I, the Lord, live in a high and holy place, but also with Him who is contrite and lowly in spirit, to revive the spirit of the lowly and revive the heart of the contrite."],["Psalm 37:40","The Lord helps them and delivers them; He delivers them from the wicked and saves them, because they take refuge in Him."],["1 Peter 3:12","The eyes of the Lord are on the righteous and His ears are attentive to their prayer."],["Psalm 34:22","The Lord redeems His servants; no one who takes refuge in Him will be condemned."],["Psalm 41:1","Blessed is He who has regard for the weak; the Lord delivers Him in His times of trouble."],["Psalm 89:33","I will not take My love from him, nor will I ever betray My faithfulness."],["Hosea 6:3","Let us acknowledge the Lord; let us press on to acknowledge Him. As surely as the sun rises, He will appear; He will come to us like the winter rains, like the spring rains that water the earth"],["2 Timothy 1:7","For God did not give us a spirit of timidity, but a spirit of power, of love and of self-discipline."],["Proverbs 16:9","In His heart a man plans His course, but the Lord determines His steps."],["Ephesians 2:14","He Himself is our peace."],["1 John 5:18","We know that anyone born of God does not continue to sin; the one who was born of God keeps Him safe, and the evil one does not touch Him."],["Psalm 25:9","He guides the humble in what is right and teaches them His way."],["Luke 11:9","Ask and it will be given to you: seek and you will find; knock and the door will be opened to you."],["Psalm 30:5","Weeping may remain for a night, but rejoicing comes in the morning."],["John 8:12","Whoever follows Me will never walk in darkness, but will have the light of life."],["Psalm 50:15","Call upon Me in the day of trouble; I will deliver you, and you will honor Me."],["Psalm 32:8","I will instruct you and teach you in the way you should go."],["Psalm 97:11","Light is shed upon the righteous and joy on the upright in heart."],["1 Thessalonians 4:13-14","We do not want you to be ignorant about those who fall asleep, or to grieve like the rest of men, who have no hope. We believe that Jesus died and rose again and so we believe that God will bring with Jesus those who have fallen asleep in Him."],["John 3:18","Whoever believes in Jesus is not condemned."],["Isaiah 41:13","I am the Lord, your God, who takes hold of your right hand and says to you, Do not fear; I will help you."],["Matthew 5:9","Blessed are the peacemakers, for they will be called sons of God."],["2 Corinthians 6:18","I will be a Father to you, and you will be My sons and daughters."],["John 5:25","The dead will hear the voice of the Son of God and those who hear will live."],["Psalm 119:50","Your promise renews my life."],["Psalm 31:19","How great is your goodness, which you have stored up for those who fear you, which you bestow in the sight of men on those who take refuge in you."],["Nehemiah 8:10","The joy of the Lord is your strength."],["2 Corinthians 10:4-5","The weapons we fight with are not the weapons of the world. On the contrary, they have divine power to demolish strongholds. We demolish arguments and every pretension that sets itself up against the knowledge of God, and we take captive every thought to make it obedient to Christ."],["Revelation 21:3-4","God Himself will be with them and be their God. He will wipe every tear from their eyes. There will be no more death or mourning or crying or pain, for the old order of things has passed away."],["2 Corinthians 5:21","God made Him who had no sin to be sin for us, so that in Him we might become the righteousness of God."],["Psalm 91:11","For He will command His angels concerning you to guard you in all your ways;"],["Ephesians 3:19-19","And I pray that...together with all the saints, [you may] know the love of Christ that surpasses knowledge - that you may be filled to measure of all the fullness of God."],["Isaiah 30:21","Whether you turn to the right or to the left, your ears will hear a voice behind you, saying, \"This is the way; walk in it.\""],["Isaiah 58:9","Then you will call, and the Lord will answer; you will cry for help, and He will say, \"Here am I\"."],["1 Thessalonians 4:3","It is God's will that you should be holy."],["Isaiah 40:28","The Lord is the everlasting God, the Creator of the ends of the earth. He will not grow tired or weary, and His understanding no one can fathom. He gives strength to the weary and increases the power of the weak."],["2 Timothy 2:13","if we are faithless, He will remain faithful, for He cannot disown Himself."],["Psalm 37:28","For the Lord loves the just and will not forsake His faithful one. They will be protected forever."],["John 16:24","Ask and you will receive, and your joy will be complete."],["Romans 2:7","To those who by persistence in doing good seek glory, honor and immortality, He will give eternal life."],["Psalm 116:6","The Lord protects the simplehearted."],["John 8:34-36","Everyone who sins is a slave to sin. Now a slave has no permanent place in the family, but a Son belongs to it forever. So if the Son sets you free, you will be free indeed."],["1 John 5:14-15","If we ask anything according to His will, He hears us. And if we know that He hears us - whatever we ask - we know that we have what we asked of Him."],["Jeremiah 20:13","He rescues the life of the needy from the hands of the wicked."],["Isaiah 51:11","Everlasting joy will crown their heads. Gladness and joy will overtake them, and sorrow and sighing will flee away."],["1 Peter 1:3-5","In His great mercy He has given us new birth into a living hope through the resurrection of Jesus Christ from the dead, and into an inheritance that can never perish, spoil or fade - kept in heaven for you who through faith are shielded by God's power until the coming of the salvation that is ready to be revealed in the last time."],["John 14:27","Peace I leave with you; My peace I give you."],["Psalm 27:10","Though my father and mother forsake me, the Lord will receive me."],["John 16:13","When He, the Spirit of Truth, comes, He will guide you into all truth."],["2 Corinthians 9:10-11","Now He who supplies seed to the sower and bread for food will also supply and increase your store of seed and will enlarge the harvest of your righteousness. You will be made rich in every way so that you can be generous on every occasion."],["Isaiah 26:19","But your dead will live; their bodies will rise. You who dwell in the dust, wake up and shout for joy."],["1 Samuel 17:47","It is not by sword or spear that the Lord saves; for the battle is the Lord's."],["Deuteronomy 33:27","The eternal God is your refuge, and underneath are the everlasting arms. He will drive out your enemy before you, saying, ‘Destroy Him!’"],["2 Timothy 1:12","I know whom I have believed, and am convinced that He is able to guard what I have entrusted to Him for that day."],["Acts 1:11","This same Jesus, who has been taken from you into heaven, will come back in the same way you have seen Him go into heaven."],["James 5:14-15","Is any one of you sick? He should call the elders of the church to pray over Him and anoint Him with oil in the name of the Lord. And the prayer offered in faith will make the sick person well; the Lord will raise Him up."],["Psalm 103:12-14","As far as the east is from the west, so far has He removed our transgressions from us. As a Father has compassion on His children, so the Lord has compassion on those who fear Him; for He knows how we are formed, He remembers that we are dust."],["John 12:26","My Father will honor the one who serves Me."],["Isaiah 40:31","Those who hope in the Lord will renew their strength."],["Jeremiah 29:13","You will seek Me and find Me when you seek Me with all your heart."],["Isaiah 59:1","Surely, the arm of the Lord is not too short to save, nor His ear too dull to hear."],["Genesis 28:15","I am with you and will watch over you wherever you go, and I will bring you back to this land. I will not leave you until I have done what I have promised."],["Psalm 147:6","The Lord sustains the humble but casts the wicked to the ground."],["1 John 1:9","If we confess our sins, He is faithful and just and will forgive us our sins and purify us from all unrighteousness."],["Isaiah 58:11","The Lord will guide you always; He will satisfy your needs in a sun-scorched land and will strengthen your frame."],["Leviticus 26:45","I will remember the covenant"],["Psalm 107:9","He satisfies the thirsty and fills the hungry with good things."],["Acts 16:31","Believe in the Lord Jesus, and you will be saved - you and your household."],["Galatians 3:26","You are all sons of God through faith in Christ Jesus."],["Exodus 33:14","My Presence will go with you, and I will give you rest."],["Isaiah 41:10","I will strengthen you and help you; I will uphold you with My righteous right hand."],["John 6:35","I am the bread of life. He who comes to Me will never go hungry, and he who believes in Me will never be thirsty."],["Psalm 145:14","The Lord upholds all those who fall and lifts up all who are bowed down."],["Psalm 145:19","He fulfills the desires of those who fear Him."],["1 Thessalonians 3:3","The Lord is faithful, and He will strengthen and protect you from the evil one."],["Psalm 72:13","He will take pity on the weak and the needy and save the needy from death."],["James 4:8","Come near to God and He will come near to you."],["John 16:27","The Father Himself loves you because you have loved Me and have believed that I came from God."],["Isaiah 41:10","So do not fear, for I am with you; do not be dismayed, for I am your God."],["Numbers 14:9","The Lord is with us."],["Matthew 10:30-31","The very hairs of your head are all numbered. So don't be afraid; you are worth more than many sparrows."],["Ezekiel 34:26","I will send down showers in season; there will be showers of blessing."],["Isaiah 43:2","When you pass through the waters, I will be with you."],["Psalms 55:22","Cast thy burden upon the Lord, and He shall sustain thee: He shall never suffer the righteous to be moved."],["Joel 2:29","Even on My servants, both men and women, I will pour out My Spirit in those days."],["Isaiah 1:18","Come now, let us reason together,” says the Lord. “Though your sins are like scarlet, they shall be as white as snow; though they are red as crimson, they shall be like wool."],["Psalm 37:34","Wait for the Lord and keep His way. He will exalt you to possess the land."],["John 14:16-17","I will ask the Father, and He will give you another Counselor to be with you forever-the Spirit of Truth."],["John 6:37-39","All that the Father gives Me will come to Me, and whoever comes to Me I will never drive away. For I have come down from heaven not to do My will but to do the will of Him who sent Me. And this is the will of Him who sent Me, that I shall lose none of all that He has give Me, but raise them up at the last day."],["Phil 3:21","The Lord Jesus Christ, who, by the power that enables Him to bring everything under His control, will transform our lowly bodies so that they will be like His glorious body."],["Isaiah 40:29","I will bind up the injured and strengthen the weak."],["Romans 8:32","He who did not spare His own Son, but gave Him up for us all-how will He not also, along with Him, graciously give us all things?"],["Psalm 3:3","You are a shield around me, O Lord, my Glorious One, who lifts up my head."],["Philippians 1:6","He who began a good work in you will carry it on to completion until the day of Christ Jesus."],["Isaiah 57:2","Those who walk uprightly enter into peace; they find rest as they lie in death."],["Psalm 46:1","God is our refuge and strength, an ever present help in trouble."],["Psalm 37:10-11","A little while, and the wicked will be no more; though you look for them, they will not be found. But the meek will inherit the land and enjoy great peace."],["1 Peter 2:9","You are a chosen people, a royal priesthood, a holy nation, a people belonging to God, that you may declare the praises of Him who called you out of darkness into His wonderful light."],["1 Corinthians 10:13","God is faithful; He will not let you be tempted beyond what you can bear. But when you are tempted, He will also provide a way out so that you can stand up under it."],["John 14:13","I will do whatever you ask in My name, so that the Son may bring glory to the Father."],["Isaiah 30:15","In repentance and rest is your salvation, in quietness and trust is your strength."],["Matthew 11:29","Take My yoke upon you and learn from Me, for I am gentle and humble in heart, and you will find rest for your souls."],["1 Samuel 2:8-9","He raises the poor from the dust and lifts the needy from the ash heap; He seats them with princes and has them inherit a throne of honor. For the foundations of the earth are the Lord's; upon them He has set the world. He will guard the feet of His saints."],["Matthew 7:7","Ask and it will be given to you; seek and you will find; knock and the door will be opened to you."],["Hebrews 9:28","Christ was sacrificed once to take away the sins of many people; and He will appear a second time, not to bear sin, but to bring salvation to those who are waiting for Him."],["Psalm 130:3-4","If you, O Lord, kept a record of sins, O Lord, who could stand? But with you there is forgiveness."],["Jeremiah 17:10","I the Lord search the heart and examine the mind, to reward a man according to His conduct."],["Psalm 18:27-28","You save the humble but bring low those whose eyes are haughty."],["Psalm 27:5","in the day of trouble He will keep me safe in His dwelling; He will hide me in the shelter of His tabernacle and set me high upon a rock."],["James 1:12","Blessed is the man who perseveres under trial, because when He has stood the test, He will receive the crown of life that God has promised to those who love Him."],["John 15:7","If you remain in Me, and My words remain in you, ask whatever you wish, and it will be given you."],["1 Corinthians 3:8-9","The man who plants and the man who waters have one purpose, and each will be rewarded according to his own labor. For we are God's fellow workers."],["Joel 3:16","The Lord will be a refuge for His people."],["James 1:5","If any of you lacks wisdom, He should ask God, who gives generously to all without finding fault, and it will be given to Him."],["Psalm 138:7","Though I walk in the midst of trouble, you preserve my life; you stretch out your hand against the anger of my foes, with your right hand you save me."],["Malachi 3:17","\"They will be Mine,\" says the Lord Almighty, \"in the day when I make up My treasured possession.\""],["Psalm 111:5","He provides food for those who fear Him."],["Luke 12:12","The Holy Spirit will teach you at that time what you should say."],["1 Peter 5:4","When the Chief Shepherd appears, you will receive the crown of glory that will never fade."],["1 Corinthians 15:51-52","We will not all sleep, but we will all be changed...the dead will be raised imperishable, and we will be changed."],["Isaiah 11:4","With righteousness He will judge the needy, with justice He will give decisions for the poor of the earth."],["Isaiah 50:7","Because the Sovereign Lord helps me, I will not be disgraced. Therefore have I set my face like flint, and I know I will not be put to shame."],["Psalm 12:7","Lord, you will keep us safe and protect us...forever."],["Philippians 4:9","Whatever you have learned or received or heard from me, or seen in me - put it into practice. And the God of peace will be with you."],["Deuteronomy 8:18","Remember the Lord your God, for it is He who gives you the ability to produce wealth."],["1 John 3:2","We know that when He appears, we shall be like Him, for we shall see Him as He is."],["Deuteronomy 10:21","He is your praise; He is your God, who performed for you those great and awesome wonders you saw with your own eyes."],["John 15:10-11","If you obey My commands, you will remain in My love, just as I have obeyed My Father's commands and remain in His love. I have told you this so that My joy may be in you, and that your joy may be complete."],["Psalm 5:12","For surely, O Lord, you bless the righteous; you surround them with your favor as with a shield"],["Matthew 28:20","Surely I will be with you always, to the very end of the age."],["Isaiah 51:6","My salvation will last forever."],["Matthew 5:7","Blessed are the merciful, for they will be shown mercy."],["Psalm 54:4","Surely God is my help; the Lord is the one who sustains me."],["Matthew 6:4","Your Father, who sees what is done in secret, will reward you."],["Isaiah 63:16","You, O Lord, are our Father, our Redeemer from of old is your name."],["Hebrews 6:10","God...will not forget your work and the love you have shown Him as you have helped His people and continue to help them."],["Romans 8:1","Therefore, there is now no condemnation for those who are in Christ Jesus"],["Matthew 11:28","Come to Me, all you who are weary and burdened, and I will give you rest."],["Isaiah 57:18","I have seen his ways, but I will heal him; I will guide him and restore comfort to him."],["Micah 7:7","But as for me, I watch in hope for the Lord, I wait for God my Savior; my God will hear me."],["Ephesians 1:18-19","I pray also that...you may know the hope to which He has called you, the riches of His glorious inheritance in the saints, and His incomparably great power for us who believe."],["Psalm 46:7","The Lord Almighty is with us; the God of Jacob is our fortress."],["Psalm 116:15","Precious in the sight of the Lord is the death of His saints."],["Isaiah 54:8","With everlasting kindness I will have compassion on you."],["Matthew 18:19","If two of you on earth agree about anything you ask for, it will be done for you by My Father in heaven."],["Psalm 23:3","He restores my soul. He guides me in paths of righteousness for His name’s sake."],["Genesis 17:7","I will establish My covenant as an everlasting covenant between Me and you and your descendants after you for the generations to come, to be your God and the God of your descendants after you"],["Daniel 9:9","The Lord our God is merciful and forgiving, even though we have rebelled against Him."],["John 6:40","Everyone who looks to the Son and believes in Him shall have eternal life, and I will raise Him up at the last day."],["John 16:22","You will rejoice, and no one will take away your joy."],["Psalm 57:3","God sends His love and faithfulness."],["Micah 4:2","He will teach us His ways, so that we may walk in His paths."],["Psalm 63:8","I stay close to you; your right hand upholds me."],["John 14:12","Anyone who has faith in Me will do what I have been doing. He will do even greater things than these, because I am going to the Father."],["Psalm 34:17","The righteous cry out and the Lord hears them."],["Deuteronomy 20:4","For the Lord your God is the one who goes with you to fight for you against your enemies to give you victory."],["Romans 10:11-13","As the Scripture says, \"Everyone who trusts in Him will never be put to shame.\" For there is no difference between Jew and Gentile - the same Lord is Lord of all and richly blesses all who call on Him, for \"Everyone who calls on the name of the Lord will be saved.\""],["Psalm 68:5","A Father to the fatherless, a defender of widows, is God in His holy dwelling."],["Psalm 55:22","Cast your cares on the Lord and He will sustain you."],["Psalm 4:3","Know that the Lord has set apart the godly for Himself; the Lord will hear when I call to Him."],["Zechariah 2:10","“Shout and be glad, O Daughter of Zion. For I am coming, and I will live among you,” declares the Lord."],["Jeremiah 30:17","But I will restore you to health and heal your wounds,’ declares the Lord,"],["Jeremiah 33:3","Call to Me and I will answer you and tell you great and unsearchable things you do not know."],["John 14:2-3","In My Father's house are many rooms; if it were not so, I would have told you. I am going there to prepare a place for you. And if I go and prepare a place for you, I will come back and take you to be with Me that you also may be where I am."],["Romans 8:11","If the Spirit of Him who raised Jesus from the dead is living in you, He who raised Christ from the dead will also give life to your mortal bodies through His Spirit, who lives in you."],["2 Corinthians 1:3-4","Praise be to the God...of all comfort, who comforts us in all our troubles, so that we can comfort those in any trouble with the comfort we ourselves have received from God."],["Psalm 23:5","You prepare a table before me in the presence of my enemies."],["2 Corinthians 4:14","The one who raised the Lord Jesus from the dead will also raise us with Jesus and present us with you in His presence."],["Hebrews 13:5","Never will I leave you; never will I forsake you.”"],["Proverbs 16:3","Commit to the Lord whatever you do, and your plans will succeed."],["Psalm 68:7","In the day of my trouble I will call to you, for you will answer me."],["Proverbs 19:17","He who is kind to the poor lends to the Lord, and He will reward Him for what He has done."],["Jeremiah 31:28","\"I will watch over them to build and to plant\", declares the Lord."],["Psalm 32:5-6","I acknowledged my sin to you and did not cover up my iniquity. I said, \"I will confess my transgressions to the Lord\" - and you forgave the guilt of my sin."],["Deuteronomy 8:5","Know then in your heart that as a man disciplines His Son, so the Lord your God disciplines you."],["Matthew 7:8","Everyone who asks receives; he who seeks finds; and to him who knocks, the door will be opened."],["Psalms 121:3","He will not allow your foot to be moved; He who keeps you will not slumber."],["Psalms 55:16-17","As for me, I will call upon God; and the Lord shall save me. Evening and morning, and at noon, will I pray, and cry aloud: and He shall hear my voice."],["John 16:33","In this world, you will have trouble. But take heart! I have overcome the world!"],["Luke 12:8","Whoever acknowledges Me before men, the Son of man will also acknowledge before the angels of God."],["Psalm 85:8","He promises peace to His people, His saints."],["1 Corinthians 6:11","You were washed, you were sanctified, you were justified in the name of the Lord Jesus Christ and by the Spirit of our God."],["Isaiah 33:6","He will be the sure foundation for your times, a rich store of salvation and wisdom and knowledge."],["Isaiah 43:25","I, even I, am He who blots out your transgressions, for My own sake, and remembers your sins no more."],["Psalm 119:165","Great peace have they who love your law, and nothing can make them stumble."],["Ephesians 2:4-7,10","Because of His great love for us, God, who is rich in mercy, made us alive with Christ even when we were dead in transgression - it is by grace you have been saved. And God raised us up with Christ and seated us with Him in the heavenly realms in Christ Jesus, in order that in the coming ages He might show the incomparable riches of His grace, expressed in His kindness to us in Christ Jesus...For we are God's workmanship, created in Christ Jesus to do good works, which God prepared in advance for us to do."],["Genesis 12:3","I will bless those who bless you, and whoever curses you I will curse; and all peoples on earth will be blessed through you."],["Psalm 103:3","He forgives all my sins and heals all my diseases."],["John 5:24","Whoever hears My word and believes Him who sent Me has eternal life and will not be condemned; he has crossed over from death to life."],["Psalm 85:2","You forgave the iniquity of your people and covered all their sins."],["Ezekiel 36:9","I am concerned for you and will look on you with favor."],["Romans 6:5","If we have been united with Him in His death, we will certainly also be united with Him in His resurrection."],["Exodus 14:13","Do not be afraid. Stand firm and you will see the deliverance the Lord will bring you."],["Isaiah 51:12","I, even I, am He who comforts you."],["Romans 8:15","For you did not receive a spirit that makes you a slave again to fear, but you received the Spirit of sonship"],["2 Samuel 14:14","God does not take away life; instead, He devises ways so that a banished person may not remain estranged from Him."],["John 7:38-39","Whoever believes in Me, as the Scripture has said, streams of living water will flow from within him. By this he meant the Spirit, whom those who believed in Him were later to receive."],["Isaiah 58:11","The Lord will guide you always; He will satisfy your needs in a sun-scorched land and will strengthen your frame. You will be like a well-watered garden, like a spring whose waters never fail."],["Psalm 100:5","The Lord is good and His love endures forever; His faithfulness continues through all generations."],["Zephaniah 3:17","He will take great delight in you, He will quiet you with His love, He will rejoice over you with singing."],["John 14:23","If anyone loves Me, he will obey My teaching. My Father will love him, and we will come to him and make our home with him."],["Jeremiah 15:20","I am with you to rescue and save you."],["Isaiah 26:3","You will keep in perfect peace him whose mind is steadfast, because he trusts in you."],["John 14:3","If I go and prepare a place for you, I will come back and take you to be with Me."],["John 11:25-26","Jesus said, \"I am the resurrection and the life. He who believes in Me will live, even though he dies; and whoever lives and believes in Me will never die.\""],["Psalm 112:5","Good will come to him who is generous and lends freely."],["Romans 16:20","The God of peace will soon crush Satan under your feet. The grace of our Lord Jesus be with you."],["Acts 10:43","Everyone who believes in Him receives forgiveness of sins through His name."],["Deuteronomy 31:6","Be strong and courageous. Do not be afraid or terrified because of them, for the Lord your God goes with you; He will never leave you nor forsake you."],["Mark 11:24","Therefore I tell you, whatever you ask for in prayer, believe that you have received it, and it is yours."],["Romans 8:38-39","Neither death nor life, neither angels nor demons, neither the present nor the future, nor any powers, neither height nor depth, nor anything else in all creation, will be able to separate us from the love of God that is in Christ Jesus our Lord."],["Jeremiah 30:11","I will discipline you, but only with justice."],["Isaiah 49:15","I will not forget you."],["Ephesians 3:12","In Him and through faith in Him we may approach God with freedom and confidence."],["Psalm 33:18","But the eyes of the Lord are on those who fear Him, on those whose hope is in His unfailing love."],["Job 19:25-27","I know that my Redeemer lives, and that in the end He will stand upon the earth. And after my skin has been destroyed, yet in my flesh I will see God; I myself will see Him with my own eyes - I, and not another."],["John 3:16","For God so loved the world that He gave His one and only Son, that whoever believes in Him shall not perish but have eternal life."],["Jeremiah 33:6","I will heal My people and will let them enjoy abundant peace and security."],["Revelation 1:9","The suffering and kingdom and patient endurance...are ours in Jesus."],["2 Samuel 22:4","I call to the Lord, who is worthy of praise, and I am saved from my enemies."],["Psalm 103:17","From everlasting to everlasting the Lord's love is with those who fear Him."],["Psalm 91:14","\"Because he loves Me,\" says the Lord, \"I will rescue him; I will protect him for he acknowledges My name.\""],["1 Thessalonians 4:16-17","The Lord Himself will come down from heaven, with a loud command, with the voice of the Archangel and with the trumpet call of God, and the dead in Christ will rise first. After that we who are still alive and are left will be caught up with them in the clouds to meet the Lord in the air. And so we will be with the Lord forever."],["Habakkuk 3:19","The Sovereign Lord is my strength; He makes my feet like the feet of a deer, He enables me to go on the heights."],["Psalm 16:11","You have made known to me the path of life; you will fill me with joy in your presence, with eternal pleasures at your right hand."],["Colossians 3:24","You will receive an inheritance from the Lord as a reward."],["Matthew 19:28-29","At the renewal of all things everyone who has left houses or brothers or sisters or father or mother or children of fields for My sake will receive a hundred times as much and will inherit eternal life."],["Isaiah 65:24","Before they call I will answer; while they are still speaking, I will hear."],["Hebrews 13:6","The Lord is my helper; I will not be afraid. What can man do to me?"],["Psalm 23:5","You anoint my head with oil; my cup overflows."],["Colossians 3:4","When Christ, who is your life, appears, then you also will appear with Him in glory."],["Psalm 89:21","My hand will sustain him; surely My arm will strengthen him."],["Exodus 15:13","In your unfailing love you will lead the people you have redeemed. In your strength you will guide them to your holy dwelling."],["Psalm 91:9-10","If you make the Most High your dwelling - even the Lord, who is my refuge - then no harm will befall you, no disaster will come near."],["Psalm 17:15","When I awake, I will be satisfied with seeing your likeness."],["Psalm 29:11","The Lord gives strength to His people; the Lord blesses His people with peace."],["Psalm 34:19","A righteous man may have many troubles, but the Lord delivers Him from them all."],["Psalm 23:2","He makes me lie down in green pastures, He leads me beside quiet waters"],["Proverbs 29:23","Pride brings a person low, but the lowly in spirit gain honor."],["Revelation 1:6","Jesus has made us to be a kingdom and priests to serve His God and Father."],["Ezekiel 34:31","\"You My sheep, the sheep of My pasture, are people, and I am your God,\" declares the Sovereign Lord.\""],["Deuteronomy 4:29","If you seek the Lord your God, you will find Him if you look for Him with all your heart and with all your soul."],["Leviticus 21:8","I the Lord am holy—I who make you holy."],["Psalm 48:14","For this God is our God for ever and ever; He will be our guide even to the end."],["Joshua 1:9","Have I not commanded you? Be strong and courageous. Do not be terrified; do not be discouraged, for the Lord your God will be with you wherever you go."],["Jeremiah 29:11","\"For I know the plans I have for your,\" declares the Lord, \"plans to prosper you and not to harm you, plans to give you hope and a future.\""],["Isaiah 35:10","Gladness and joy will overtake them, and sorrow and sighing will flee away."],["Isaiah 12:2","Surely God is my salvation; I will trust, and not be afraid. The Lord, The Lord, is my strength and my song; He has become my salvation."],["2 Thessalonians 1:6-7","God will pay back trouble to those who trouble you and give relief to you who are troubled."],["Proverbs 2:6","The Lord gives wisdom, and from His mouth come knowledge and understanding."],["Philippians 4:6-7","Do not be anxious about anything, but in everything, by prayer and petition, with thanksgiving, present your requests to God. And the peace of God, which transcends all understanding, will guard your hearts and your minds in Christ Jesus."],["Isaiah 54:17","no weapon forged against you will prevail, and you will refute every tongue that accuses you. This is the heritage of the servants of the Lord, and this is their vindication from me,” declares the Lord."],["Zechariah 13:9","They will call on My name and I will answer them; I will say, \" They are My people\" and they will say \"The Lord is our God\"."],["Hebrews 7:25","He is able to save completely those who come to God through Him, because He always lives to intercede for them."],["Psalm 4:8","I will lie down and sleep in peace, for you alone, O Lord, make me dwell in safety."],["Zechariah 8:13","So will I save you, and you will be a blessing."],["1 Peter 5:10","The God of all grace, who called you to His eternal glory in Christ, after you have suffered a little while, will Himself restore you and make you strong, firm and steadfast."],["Micah 7:18-19","Who is a God like you, who pardons sin and forgives the transgression of the remnant of His inheritance? You do not stay angry forever but delight to show mercy. You will again have compassion on us; you will tread our sins underfoot and hurl all our iniquities into the depths of the sea."],["Hosea 13:14","I will ransom them from the power of the grave; I will redeem them from death."],["Psalm 84:11","For the Lord God is a sun and shield; the Lord bestows favor and honor; no good thing does He withhold from those whose walk is blameless."],["Isaiah 35:4","Say to those with fearful hearts, \"Be strong, do not fear, your God will come.\""],["2 Timothy 4:8","Now there is in store for me the crown of righteousness, which the Lord, the righteous Judge, will award to me on that day - and not only to me, but also to all who have longed for His appearing."],["Isaiah 54:10","My unfailing love for you will not be shaken nor My covenant of peace be removed."],["Psalm 130:7","With the Lord is unfailing love and with Him is full redemption."],["Exodus 19:5-6","Now if you obey Me fully and keep My covenant, then out of all nations you will be My treasured possession. Although the whole earth is Mine, you will be for Me a kingdom of priests and a holy nation."],["John 3:36","Whoever believes in the Son has eternal life, but whoever rejects the Son will not see life, for God's wrath remains on Him."],["2 Peter 1:3","His divine power has given us everything we need for life and godliness through our knowledge of Him."],["Philippians 4:19","God will meet all your needs according to His glorious riches in Christ Jesus."],["Psalm 41:3","The Lord will sustain Him on His sickbed."],["Exodus 34:24","I will drive out nations before you and enlarge your territory"],["Psalm 73:24","You guide me with your counsel, and afterward you will take me into glory."],["Psalm 85:12","The Lord will indeed give what is good."],["Deuteronomy 31:8","The Lord Himself goes before you and will be with you; He will never leave nor forsake you. Do not be afraid; do not be discouraged."],["Isaiah 33:22","For the Lord is our judge; the Lord is our lawgiver; the Lord is our King, it is He who will save us."],["Psalm 138:8","The Lord will fulfill His purpose for me."],["John 6:47","He who believes has everlasting life."],["Proverbs 15:29","The Lord is far from the wicked but He hears the prayer of the righteous."],["Isaiah 38:20","The Lord will save me, and we will sing with stringed instruments"],["Isaiah 45:2","I will go before you and will level the mountains"],["Psalm 31:23","The Lord preserves the faithful."],["Romans 5:1-2","Since we have been justified through faith, we have peace with God through our Lord Jesus Christ, through whom we have gained access by faith into this grace in which we now stand."],["Psalm 126:5-6","Those who sow in tears will reap with songs of joy. He who goes out weeping, carrying seed to sow, will return with songs of joy, carrying sheaves with him."],["Isaiah 41:17; Isaiah 42:16; Isaiah 43:1","I, the God of Israel, will not forsake them. I will turn the darkness into light. Fear not, for I have redeemed you; I have called you by name; you are Mine."],["Ephesians 1:7","In Him we have redemption through His blood, the forgiveness of sins, in accordance with the riches of God's grace."],["Romans 8:28","In all things God works for the good of those who love Him, who have been called according to His purpose."],["Psalm 73:23","I am always with you; you hold me by my right hand."],["Nahum 1:7","He cares for those who trust in Him."],["1 Corinthians 4:3-5","I do not even judge myself...It is the Lord who judges me. Therefore judge nothing before the appointed time; wait till the Lord comes. He will bring to light what is hidden in darkness and will expose the motives of men's hearts. At that time each will receive His praise from God."],["Hebrews 12:10","God disciplines us for our good, that we may share in His holiness."],["Hebrews 10:36","You need to persevere so that when you have done the will of God, you will receive what He has promised."],["Romans 6:20,22","When you were slaves to sin, you were free from the control of righteousness...But now that you have been set free from sin and have become slaves to God, the benefit you reap leads to holiness, and the result is eternal life."],["2 Corinthians 3:18","We, who with unveiled faces all reflect the Lord's glory, are being transformed into His likeness with ever-increasing glory, which comes from the Lord, who is the Spirit."],["Jeremiah 31:3-4","I have loved you with an everlasting love; I have drawn you with loving- kindness. I will build you up again."],["Numbers 6:24-26","The Lord bless you and keep you; the Lord make His face to shine upon you and be gracious to you; the Lord turn His face toward you and give you peace."],["Isaiah 54:14","In righteousness you will be established: Tyranny will be far from you; you will have nothing to fear. Terror will be far removed; it will not come near you."],["Jeremiah 33:8","I will cleanse them from all sin they have committed against Me and will forgive all their sins of rebellion against Me."],["Psalm 23:1","The Lord is my shepherd, I shall lack nothing."],["2 Corinthians 12:9","My grace is sufficient for you, for My power is made perfect in weakness."],["Psalm 115:12","The Lord remembers us and will bless us."],["Ezekiel 36:26","I will give you a new heart and put a new spirit in you."],["Psalm 32:10","Many are the woes of the wicked, but the Lord's unfailing love surrounds the man who trusts in Him."],["James 1:17","Every good and perfect gift is from above, coming down from the Father...who does not change like shifting shadows."],["Psalm 115:13","He will bless those who fear the Lord, who walk in His ways."],["Psalm 18:30","As for God, His way is perfect; the word of the Lord is flawless. He is a shield for all who take refuge in Him."],["Psalm 121:2-3","My help comes from the Lord, the Maker of heaven and earth. He will not let your foot slip - He who watches over you will not slumber."],["Psalms 86:1,3,4,5","Bow down Your ear, O Lord, hear me; For I am poor and needy. Be merciful to me, O Lord, for I cry to You all day long. Rejoice the soul of Your servant, for to You, O Lord, I lift up my soul. For You, Lord, and good, and ready to forgive, and abundant in mercy to all those who call upon You."],["Psalms 145:18","The Lord is nigh unto all them that call upon Him, to all that call upon Him in truth."],["Psalm 86:5","You are kind and forgiving, O Lord, abounding in love to all who call to you."],["Psalm 23:4","Even though I walk through the valley of the shadow of death, I will fear no evil, for you are with me; your rod and your staff, they comfort me."],["Malachi 3:6","“I the Lord do not change. So you, O descendants of Jacob, are not destroyed."],["Psalm 68:19","Praise be to the Lord, to God our Savior, who daily bears our burdens."],["Matthew 5:4","Blessed are those who mourn, for they will be comforted."],["Haggai 2:4","\"Be strong, all you people of the land,\" declares the Lord, \"and work. For I am with you.\""],["Luke 21:15","I will give you words and wisdom that none of your adversaries will be able to resist or contradict."],["Genesis 12:7","The Lord appeared to Abram and said, “To your offspring I will give this land.”"],["2 Corinthians 1:10","He will deliver us."],["1 John 3:9","No one who is born of God will continue to sin, because God's seed remains in Him; He cannot go on sinning, because He has been born of God."],["Psalm 145:18","The Lord is near to all who call on Him, to all who call on Him in truth."],["Joshua 23:14","You know with all your heart and soul that not one of all the good promises the Lord your God gave you has failed. Every promise has been fulfilled; not one has failed."],["Psalm 103:6","The Lord works righteousness and justice for all the oppressed."],["Isaiah 44:22","I have swept away your offenses like a cloud, your sins like the morning mist. Return to Me, for I have redeemed you."],["2 Corinthians 9:8","God is able to make all grace abound to you, so that in all things at all times, having all you need, you will abound in every good work."],["1 Peter 3:11-12","He must turn from evil and do good; he must seek peace and pursue it. For the eyes of the Lord are on the righteous, and His ears are attentive to their prayer."],["Jeremiah 31:9","I will lead them beside streams of water on a level path where they will not stumble."],["Psalm 55:18","He ransoms me unharmed from the battle waged against me, even though many oppose me."],["Mark 10:29-30","“I tell you the truth,” Jesus replied, “no one who has left home or brothers or sisters or mother or father or children or fields for Me and the gospel will fail to receive a hundred times as much in this present age (homes, brothers, sisters, mothers, children and fields—and with them, persecutions) and in the age to come, eternal life. But many who are first will be last, and the last first.”"]];
+
+        // Picks today's verse by day of the year (Dec 31 in a leap year reuses day 365)
+        function dailyVerse() {
+            const now = new Date();
+            const dayOfYear = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(now.getFullYear(), 0, 0)) / 86400000);
+            const [ref, text] = DAILY_VERSES[(dayOfYear - 1) % DAILY_VERSES.length];
+            return { ref, text };
+        }
+
         const CURRENT_YEAR = new Date().getFullYear();
 
         // ---- Language ----
@@ -599,10 +622,12 @@
                 lifetime: "Lifetime",
                 ytd: "Year to Date",
                 eventsTitle: "📅 The Church in Edison Events",
+                zoom: "Zoom",
                 eventsSub: "Upcoming gatherings and community fellowships.",
                 saintBtn: "View a Saint's Journey",
                 sharingWith: "Sharing With:",
                 sharingNoOne: "No one",
+                sharingEveryone: "Everyone",
                 sharingTitle: "Sharing {section} With",
                 sharingSub: "Check a whole small group or individual people. Nothing changes until you press Save.",
                 journalSub: "Private reflections on your daily walk with the Lord.",
@@ -624,6 +649,19 @@
                 phAdult: "Describe your mature Christian walk, family life, service in the Body, and recent dealings with the Lord...",
                 profileSub: "Your personal and spiritual profile at The Church in Edison.",
                 profilePicLabel: "Profile Picture URL (Optional)",
+                picUpload: "Click to upload a photo from your device",
+                feedTitle: "📣 Activity Feed",
+                feedSub: "Recent updates from saints who have shared with you.",
+                feedEmpty: "No recent activity from saints who have shared with you.",
+                feedJournal: "{name} added a new journal entry!",
+                feedJournalCount: "{name} just reached {n} journal entries!",
+                feedPrayer: "{name} added a new prayer burden!",
+                feedPrayerAnswered: "{name} saw a prayer burden answered!",
+                feedGoalAdded: "{name} added a new spiritual goal!",
+                feedGoalAchieved: "{name} achieved a spiritual goal!",
+                autoTranslated: "Some content was automatically translated into your language.",
+                showOriginal: "Show original",
+                showTranslation: "Show translation",
                 phPicture: "Leave blank or paste image URL...",
                 picDefault: "Currently blank by default.",
                 languageLabel: "Language",
@@ -752,10 +790,12 @@
                 lifetime: "累计",
                 ytd: "年初至今",
                 eventsTitle: "📅 The Church in Edison 活动",
+                zoom: "Zoom",
                 eventsSub: "即将举行的聚会与团契。",
                 saintBtn: "查看圣徒的历程",
                 sharingWith: "分享给：",
                 sharingNoOne: "无人",
+                sharingEveryone: "所有人",
                 sharingTitle: "与谁分享{section}",
                 sharingSub: "勾选整个小组或个人。按下保存前不会有任何改动。",
                 journalSub: "你与主每日同行的私密反思。",
@@ -777,6 +817,19 @@
                 phAdult: "描述你成熟的基督徒生活、家庭生活、在身体中的服事，以及近期与主的交通……",
                 profileSub: "你在 The Church in Edison 的个人与属灵档案。",
                 profilePicLabel: "头像图片网址（可选）",
+                picUpload: "点击从设备上传照片",
+                feedTitle: "📣 动态",
+                feedSub: "与你分享的圣徒的最新动态。",
+                feedEmpty: "与你分享的圣徒最近没有新动态。",
+                feedJournal: "{name} 写了一篇新的灵修日记！",
+                feedJournalCount: "{name} 的日记已达 {n} 篇！",
+                feedPrayer: "{name} 添加了新的祷告负担！",
+                feedPrayerAnswered: "{name} 的祷告负担蒙了应允！",
+                feedGoalAdded: "{name} 添加了新的属灵目标！",
+                feedGoalAchieved: "{name} 达成了一个属灵目标！",
+                autoTranslated: "部分内容已自动翻译成你的语言。",
+                showOriginal: "显示原文",
+                showTranslation: "显示译文",
                 phPicture: "留空或粘贴图片网址……",
                 picDefault: "目前默认为空。",
                 languageLabel: "语言",
@@ -900,10 +953,12 @@
                 lifetime: "Total",
                 ytd: "Año en curso",
                 eventsTitle: "📅 Eventos de The Church in Edison",
+                zoom: "Zoom",
                 eventsSub: "Próximas reuniones y comunión comunitaria.",
                 saintBtn: "Ver el recorrido de un santo",
                 sharingWith: "Compartido con:",
                 sharingNoOne: "Nadie",
+                sharingEveryone: "Todos",
                 sharingTitle: "Compartir {section} con",
                 sharingSub: "Marca un grupo pequeño completo o personas individuales. Nada cambia hasta que pulses Guardar.",
                 journalSub: "Reflexiones privadas sobre tu caminar diario con el Señor.",
@@ -925,6 +980,19 @@
                 phAdult: "Describe tu caminar cristiano maduro, tu vida familiar, tu servicio en el Cuerpo y tu trato reciente con el Señor...",
                 profileSub: "Tu perfil personal y espiritual en The Church in Edison.",
                 profilePicLabel: "URL de la foto de perfil (opcional)",
+                picUpload: "Haz clic para subir una foto desde tu dispositivo",
+                feedTitle: "📣 Actividad reciente",
+                feedSub: "Novedades recientes de los santos que han compartido contigo.",
+                feedEmpty: "No hay actividad reciente de los santos que han compartido contigo.",
+                feedJournal: "¡{name} añadió una nueva entrada de diario!",
+                feedJournalCount: "¡{name} acaba de llegar a {n} entradas de diario!",
+                feedPrayer: "¡{name} añadió una nueva carga de oración!",
+                feedPrayerAnswered: "¡{name} vio contestada una carga de oración!",
+                feedGoalAdded: "¡{name} añadió una nueva meta espiritual!",
+                feedGoalAchieved: "¡{name} alcanzó una meta espiritual!",
+                autoTranslated: "Parte del contenido se tradujo automáticamente a tu idioma.",
+                showOriginal: "Mostrar original",
+                showTranslation: "Mostrar traducción",
                 phPicture: "Déjalo en blanco o pega la URL de una imagen...",
                 picDefault: "Actualmente en blanco por defecto.",
                 languageLabel: "Idioma",
@@ -1048,10 +1116,12 @@
                 lifetime: "누적",
                 ytd: "올해",
                 eventsTitle: "📅 The Church in Edison 행사",
+                zoom: "Zoom",
                 eventsSub: "다가오는 모임과 교제.",
                 saintBtn: "성도의 여정 보기",
                 sharingWith: "공유 대상:",
                 sharingNoOne: "없음",
+                sharingEveryone: "모두",
                 sharingTitle: "{section} 공유 대상",
                 sharingSub: "소그룹 전체 또는 개인을 선택하세요. 저장을 누르기 전까지는 아무것도 바뀌지 않습니다.",
                 journalSub: "주님과 함께하는 매일의 걸음에 대한 개인적인 묵상.",
@@ -1073,6 +1143,19 @@
                 phAdult: "성숙한 그리스도인 여정, 가정생활, 몸 된 교회에서의 섬김, 최근 주님과의 교제를 적어 주세요...",
                 profileSub: "The Church in Edison에서의 개인 및 영적 프로필입니다.",
                 profilePicLabel: "프로필 사진 URL (선택)",
+                picUpload: "클릭하여 기기에서 사진 업로드",
+                feedTitle: "📣 활동 피드",
+                feedSub: "나와 공유한 성도들의 최근 소식입니다.",
+                feedEmpty: "나와 공유한 성도들의 최근 활동이 없습니다.",
+                feedJournal: "{name}님이 새 일기를 작성했습니다!",
+                feedJournalCount: "{name}님의 일기가 {n}개가 되었습니다!",
+                feedPrayer: "{name}님이 새 기도 제목을 추가했습니다!",
+                feedPrayerAnswered: "{name}님의 기도 제목이 응답되었습니다!",
+                feedGoalAdded: "{name}님이 새 영적 목표를 추가했습니다!",
+                feedGoalAchieved: "{name}님이 영적 목표를 달성했습니다!",
+                autoTranslated: "일부 내용이 내 언어로 자동 번역되었습니다.",
+                showOriginal: "원문 보기",
+                showTranslation: "번역 보기",
                 phPicture: "비워 두거나 이미지 URL을 붙여넣으세요...",
                 picDefault: "현재 기본값은 비어 있습니다.",
                 languageLabel: "언어",
@@ -1213,8 +1296,10 @@
         // PLACEHOLDER entries: replace with the real church list.
         const defaultMembers = [
             { id: "julian", name: "Julian", group: "English" },
-            { id: "david-miller", name: "David Miller", group: "English" },
-            { id: "rachel-adams", name: "Rachel Adams", group: "Other" },
+            { id: "chris-park", name: "Chris Park", group: "English" },
+            { id: "ashley-rivera", name: "Ashley Rivera", group: "Other" },
+            { id: "lexi-chen", name: "Lexi Chen", group: "English" },
+            { id: "gerry-okafor", name: "Gerry Okafor", group: "English" },
             { id: "placeholder-e1-1", name: "Placeholder Member 1", group: "Edison 1" },
             { id: "placeholder-e2-1", name: "Placeholder Member 2", group: "Edison 2" },
             { id: "placeholder-w-1", name: "Placeholder Member 3", group: "Westfield" }
@@ -1224,14 +1309,21 @@
         const VIEWER_ID = "julian"; // the person using this app
         const SECTION_TAB = { journals: "journal", milestones: "goals", prayers: "prayers", christianLife: "christian-life", profile: "profile" };
 
+        // Sample-data helper: the date (YYYY-MM-DD) that was n days ago
+        function sampleDaysAgo(n) {
+            const d = new Date();
+            d.setDate(d.getDate() - n);
+            return d.toISOString().split('T')[0];
+        }
+
         // PLACEHOLDER: sample journeys of other members, including what they shared.
         // Replace with real data once the app has a shared database.
         const sampleJourneys = {
-            "david-miller": {
-                name: "David Miller",
+            "chris-park": {
+                name: "Chris Park",
                 profile: {
                     sharedWith: { groups: ["English", "Edison 1"], people: [] },
-                    englishName: "David Miller", chineseName: "", chinesePinyin: "",
+                    englishName: "Chris Park", chineseName: "", chinesePinyin: "",
                     yearBorn: 1990, yearSaved: 2018, yearBaptized: 2019,
                     smallGroup: "English", functionInBody: "Teaching",
                     bibleReadingFreq: "Daily", speakingLeadingFreq: "Weekly", phoneNumber: ""
@@ -1262,11 +1354,11 @@
                     ]
                 }
             },
-            "rachel-adams": {
-                name: "Rachel Adams",
+            "ashley-rivera": {
+                name: "Ashley Rivera",
                 profile: {
                     sharedWith: { groups: [], people: [] },
-                    englishName: "Rachel Adams", chineseName: "", chinesePinyin: "",
+                    englishName: "Ashley Rivera", chineseName: "", chinesePinyin: "",
                     yearBorn: 1999, yearSaved: 2021, yearBaptized: 2021,
                     smallGroup: "Other", functionInBody: "Serving",
                     bibleReadingFreq: "Several times a week", speakingLeadingFreq: "Monthly", phoneNumber: ""
@@ -1277,9 +1369,52 @@
                 prayers: {
                     sharedWith: { groups: [], people: [VIEWER_ID] },
                     items: [
-                        { id: 1, title: "Courage to share the gospel at school", status: "Active", dateAdded: `${CURRENT_YEAR}-03-02`, dateAnswered: "" }
+                        { id: 1, title: "Courage to share the gospel at school", status: "Active", dateAdded: `${CURRENT_YEAR}-03-02`, dateAnswered: "" },
+                        { id: 2, title: "A place to live near the church", status: "Answered", dateAdded: sampleDaysAgo(40), dateAnswered: sampleDaysAgo(4) }
                     ]
                 }
+            },
+            "lexi-chen": {
+                name: "Lexi Chen",
+                profile: {
+                    sharedWith: { groups: [], people: [] },
+                    englishName: "Lexi Chen", chineseName: "", chinesePinyin: "",
+                    yearBorn: 2001, yearSaved: 2019, yearBaptized: 2020,
+                    smallGroup: "English", functionInBody: "Serving",
+                    bibleReadingFreq: "Daily", speakingLeadingFreq: "Monthly", phoneNumber: ""
+                },
+                christianLife: { sharedWith: { groups: [], people: [] }, childhood: "", adolescence: "", youngAdulthood: "", adulthood: "" },
+                journals: { sharedWith: { groups: [], people: [] }, items: [] },
+                milestones: {
+                    sharedWith: { groups: ["English"], people: [] },
+                    items: [
+                        { id: 1, title: "Read through the book of Romans", status: "Achieved", dateAdded: sampleDaysAgo(60), dateAchieved: sampleDaysAgo(2) },
+                        { id: 2, title: "Pray-read with a friend each week", status: "Active", dateAdded: sampleDaysAgo(20), dateAchieved: "" }
+                    ]
+                },
+                prayers: { sharedWith: { groups: [], people: [] }, items: [] }
+            },
+            "gerry-okafor": {
+                name: "Gerry Okafor",
+                profile: {
+                    sharedWith: { groups: [], people: [] },
+                    englishName: "Gerry Okafor", chineseName: "", chinesePinyin: "",
+                    yearBorn: 1987, yearSaved: 2012, yearBaptized: 2013,
+                    smallGroup: "English", functionInBody: "Shepherding",
+                    bibleReadingFreq: "Daily", speakingLeadingFreq: "Weekly", phoneNumber: ""
+                },
+                christianLife: { sharedWith: { groups: [], people: [] }, childhood: "", adolescence: "", youngAdulthood: "", adulthood: "" },
+                journals: {
+                    sharedWith: { groups: ["English"], people: [] },
+                    // 50 entries, one every few days, with the 50th added yesterday
+                    items: Array.from({ length: 50 }, (_, i) => ({
+                        id: i + 1,
+                        content: `Morning time with the Lord, entry ${i + 1}: enjoying Christ as my daily portion.`,
+                        dateAdded: sampleDaysAgo(1 + (49 - i) * 4)
+                    }))
+                },
+                milestones: { sharedWith: { groups: [], people: [] }, items: [] },
+                prayers: { sharedWith: { groups: [], people: [] }, items: [] }
             }
         };
 
@@ -1426,6 +1561,7 @@
         function applyStaticTranslations() {
             document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
             document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+            document.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
         }
 
         function applyLanguage() {
@@ -1461,6 +1597,7 @@
                 const viewer = document.getElementById('tab-viewer');
                 viewer.innerHTML = renderViewer(tabId);
                 viewer.classList.remove('hidden');
+                translateViewerContent(viewer);
             } else {
                 const target = document.getElementById(`tab-${tabId}`);
                 if (target) target.classList.remove('hidden');
@@ -1489,6 +1626,79 @@
                     btn.className = "mobile-nav-btn flex flex-col items-center text-stone-500";
                 }
             });
+        }
+
+        // ---- Auto-translating other members' written content (UGC) into the viewer's language ----
+        // Uses the browser's built-in, on-device Translator / LanguageDetector APIs (Chrome 138+),
+        // so what members write is never sent to an outside translation service.
+        // Where the APIs are missing, the original text is simply left as written.
+        // Elements marked data-ugc in the viewer are the ones that get translated.
+        const UGC_TARGET_LANG = { en: 'en', 'zh-Hans': 'zh', es: 'es', ko: 'ko' };
+        const ugcTranslators = {};
+        let ugcDetector = null;
+        let ugcRun = 0;
+
+        async function detectUgcLanguage(text) {
+            if (!('LanguageDetector' in self)) return null;
+            try {
+                ugcDetector = ugcDetector || await LanguageDetector.create();
+                const [top] = await ugcDetector.detect(text);
+                return top && top.confidence >= 0.5 && top.detectedLanguage !== 'und' ? top.detectedLanguage.split('-')[0] : null;
+            } catch (e) { return null; }
+        }
+
+        async function getUgcTranslator(source, target) {
+            const key = `${source}>${target}`;
+            if (!(key in ugcTranslators)) {
+                ugcTranslators[key] = (async () => {
+                    try {
+                        if (!('Translator' in self)) return null;
+                        const avail = await Translator.availability({ sourceLanguage: source, targetLanguage: target });
+                        if (avail === 'unavailable') return null;
+                        return await Translator.create({ sourceLanguage: source, targetLanguage: target });
+                    } catch (e) { delete ugcTranslators[key]; return null; }
+                })();
+            }
+            return ugcTranslators[key];
+        }
+
+        async function translateViewerContent(viewer) {
+            const run = ++ugcRun;
+            const target = UGC_TARGET_LANG[currentLang] || 'en';
+            let translatedAny = false;
+            for (const el of viewer.querySelectorAll('[data-ugc]')) {
+                const text = el.textContent.trim();
+                if (!text) continue;
+                const source = await detectUgcLanguage(text);
+                if (run !== ugcRun) return; // the view changed while translating
+                if (!source || source === target) continue;
+                const translator = await getUgcTranslator(source, target);
+                if (!translator) continue;
+                try {
+                    const result = await translator.translate(el.textContent);
+                    if (run !== ugcRun) return;
+                    el.dataset.orig = el.textContent;
+                    el.dataset.trans = result;
+                    el.textContent = result;
+                    translatedAny = true;
+                } catch (e) { /* leave the original text */ }
+            }
+            if (translatedAny && run === ugcRun && !viewer.querySelector('#ugcNotice')) {
+                viewer.insertAdjacentHTML('afterbegin', `
+                    <div id="ugcNotice" class="text-xs text-stone-500 bg-stone-100 rounded-lg px-3 py-2 flex items-center justify-between gap-3">
+                        <span>🌐 ${escapeHtml(t('autoTranslated'))}</span>
+                        <button type="button" class="font-semibold text-olive hover:underline whitespace-nowrap" onclick="toggleUgcOriginal(this)">${escapeHtml(t('showOriginal'))}</button>
+                    </div>`);
+            }
+        }
+
+        function toggleUgcOriginal(btn) {
+            const showingOriginal = btn.dataset.original === '1';
+            document.querySelectorAll('#tab-viewer [data-trans]').forEach(el => {
+                el.textContent = showingOriginal ? el.dataset.trans : el.dataset.orig;
+            });
+            btn.dataset.original = showingOriginal ? '0' : '1';
+            btn.textContent = t(showingOriginal ? 'showOriginal' : 'showTranslation');
         }
 
         // ---- Viewing another member's journey (read-only) ----
@@ -1523,10 +1733,72 @@
             openModal('saintModal');
         }
 
-        function viewJourney(id) {
+        function viewJourney(id, sectionKey) {
             closeModal('saintModal');
             viewingId = id;
-            switchTab('home');
+            switchTab(sectionKey ? SECTION_TAB[sectionKey] : 'home');
+        }
+
+        // ---- Activity feed: recent activity in the sections other members have shared with you ----
+        const FEED_MAX_ITEMS = 10;
+        const FEED_COUNT_MILESTONES = [10, 25, 50, 100, 150, 200, 250, 300, 400, 500];
+
+        function buildActivityFeed() {
+            const events = [];
+            Object.entries(sampleJourneys).forEach(([id, j]) => {
+                if (id === VIEWER_ID) return;
+                const name = j.name.split(' ')[0];
+                const add = (date, section, text, icon) => { if (date) events.push({ id, section, date, text, icon }); };
+
+                if (canView(j, 'journals')) {
+                    [...j.journals.items].sort((a, b) => a.dateAdded.localeCompare(b.dateAdded)).forEach((e, i) => {
+                        const n = i + 1;
+                        FEED_COUNT_MILESTONES.includes(n)
+                            ? add(e.dateAdded, 'journals', t('feedJournalCount', { name, n }), '🎉')
+                            : add(e.dateAdded, 'journals', t('feedJournal', { name }), '📖');
+                    });
+                }
+                if (canView(j, 'prayers')) {
+                    j.prayers.items.forEach(pr => {
+                        add(pr.dateAdded, 'prayers', t('feedPrayer', { name }), '🙏');
+                        if (pr.status === 'Answered') add(pr.dateAnswered, 'prayers', t('feedPrayerAnswered', { name }), '✨');
+                    });
+                }
+                if (canView(j, 'milestones')) {
+                    j.milestones.items.forEach(m => {
+                        add(m.dateAdded, 'milestones', t('feedGoalAdded', { name }), '📈');
+                        if (m.status === 'Achieved') add(m.dateAchieved, 'milestones', t('feedGoalAchieved', { name }), '🏆');
+                    });
+                }
+            });
+            const today = new Date().toISOString().split('T')[0];
+            // Newest first; if someone did the same thing many times, only their latest shows
+            const seen = new Set();
+            return events
+                .filter(e => e.date <= today)
+                .sort((a, b) => b.date.localeCompare(a.date))
+                .filter(e => {
+                    const key = `${e.id}|${e.text}`;
+                    if (seen.has(key)) return false;
+                    seen.add(key);
+                    return true;
+                })
+                .slice(0, FEED_MAX_ITEMS);
+        }
+
+        function renderActivityFeed() {
+            const feed = buildActivityFeed();
+            document.getElementById('activityFeed').innerHTML = feed.length
+                ? feed.map(e => `
+                    <button type="button" onclick="viewJourney('${e.id}', '${e.section}')" class="w-full text-left bg-white p-3 rounded-xl border border-stone-200 shadow-sm hover:border-olive transition flex items-center space-x-3">
+                        <span class="text-xl">${e.icon}</span>
+                        <span class="flex-1">
+                            <span class="block text-sm text-charcoal">${escapeHtml(e.text)}</span>
+                            <span class="block text-[11px] text-stone-400">${e.date}</span>
+                        </span>
+                        <span class="text-stone-400 text-lg">›</span>
+                    </button>`).join('')
+                : `<p class="text-sm text-stone-500">${t('feedEmpty')}</p>`;
         }
 
         function backToOwnJourney() {
@@ -1557,8 +1829,8 @@
             return `
                 <div class="bg-gradient-to-r from-olive to-emerald-800 text-white p-6 rounded-2xl shadow-md">
                     <span class="text-xs uppercase bg-white bg-opacity-20 px-2.5 py-1 rounded-full font-semibold">${t('dailyEncouragement')}</span>
-                    <h2 class="text-xl md:text-2xl serif-font mt-3 italic">${t('verseText')}</h2>
-                    <p class="text-sm mt-2 text-stone-200">${t('verseRef')}</p>
+                    <h2 class="text-xl md:text-2xl serif-font mt-3 italic">${escapeHtml(dailyVerse().text)}</h2>
+                    ${dailyVerse().ref ? `<p class="text-sm mt-2 text-stone-200">— ${escapeHtml(dailyVerse().ref)}</p>` : ''}
                 </div>
 
                 <div class="text-center space-y-3">
@@ -1597,7 +1869,7 @@
             }
             const itemCard = (title, status, dates, good) => `
                 <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm">
-                    <p class="text-sm font-medium text-charcoal">${escapeHtml(title)}</p>
+                    <p data-ugc class="text-sm font-medium text-charcoal">${escapeHtml(title)}</p>
                     <div class="flex items-center flex-wrap gap-2 mt-1">
                         <span class="text-[11px] font-semibold px-2 py-0.5 rounded ${good ? 'text-emerald-600 bg-emerald-50' : 'text-amber-600 bg-amber-50'}">${statusName(status)}</span>
                         <span class="text-[11px] text-stone-400">${dates}</span>
@@ -1607,7 +1879,7 @@
             if (key === 'journals') {
                 return header + renderYearGroups(j.journals.items, e => `
                     <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm space-y-3">
-                        <p class="text-sm text-stone-700 whitespace-pre-line leading-relaxed">${escapeHtml(e.content)}</p>
+                        <p data-ugc class="text-sm text-stone-700 whitespace-pre-line leading-relaxed">${escapeHtml(e.content)}</p>
                         <p class="pt-3 border-t border-stone-100 text-xs text-stone-400">${e.dateAdded}</p>
                     </div>`, e => e.dateAdded, `view-${viewingId}-journals`, t('journalsEmpty'));
             }
@@ -1627,7 +1899,7 @@
                 return header + stages.map(([title, text]) => `
                     <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm space-y-2">
                         <h3 class="text-sm font-bold serif-font">${title}</h3>
-                        <p class="text-sm text-stone-700 whitespace-pre-line leading-relaxed">${text ? escapeHtml(text) : `<span class="text-stone-400">${t('nothingWritten')}</span>`}</p>
+                        <p ${text ? 'data-ugc' : ''} class="text-sm text-stone-700 whitespace-pre-line leading-relaxed">${text ? escapeHtml(text) : `<span class="text-stone-400">${t('nothingWritten')}</span>`}</p>
                     </div>`).join('');
             }
             // profile
@@ -1649,7 +1921,7 @@
                     ${fields.filter(([, v]) => v !== '' && v !== undefined && v !== null).map(([label, v]) => `
                         <div>
                             <p class="text-xs font-bold text-stone-500 uppercase">${label}</p>
-                            <p class="text-sm text-charcoal">${escapeHtml(v)}</p>
+                            <p ${label === t('functionBody') ? 'data-ugc' : ''} class="text-sm text-charcoal">${escapeHtml(v)}</p>
                         </div>`).join('')}
                 </div>`;
         }
@@ -1684,7 +1956,7 @@
             // Profile Picture Preview
             const picPreview = document.getElementById('profilePicPreview');
             if (p.profilePicture && p.profilePicture.trim() !== '') {
-                picPreview.innerHTML = `<img src="${p.profilePicture}" alt="Profile" class="w-full h-full object-cover">`;
+                picPreview.innerHTML = `<img src="${escapeHtml(p.profilePicture)}" alt="Profile" class="w-full h-full object-cover">`;
             } else {
                 picPreview.innerHTML = `👤`;
             }
@@ -1771,11 +2043,15 @@
             const p = appData.profile;
 
             // Welcome Message & Profile Inputs
+            const verse = dailyVerse();
+            document.getElementById('dailyVerseText').textContent = verse.text;
+            document.getElementById('dailyVerseRef').textContent = verse.ref ? `— ${verse.ref}` : '';
             document.getElementById('homeWelcome').textContent = t('welcomeBack', { name: p.englishName || t('member') });
             document.getElementById('profileEnglishName').value = p.englishName || '';
             document.getElementById('profileChineseName').value = p.chineseName || '';
             document.getElementById('profileChinesePinyin').value = p.chinesePinyin || '';
-            document.getElementById('profilePicture').value = p.profilePicture || '';
+            // An uploaded photo is stored as a data URL; keep that long text out of the URL box
+            document.getElementById('profilePicture').value = (p.profilePicture || '').startsWith('data:') ? '' : (p.profilePicture || '');
             document.getElementById('profileYearBorn').value = p.yearBorn || '';
             document.getElementById('profileYearSaved').value = p.yearSaved || '';
             document.getElementById('profileYearBaptized').value = p.yearBaptized || '';
@@ -1819,6 +2095,8 @@
             document.getElementById('statMilestoneYTD').textContent = milestoneYTD;
             document.getElementById('statPrayerLifetime').textContent = prayerLifetime;
             document.getElementById('statPrayerYTD').textContent = prayerYTD;
+
+            renderActivityFeed();
 
             // Topic suggestions for the Topic inputs in the add-entry popups
             const allTopics = [...new Set([...appData.journals.items, ...appData.milestones.items, ...appData.prayers.items].map(i => normalizeTopic(i.topic)).filter(Boolean))].sort((a, b) => a.localeCompare(b));
@@ -1907,7 +2185,7 @@
                         <h3 class="font-bold text-charcoal text-sm">${e.title}</h3>
                         <p class="text-xs text-stone-600 mt-0.5">🕒 ${e.time} &nbsp;|&nbsp; 📍 ${e.location}</p>
                     </div>
-                    <span class="text-xs bg-stone-100 text-stone-700 px-3 py-1.5 rounded-lg font-medium">The Church in Edison</span>
+                    <a href="https://us06web.zoom.us/j/6824247557" target="_blank" rel="noopener noreferrer" class="text-xs bg-olive text-white px-3 py-1.5 rounded-lg font-medium hover:bg-opacity-90 transition whitespace-nowrap">${t('zoom')}</a>
                 </div>
             `).join('');
         }
@@ -1933,6 +2211,29 @@
             updateProfileCalculatedLabels();
         }
 
+        // Uploads a photo from the device, shrinks it, and stores it in appData (localStorage) as a data URL
+        function handleProfilePicUpload(input) {
+            const file = input.files && input.files[0];
+            input.value = '';
+            if (!file || !file.type.startsWith('image/')) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    const MAX = 256;
+                    const scale = Math.min(1, MAX / Math.max(img.width, img.height));
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    appData.profile.profilePicture = canvas.toDataURL('image/jpeg', 0.85);
+                    saveData();
+                };
+                img.src = reader.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
         function updateChristianLifeStage(stage, value) {
             appData.christianLife[stage] = value;
             saveData(false);
@@ -1953,9 +2254,20 @@
             openModal('sharingModal');
         }
 
+        function toggleSharingAll(checked) {
+            sharingDraft = { groups: checked ? [...SMALL_GROUPS] : [], people: [] };
+            renderSharingList();
+        }
+
         function renderSharingList() {
             const d = sharingDraft;
-            document.getElementById('sharingList').innerHTML = SMALL_GROUPS.map(g => {
+            const allChecked = SMALL_GROUPS.every(g => d.groups.includes(g));
+            const everyoneRow = `
+                <label class="flex items-center space-x-3 px-4 py-3 bg-stoneBg border-b border-stone-200 cursor-pointer select-none">
+                    <input type="checkbox" class="rounded text-olive focus:ring-olive" ${allChecked ? 'checked' : ''} onchange="toggleSharingAll(this.checked)">
+                    <span class="text-sm font-bold text-charcoal">${t('sharingEveryone')}</span>
+                </label>`;
+            document.getElementById('sharingList').innerHTML = everyoneRow + SMALL_GROUPS.map(g => {
                 const members = appData.members
                     .filter(m => m.group === g)
                     .sort((a, b) => a.name.localeCompare(b.name));
@@ -2140,7 +2452,15 @@
         // ---- Background music (starts on load, loops, toggled by the header sound icon) ----
         const bgMusic = new Audio('Christ-is-the-Tree-of-Life.mp3');
         bgMusic.loop = true;
-        let musicPaused = false; // true only when the user has pressed the icon to pause
+        const MUSIC_STORAGE_KEY = 'edison_church_app_music_paused';
+        // true only when the user has pressed the icon to pause; remembered on this device
+        let musicPaused = (() => {
+            try { return localStorage.getItem(MUSIC_STORAGE_KEY) === '1'; } catch (e) { return false; }
+        })();
+
+        function saveMusicPaused() {
+            try { localStorage.setItem(MUSIC_STORAGE_KEY, musicPaused ? '1' : '0'); } catch (e) { /* storage unavailable */ }
+        }
 
         function updateSoundIcon() {
             const btn = document.getElementById('soundToggle');
@@ -2168,6 +2488,7 @@
                 musicPaused = true;
                 bgMusic.pause();
             }
+            saveMusicPaused();
             updateSoundIcon();
         }
 
@@ -2185,13 +2506,16 @@
             });
         }
 
-        try {
-            playMusic().then(() => {
-                if (!bgMusic.paused) return;
+        // If the member paused the music last time, keep it paused on this visit too
+        if (!musicPaused) {
+            try {
+                playMusic().then(() => {
+                    if (!bgMusic.paused) return;
+                    AUTOPLAY_EVENTS.forEach(evt => document.addEventListener(evt, onFirstGesture, { capture: true, passive: true }));
+                });
+            } catch (e) {
                 AUTOPLAY_EVENTS.forEach(evt => document.addEventListener(evt, onFirstGesture, { capture: true, passive: true }));
-            });
-        } catch (e) {
-            AUTOPLAY_EVENTS.forEach(evt => document.addEventListener(evt, onFirstGesture, { capture: true, passive: true }));
+            }
         }
 
         // Initial render on load, in the language the member chose last time on this device
