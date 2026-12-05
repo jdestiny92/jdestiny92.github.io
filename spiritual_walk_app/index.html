@@ -390,7 +390,13 @@
                         <!-- Small Group -->
                         <div>
                             <label class="block text-xs font-bold text-stone-500 uppercase mb-1" data-i18n="smallGroup">Small Group</label>
-                            <input type="text" id="profileSmallGroup" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm" oninput="updateProfileField('smallGroup', this.value)">
+                            <select id="profileSmallGroup" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm" onchange="updateProfileField('smallGroup', this.value)">
+                                <option value="English" data-i18n="grpEnglish">English</option>
+                                <option value="Edison 1" data-i18n="grpEdison1">Edison 1</option>
+                                <option value="Edison 2" data-i18n="grpEdison2">Edison 2</option>
+                                <option value="Westfield" data-i18n="grpWestfield">Westfield</option>
+                                <option value="Other" data-i18n="grpOther">Other</option>
+                            </select>
                         </div>
 
                         <!-- Function in the Body of Christ -->
@@ -436,6 +442,7 @@
                                 <option value="Weekly" data-i18n="freqWeekly">Weekly</option>
                                 <option value="Monthly" data-i18n="freqMonthly">Monthly</option>
                                 <option value="Occasionally" data-i18n="freqOccasionally">Occasionally</option>
+                                <option value="Never" data-i18n="freqNever">Never</option>
                             </select>
                         </div>
                     </div>
@@ -450,7 +457,6 @@
                 </div>
                 <div class="bg-white p-3 rounded-xl border border-stone-200 shadow-sm">
                     <div class="flex flex-wrap items-end gap-3">
-                        <span class="text-sm font-bold serif-font text-charcoal self-center" data-i18n="biblePlaceTitle">Save Your Place:</span>
                         <label class="text-[11px] font-bold text-stone-500 uppercase">
                             <span data-i18n="bibleBookLabel">Book</span>
                             <select id="bibleBook" onchange="onBibleBookChange()" class="bg-white border border-stone-300 rounded-lg px-2 py-1.5 text-sm" style="display:block;margin-top:2px"></select>
@@ -655,7 +661,6 @@
                 navProfile: "Profile",
                 navBible: "Bible",
                 bibleOpenNew: "Open in new tab",
-                biblePlaceTitle: "Save Your Place:",
                 bibleBookLabel: "Book",
                 bibleChapterLabel: "Chapter",
                 bibleVerseLabel: "Verse",
@@ -838,7 +843,6 @@
                 navProfile: "个人资料",
                 navBible: "圣经",
                 bibleOpenNew: "在新标签页中打开",
-                biblePlaceTitle: "保存阅读位置：",
                 bibleBookLabel: "书卷",
                 bibleChapterLabel: "章",
                 bibleVerseLabel: "节",
@@ -1016,7 +1020,6 @@
                 navProfile: "Perfil",
                 navBible: "Biblia",
                 bibleOpenNew: "Abrir en una pestaña nueva",
-                biblePlaceTitle: "Guarda tu lugar:",
                 bibleBookLabel: "Libro",
                 bibleChapterLabel: "Capítulo",
                 bibleVerseLabel: "Versículo",
@@ -1194,7 +1197,6 @@
                 navProfile: "프로필",
                 navBible: "성경",
                 bibleOpenNew: "새 탭에서 열기",
-                biblePlaceTitle: "읽던 위치 저장:",
                 bibleBookLabel: "책",
                 bibleChapterLabel: "장",
                 bibleVerseLabel: "절",
@@ -2248,7 +2250,7 @@
             document.getElementById('profileYearBorn').value = p.yearBorn || '';
             document.getElementById('profileYearSaved').value = p.yearSaved || '';
             document.getElementById('profileYearBaptized').value = p.yearBaptized || '';
-            document.getElementById('profileSmallGroup').value = p.smallGroup || '';
+            document.getElementById('profileSmallGroup').value = SMALL_GROUPS.includes(p.smallGroup) ? p.smallGroup : 'Other';
             document.getElementById('profilePhone').value = p.phoneNumber || '';
             document.getElementById('profileBibleFreq').value = p.bibleReadingFreq || 'Weekly';
             document.getElementById('profileSpeakingFreq').value = p.speakingLeadingFreq || 'Weekly';
