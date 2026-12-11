@@ -118,7 +118,7 @@
                                 <span class="text-sm font-bold text-charcoal" data-i18n="cardJournal">Journal Entries Posted</span>
                                 <span class="text-lg">📖</span>
                             </div>
-                            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-stone-100 text-center">
+                            <div id="statsGridJournal" class="grid grid-cols-2 gap-2 pt-2 border-t border-stone-100 text-center">
                                 <div class="bg-stone-50 p-2 rounded-lg">
                                     <p class="text-2xl font-bold text-olive" id="statJournalLifetime">0</p>
                                     <p class="text-[10px] uppercase font-semibold text-stone-500" data-i18n="lifetime">Lifetime</p>
@@ -128,6 +128,7 @@
                                     <p class="text-[10px] uppercase font-semibold text-stone-500" data-i18n="ytd">Year to Date</p>
                                 </div>
                             </div>
+                            <button type="button" id="ctaJournal" onclick="switchTab('journal')" class="hidden w-full mt-2 pt-3 border-t border-stone-100 text-sm font-semibold text-olive hover:underline" data-i18n="ctaJournal">Add your first journal entry!</button>
                         </div>
 
                         <!-- Milestones Achieved Card -->
@@ -136,7 +137,7 @@
                                 <span class="text-sm font-bold text-charcoal" data-i18n="cardGoals">Goals Achieved</span>
                                 <span class="text-lg">📈</span>
                             </div>
-                            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-stone-100 text-center">
+                            <div id="statsGridMilestone" class="grid grid-cols-2 gap-2 pt-2 border-t border-stone-100 text-center">
                                 <div class="bg-stone-50 p-2 rounded-lg">
                                     <p class="text-2xl font-bold text-olive" id="statMilestoneLifetime">0</p>
                                     <p class="text-[10px] uppercase font-semibold text-stone-500" data-i18n="lifetime">Lifetime</p>
@@ -146,6 +147,7 @@
                                     <p class="text-[10px] uppercase font-semibold text-stone-500" data-i18n="ytd">Year to Date</p>
                                 </div>
                             </div>
+                            <button type="button" id="ctaMilestone" onclick="switchTab('goals')" class="hidden w-full mt-2 pt-3 border-t border-stone-100 text-sm font-semibold text-olive hover:underline" data-i18n="ctaGoal">Add your first spiritual goal!</button>
                         </div>
 
                         <!-- Prayer Burdens Answered Card -->
@@ -154,7 +156,7 @@
                                 <span class="text-sm font-bold text-charcoal" data-i18n="cardPrayers">Prayers Answered</span>
                                 <span class="text-lg">🙏</span>
                             </div>
-                            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-stone-100 text-center">
+                            <div id="statsGridPrayer" class="grid grid-cols-2 gap-2 pt-2 border-t border-stone-100 text-center">
                                 <div class="bg-stone-50 p-2 rounded-lg">
                                     <p class="text-2xl font-bold text-olive" id="statPrayerLifetime">0</p>
                                     <p class="text-[10px] uppercase font-semibold text-stone-500" data-i18n="lifetime">Lifetime</p>
@@ -164,6 +166,7 @@
                                     <p class="text-[10px] uppercase font-semibold text-stone-500" data-i18n="ytd">Year to Date</p>
                                 </div>
                             </div>
+                            <button type="button" id="ctaPrayer" onclick="switchTab('prayers')" class="hidden w-full mt-2 pt-3 border-t border-stone-100 text-sm font-semibold text-olive hover:underline" data-i18n="ctaPrayer">Add your first prayer burden!</button>
                         </div>
                     </div>
                 </div>
@@ -174,7 +177,7 @@
                         <h3 class="text-xl serif-font font-bold text-charcoal" data-i18n="feedTitle">📣 Activity Feed</h3>
                         <p class="text-xs text-stone-600" data-i18n="feedSub">Recent updates from saints who have shared with you.</p>
                     </div>
-                    <div id="activityFeed" class="space-y-2"></div>
+                    <div id="activityFeed" class="space-y-2 overflow-y-auto pr-1" style="max-height: 14.5rem;"></div>
                 </div>
 
                 <!-- Church Events Section on Home Page -->
@@ -682,6 +685,9 @@
                 cardJournal: "Journal Entries Posted",
                 cardGoals: "Goals Achieved",
                 cardPrayers: "Prayers Answered",
+                ctaJournal: "Add your first journal entry!",
+                ctaGoal: "Add your first spiritual goal!",
+                ctaPrayer: "Add your first prayer burden!",
                 lifetime: "Lifetime",
                 ytd: "Year to Date",
                 eventsTitle: "📅 The Church in Edison Events",
@@ -864,6 +870,9 @@
                 cardJournal: "已发表的日记",
                 cardGoals: "已达成的目标",
                 cardPrayers: "已蒙应允的祷告",
+                ctaJournal: "写下你的第一篇日记！",
+                ctaGoal: "添加你的第一个属灵目标！",
+                ctaPrayer: "添加你的第一个祷告负担！",
                 lifetime: "累计",
                 ytd: "年初至今",
                 eventsTitle: "📅 The Church in Edison 活动",
@@ -1041,6 +1050,9 @@
                 cardJournal: "Entradas de diario publicadas",
                 cardGoals: "Metas alcanzadas",
                 cardPrayers: "Oraciones respondidas",
+                ctaJournal: "¡Añade tu primera entrada de diario!",
+                ctaGoal: "¡Añade tu primera meta espiritual!",
+                ctaPrayer: "¡Añade tu primera carga de oración!",
                 lifetime: "Total",
                 ytd: "Año en curso",
                 eventsTitle: "📅 Eventos de The Church in Edison",
@@ -1218,6 +1230,9 @@
                 cardJournal: "게시된 일기",
                 cardGoals: "달성한 목표",
                 cardPrayers: "응답받은 기도",
+                ctaJournal: "첫 번째 일기를 작성해 보세요!",
+                ctaGoal: "첫 번째 영적 목표를 추가해 보세요!",
+                ctaPrayer: "첫 번째 기도 짐을 추가해 보세요!",
                 lifetime: "누적",
                 ytd: "올해",
                 eventsTitle: "📅 The Church in Edison 행사",
@@ -2289,6 +2304,12 @@
             document.getElementById('statMilestoneYTD').textContent = milestoneYTD;
             document.getElementById('statPrayerLifetime').textContent = prayerLifetime;
             document.getElementById('statPrayerYTD').textContent = prayerYTD;
+
+            // Empty sections: swap the zeroed stats for a call to action that opens that page
+            [['Journal', appData.journals.items.length], ['Milestone', appData.milestones.items.length], ['Prayer', appData.prayers.items.length]].forEach(([name, total]) => {
+                document.getElementById('statsGrid' + name).classList.toggle('hidden', total === 0);
+                document.getElementById('cta' + name).classList.toggle('hidden', total !== 0);
+            });
 
             renderActivityFeed();
 
