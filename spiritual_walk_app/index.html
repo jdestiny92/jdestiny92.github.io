@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>The Church in Edison - Spiritual Walk App</title>
+    <link rel="icon" type="image/png" href="logo-transparent-192.png">
+    <link rel="apple-touch-icon" href="logo-transparent-192.png">
     <!-- Tailwind CSS for styling -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Pinyin generator for the Chinese Name field (exposes window.pinyinPro) -->
@@ -128,7 +130,7 @@
                                     <p class="text-[10px] uppercase font-semibold text-stone-500" data-i18n="ytd">Year to Date</p>
                                 </div>
                             </div>
-                            <button type="button" id="ctaJournal" onclick="switchTab('journal')" class="hidden w-full mt-2 pt-3 border-t border-stone-100 text-sm font-semibold text-olive hover:underline" data-i18n="ctaJournal">Add your first journal entry!</button>
+                            <button type="button" id="ctaJournal" onclick="switchTab('journal')" class="hidden w-full mt-2 pt-3 border-t border-stone-100 text-sm font-semibold text-blue-600 underline hover:text-blue-800" data-i18n="ctaJournal">Add your first journal entry!</button>
                         </div>
 
                         <!-- Milestones Achieved Card -->
@@ -147,7 +149,7 @@
                                     <p class="text-[10px] uppercase font-semibold text-stone-500" data-i18n="ytd">Year to Date</p>
                                 </div>
                             </div>
-                            <button type="button" id="ctaMilestone" onclick="switchTab('goals')" class="hidden w-full mt-2 pt-3 border-t border-stone-100 text-sm font-semibold text-olive hover:underline" data-i18n="ctaGoal">Add your first spiritual goal!</button>
+                            <button type="button" id="ctaMilestone" onclick="switchTab('goals')" class="hidden w-full mt-2 pt-3 border-t border-stone-100 text-sm font-semibold text-blue-600 underline hover:text-blue-800" data-i18n="ctaGoal">Add your first spiritual goal!</button>
                         </div>
 
                         <!-- Prayer Burdens Answered Card -->
@@ -166,7 +168,7 @@
                                     <p class="text-[10px] uppercase font-semibold text-stone-500" data-i18n="ytd">Year to Date</p>
                                 </div>
                             </div>
-                            <button type="button" id="ctaPrayer" onclick="switchTab('prayers')" class="hidden w-full mt-2 pt-3 border-t border-stone-100 text-sm font-semibold text-olive hover:underline" data-i18n="ctaPrayer">Add your first prayer burden!</button>
+                            <button type="button" id="ctaPrayer" onclick="switchTab('prayers')" class="hidden w-full mt-2 pt-3 border-t border-stone-100 text-sm font-semibold text-blue-600 underline hover:text-blue-800" data-i18n="ctaPrayer">Add your first prayer burden!</button>
                         </div>
                     </div>
                 </div>
@@ -1597,9 +1599,9 @@
                 ]
             },
             events: [
-                { id: 1, title: "Lord's Table & Prophesying Meeting", time: "Sunday @ 10:00 AM", location: "Main Meeting Hall" },
-                { id: 2, title: "Church-wide Prayer Meeting", time: "Tuesday @ 7:30 PM", location: "Zoom / Fellowship Room" },
-                { id: 3, title: "English Small Group Gathering", time: "Friday @ 7:00 PM", location: "Homes of the Saints" }
+                { id: 1, title: "Lord's Table & Prophesying Meeting", time: "Sunday @ 10:00 AM", location: "Zoom / Meeting Hall" },
+                { id: 2, title: "Prayer Meeting", time: "Tuesday @ 8:00 PM", location: "Zoom / Meeting Hall" },
+                { id: 3, title: "English Small Group", time: "Friday @ 8:00 PM", location: "Zoom / Rotating Homes" }
             ]
         };
 
