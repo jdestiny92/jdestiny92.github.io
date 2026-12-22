@@ -50,6 +50,8 @@
                 <p class="text-xs text-stone-600" data-i18n="appTagline">Spiritual Walk App</p>
             </div>
         </div>
+        <!-- Storage meter: how much of the browser's localStorage is in use -->
+        <div id="storageMeter" class="flex-1 md:flex-none md:absolute md:left-1/2 md:-translate-x-1/2 px-2 text-center text-xs text-stone-600 tabular-nums"></div>
         <!-- Sound toggle: pauses / resumes the background music -->
         <div>
             <button id="soundToggle" onclick="toggleMusic()" aria-label="Pause music" title="Pause music" class="text-2xl leading-none p-1.5 rounded-lg hover:bg-stone-200 transition">🔊</button>
@@ -533,14 +535,33 @@
 
     <!-- MODAL: NEW JOURNAL ENTRY -->
     <div id="journalModal" class="fixed inset-0 bg-black bg-opacity-40 hidden z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+        <div class="bg-white rounded-2xl max-h-[90vh] overflow-y-auto max-w-md w-full p-6 shadow-xl space-y-4">
             <h3 class="text-lg font-bold serif-font" data-i18n="newJournalTitle">New Faith Journal Entry</h3>
-            <div>
+            <div class="grid grid-cols-2 gap-1 bg-stone-100 p-1 rounded-lg">
+                <button type="button" id="entryTypeText" onclick="setEntryType('text')" aria-pressed="true" class="py-1.5 text-sm font-medium rounded-md bg-olive text-white" data-i18n="entryText">Text</button>
+                <button type="button" id="entryTypeImage" onclick="setEntryType('image')" aria-pressed="false" class="py-1.5 text-sm font-medium rounded-md text-stone-600" data-i18n="entryImage">Image</button>
+            </div>
+            <div id="textEntryFields">
                 <div class="flex items-center justify-between mb-1">
                     <label class="block text-xs font-bold text-stone-500 uppercase" data-i18n="reflectionLabel">Reflection / Notes</label>
                     <button type="button" class="dictate-btn hidden items-center space-x-1 px-2.5 py-1 text-xs font-medium text-stone-600 bg-stone-100 hover:bg-stone-200 rounded-full" data-target="newJournalContent" onclick="toggleDictation('newJournalContent')"><span class="dictate-icon flex"></span><span class="dictate-label" data-i18n="dictateStart">Speak</span></button>
                 </div>
                 <textarea id="newJournalContent" rows="5" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm" data-i18n-placeholder="phReflection" placeholder="What is God speaking to you today?"></textarea>
+            </div>
+            <div id="imageEntryFields" class="hidden space-y-4">
+                <div>
+                    <label for="newImageFile" class="block text-xs font-bold text-stone-500 uppercase mb-1" data-i18n="imageLabel">Image (JPG, PNG or WebP)</label>
+                    <input type="file" id="newImageFile" accept="image/jpeg,image/png,image/webp" onchange="handleEntryImage(this)" class="w-full text-sm text-stone-600">
+                    <p id="imageStatus" aria-live="polite" class="text-xs text-stone-500 mt-1"></p>
+                    <img id="imagePreview" alt="" class="hidden mt-2 max-h-40 mx-auto rounded-lg border border-stone-200">
+                </div>
+                <div>
+                    <div class="flex items-center justify-between mb-1">
+                        <label for="newImageDescription" class="block text-xs font-bold text-stone-500 uppercase" data-i18n="descriptionLabel">Description (required)</label>
+                        <button type="button" class="dictate-btn hidden items-center space-x-1 px-2.5 py-1 text-xs font-medium text-stone-600 bg-stone-100 hover:bg-stone-200 rounded-full" data-target="newImageDescription" onclick="toggleDictation('newImageDescription')"><span class="dictate-icon flex"></span><span class="dictate-label" data-i18n="dictateStart">Speak</span></button>
+                    </div>
+                    <textarea id="newImageDescription" rows="3" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm" data-i18n-placeholder="phDescription" placeholder="What is this image about?"></textarea>
+                </div>
             </div>
             <div>
                 <label class="block text-xs font-bold text-stone-500 uppercase mb-1" data-i18n="topicLabel">Topic (optional)</label>
@@ -822,6 +843,22 @@
                 save: "Save",
                 noMembers: "No members yet.",
                 alertReflection: "Please enter a reflection.",
+                entryText: "Text",
+                entryImage: "Image",
+                imageLabel: "Image (JPG, PNG or WebP)",
+                descriptionLabel: "Description (required)",
+                phDescription: "What is this image about?",
+                imageProcessing: "Preparing image…",
+                imageReady: "Ready: {size} KB",
+                imageBadType: "Please choose a JPG, PNG or WebP image.",
+                imageFailed: "This image could not be processed.",
+                alertImage: "Please choose an image.",
+                alertImageWait: "The image is still being prepared. Please try again in a moment.",
+                alertDescription: "Please enter a description.",
+                storageFull: "Storage is full, so this was not saved. Delete some images to make room.",
+                viewImage: "View attached image",
+                viewImageHint: "Tap to reveal photograph",
+                imageMissing: "This image is no longer saved on this device.",
                 saveBtn: "Save",
                 lifeSaveTitle: "Save changes?",
                 lifeSaveQuestion: "Do you want to save your changes to this section?",
@@ -1007,6 +1044,22 @@
                 save: "保存",
                 noMembers: "还没有成员。",
                 alertReflection: "请输入反思内容。",
+                entryText: "文字",
+                entryImage: "图片",
+                imageLabel: "图片（JPG、PNG 或 WebP）",
+                descriptionLabel: "说明（必填）",
+                phDescription: "这张图片是关于什么的？",
+                imageProcessing: "正在处理图片…",
+                imageReady: "已就绪：{size} KB",
+                imageBadType: "请选择 JPG、PNG 或 WebP 图片。",
+                imageFailed: "无法处理这张图片。",
+                alertImage: "请选择一张图片。",
+                alertImageWait: "图片仍在处理中，请稍后再试。",
+                alertDescription: "请输入说明。",
+                storageFull: "存储空间已满，未能保存。请删除一些图片以腾出空间。",
+                viewImage: "查看附图",
+                viewImageHint: "点按显示照片",
+                imageMissing: "此设备上已没有保存这张图片。",
                 saveBtn: "保存",
                 lifeSaveTitle: "保存更改？",
                 lifeSaveQuestion: "是否保存对此部分的更改？",
@@ -1187,6 +1240,22 @@
                 save: "Guardar",
                 noMembers: "Aún no hay miembros.",
                 alertReflection: "Por favor, escribe una reflexión.",
+                entryText: "Texto",
+                entryImage: "Imagen",
+                imageLabel: "Imagen (JPG, PNG o WebP)",
+                descriptionLabel: "Descripción (obligatoria)",
+                phDescription: "¿De qué trata esta imagen?",
+                imageProcessing: "Preparando imagen…",
+                imageReady: "Lista: {size} KB",
+                imageBadType: "Elige una imagen JPG, PNG o WebP.",
+                imageFailed: "No se pudo procesar esta imagen.",
+                alertImage: "Elige una imagen.",
+                alertImageWait: "La imagen aún se está preparando. Inténtalo de nuevo en un momento.",
+                alertDescription: "Por favor, escribe una descripción.",
+                storageFull: "El almacenamiento está lleno y no se guardó. Elimina algunas imágenes para liberar espacio.",
+                viewImage: "Ver imagen adjunta",
+                viewImageHint: "Toca para mostrar la fotografía",
+                imageMissing: "Esta imagen ya no está guardada en este dispositivo.",
                 saveBtn: "Guardar",
                 lifeSaveTitle: "¿Guardar cambios?",
                 lifeSaveQuestion: "¿Quieres guardar los cambios de esta sección?",
@@ -1367,6 +1436,22 @@
                 save: "저장",
                 noMembers: "아직 성도가 없습니다.",
                 alertReflection: "묵상 내용을 입력해 주세요.",
+                entryText: "글",
+                entryImage: "이미지",
+                imageLabel: "이미지 (JPG, PNG 또는 WebP)",
+                descriptionLabel: "설명 (필수)",
+                phDescription: "어떤 이미지인가요?",
+                imageProcessing: "이미지 준비 중…",
+                imageReady: "준비 완료: {size} KB",
+                imageBadType: "JPG, PNG 또는 WebP 이미지를 선택해 주세요.",
+                imageFailed: "이 이미지를 처리할 수 없습니다.",
+                alertImage: "이미지를 선택해 주세요.",
+                alertImageWait: "이미지를 아직 준비 중입니다. 잠시 후 다시 시도해 주세요.",
+                alertDescription: "설명을 입력해 주세요.",
+                storageFull: "저장 공간이 가득 차서 저장되지 않았습니다. 이미지를 삭제해 공간을 확보해 주세요.",
+                viewImage: "첨부 이미지 보기",
+                viewImageHint: "눌러서 사진 보기",
+                imageMissing: "이 이미지는 더 이상 이 기기에 저장되어 있지 않습니다.",
                 saveBtn: "저장",
                 lifeSaveTitle: "변경 사항을 저장할까요?",
                 lifeSaveQuestion: "이 섹션의 변경 사항을 저장하시겠습니까?",
@@ -1676,13 +1761,44 @@
             return out + escapeHtml(text.slice(last));
         }
 
+        // ---- Storage meter in the header ----
+        // Browsers don't report the localStorage limit. 5 MB is the usual one, counted as the
+        // characters in every key and value saved by this site (other pages on the same domain included).
+        const STORAGE_LIMIT_MB = 5;
+
+        function updateStorageMeter() {
+            const el = document.getElementById('storageMeter');
+            let used = 0;
+            try {
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    used += key.length + localStorage.getItem(key).length;
+                }
+            } catch (e) {
+                el.textContent = ''; // storage blocked: nothing to measure
+                return;
+            }
+            const usedMB = used / (1024 * 1024);
+            // Three decimals (about 1 KB) so that a single journal entry can move the number
+            // Two unbreakable pieces, so a narrow phone screen puts the percentage on its own line
+            el.innerHTML = `<span class="whitespace-nowrap">${usedMB.toFixed(3)} MB / ${STORAGE_LIMIT_MB} MB</span> <span class="whitespace-nowrap">(${(usedMB / STORAGE_LIMIT_MB * 100).toFixed(2)}%)</span>`;
+        }
+        window.addEventListener('storage', updateStorageMeter); // saved from another tab
+
         function saveData(shouldRender = true) {
+            let saved = true;
             try {
                 localStorage.setItem('edison_church_app_v3', JSON.stringify(appData));
             } catch (e) {
                 // Storage unavailable: changes still show this visit but won't be kept after closing
+                if (e.name === 'QuotaExceededError') {
+                    saved = false;
+                    alert(t('storageFull'));
+                }
             }
+            updateStorageMeter();
             if (shouldRender) render();
+            return saved;
         }
 
         // ---- Language switching ----
@@ -1710,6 +1826,7 @@
             } catch (e) {
                 // Storage unavailable: the choice still applies for this visit
             }
+            updateStorageMeter();
             applyLanguage();
         }
 
@@ -1771,6 +1888,7 @@
             };
             biblePlaceMemory = place;
             try { localStorage.setItem(BIBLE_PLACE_KEY, JSON.stringify(place)); } catch (e) {}
+            updateStorageMeter();
             showSavedBiblePlace();
             document.getElementById('bibleFrame').src = bibleUrlFor(place);
         }
@@ -1785,6 +1903,7 @@
             showSavedBiblePlace();
         }
         initBiblePlace();
+        updateStorageMeter();
 
         // Tab Navigation
         function switchTab(tabId) {
@@ -2324,7 +2443,8 @@
             const journalList = document.getElementById('journalList');
             journalList.innerHTML = renderYearGroups(applyTopicFilter('journals', appData.journals.items), j => `
                 <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm space-y-3">
-                    <p class="text-sm text-stone-700 whitespace-pre-line leading-relaxed">${linkifyText(j.content)}</p>
+                    <p class="text-sm text-stone-700 whitespace-pre-line leading-relaxed ${j.hasImage ? 'italic' : ''}">${linkifyText(j.content)}</p>
+                    ${j.hasImage ? entryImageHtml(j.id) : ''}
                     <div class="pt-3 border-t border-stone-100 flex justify-between items-center text-xs">
                         <span class="flex items-center gap-2 flex-wrap"><span class="text-stone-400 font-medium">${j.dateAdded}</span>${topicBadge(j.topic)}</span>
                         <button onclick="confirmPermanentDelete(() => deleteJournal(${j.id}))" class="text-xs text-red-500 hover:bg-red-50 px-2 py-1.5 rounded">${t('delete')}</button>
@@ -2602,6 +2722,8 @@
 
         function deleteJournal(id) {
             appData.journals.items = appData.journals.items.filter(j => j.id !== id);
+            try { localStorage.removeItem(IMAGE_KEY_PREFIX + id); } catch (e) {}
+            revealedImages.delete(id);
             saveData();
         }
 
@@ -2698,24 +2820,191 @@
         }
         updateDictateBtn();
 
+        // ---- Image journal entries ----
+        // Each picture is saved under its own localStorage key, apart from appData, so it is only read
+        // when someone asks to see it and isn't rewritten every time something else is saved.
+        const IMAGE_KEY_PREFIX = 'edison_church_app_img_';
+        const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+        const IMAGE_MAX_EDGE = 2560;
+        const IMAGE_MAX_BYTES = 1024 * 1024; // top of the 500 KB - 1 MB target
+        const IMAGE_QUALITIES = [82, 74, 66, 60];
+        // Used only by browsers whose canvas can't write WebP (Safari); downloaded the first time it's needed
+        const WEBP_ENCODER_URL = 'https://esm.sh/@jsquash/webp@1.5.0/encode';
+        const revealedImages = new Set(); // entries whose picture has been tapped open this visit
+
+        let entryType = 'text';
+        let pendingImage = null; // compressed data URL waiting to be saved
+        let imageJob = 0;        // goes up with each pick, so a slow earlier one can't overwrite a newer one
+        let imageBusy = false;
+
+        function setEntryType(type) {
+            stopDictation();
+            entryType = type;
+            document.getElementById('textEntryFields').classList.toggle('hidden', type !== 'text');
+            document.getElementById('imageEntryFields').classList.toggle('hidden', type !== 'image');
+            [['entryTypeText', 'text'], ['entryTypeImage', 'image']].forEach(([id, value]) => {
+                const btn = document.getElementById(id);
+                const on = value === type;
+                btn.classList.toggle('bg-olive', on);
+                btn.classList.toggle('text-white', on);
+                btn.classList.toggle('text-stone-600', !on);
+                btn.setAttribute('aria-pressed', on);
+            });
+        }
+
+        async function encodeWebp(canvas, quality) {
+            const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/webp', quality / 100));
+            if (blob && blob.type === 'image/webp') return blob; // browsers that can't do WebP hand back a PNG
+            const { default: encode } = await import(WEBP_ENCODER_URL);
+            const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
+            return new Blob([await encode(pixels, { quality })], { type: 'image/webp' });
+        }
+
+        // Resizes and re-encodes to lossy WebP. Drawing onto a canvas applies the photo's rotation
+        // and leaves all of its EXIF data (including location) behind.
+        async function compressImage(file) {
+            const url = URL.createObjectURL(file);
+            try {
+                const img = new Image();
+                img.src = url;
+                await img.decode();
+                let scale = Math.min(1, IMAGE_MAX_EDGE / Math.max(img.naturalWidth, img.naturalHeight));
+                const canvas = document.createElement('canvas');
+                while (true) {
+                    canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+                    canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    for (const quality of IMAGE_QUALITIES) {
+                        const blob = await encodeWebp(canvas, quality);
+                        if (blob.size <= IMAGE_MAX_BYTES) return blob;
+                    }
+                    scale *= 0.85; // still too big at the lowest quality: shrink and try again
+                }
+            } finally {
+                URL.revokeObjectURL(url);
+            }
+        }
+
+        function blobToDataUrl(blob) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(reader.error);
+                reader.readAsDataURL(blob);
+            });
+        }
+
+        function resetEntryImage() {
+            imageJob++;
+            imageBusy = false;
+            pendingImage = null;
+            document.getElementById('newImageFile').value = '';
+            document.getElementById('imageStatus').textContent = '';
+            const preview = document.getElementById('imagePreview');
+            preview.removeAttribute('src');
+            preview.classList.add('hidden');
+        }
+
+        async function handleEntryImage(input) {
+            const file = input.files && input.files[0];
+            const status = document.getElementById('imageStatus');
+            const preview = document.getElementById('imagePreview');
+            const job = ++imageJob;
+            pendingImage = null;
+            imageBusy = false;
+            preview.classList.add('hidden');
+            status.textContent = '';
+            if (!file) return;
+            if (!IMAGE_TYPES.includes(file.type)) {
+                input.value = '';
+                status.textContent = t('imageBadType');
+                return;
+            }
+            imageBusy = true;
+            status.textContent = t('imageProcessing');
+            try {
+                const blob = await compressImage(file);
+                const dataUrl = await blobToDataUrl(blob);
+                if (job !== imageJob) return;
+                pendingImage = dataUrl;
+                preview.src = dataUrl;
+                preview.classList.remove('hidden');
+                status.textContent = t('imageReady', { size: Math.max(1, Math.round(blob.size / 1024)) });
+            } catch (e) {
+                if (job !== imageJob) return;
+                input.value = '';
+                status.textContent = t('imageFailed');
+            }
+            imageBusy = false;
+        }
+
+        // The placeholder holds no picture data; showEntryImage reads it when tapped
+        function entryImageHtml(id) {
+            return `<div id="entryImage-${id}">${revealedImages.has(id) ? shownImageHtml(id) : `
+                <button type="button" onclick="showEntryImage(${id})" class="w-full flex flex-col items-center py-8 px-4 rounded-lg border border-dashed border-stone-300 bg-stone-50 hover:bg-stone-100 text-stone-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="15" cy="9" r="2"/><path d="m3 16 5-5 10 10"/></svg>
+                    <span class="mt-3 font-semibold text-charcoal">${t('viewImage')}</span>
+                    <span class="mt-1 text-xs">${t('viewImageHint')}</span>
+                </button>`}</div>`;
+        }
+
+        function shownImageHtml(id) {
+            let src = null;
+            try { src = localStorage.getItem(IMAGE_KEY_PREFIX + id); } catch (e) {}
+            return src
+                ? `<img src="${escapeHtml(src)}" alt="" class="max-w-full h-auto mx-auto rounded-lg">`
+                : `<p class="text-xs text-stone-500">${t('imageMissing')}</p>`;
+        }
+
+        function showEntryImage(id) {
+            revealedImages.add(id);
+            document.getElementById('entryImage-' + id).innerHTML = shownImageHtml(id);
+        }
+
         function saveJournalEntry() {
-            const content = document.getElementById('newJournalContent').value.trim();
+            const isImage = entryType === 'image';
+            const field = document.getElementById(isImage ? 'newImageDescription' : 'newJournalContent');
+            const content = field.value.trim();
+            if (isImage && !pendingImage) {
+                alert(t(imageBusy ? 'alertImageWait' : 'alertImage'));
+                return;
+            }
             if (!content) {
-                alert(t('alertReflection'));
+                alert(t(isImage ? 'alertDescription' : 'alertReflection'));
                 return;
             }
 
-            appData.journals.items.unshift({
+            const entry = {
                 id: Date.now(),
-                content,
+                content, // the reflection, or the description of an image
                 dateAdded: new Date().toISOString().split('T')[0],
                 topic: normalizeTopic(document.getElementById('newJournalTopic').value)
-            });
+            };
+            if (isImage) {
+                entry.hasImage = true;
+                try {
+                    localStorage.setItem(IMAGE_KEY_PREFIX + entry.id, pendingImage);
+                } catch (e) {
+                    alert(t('storageFull'));
+                    return;
+                }
+            }
 
-            document.getElementById('newJournalContent').value = '';
+            appData.journals.items.unshift(entry);
+            // If there's no room, undo and leave the form filled in
+            if (!saveData(false)) {
+                appData.journals.items.shift();
+                if (isImage) localStorage.removeItem(IMAGE_KEY_PREFIX + entry.id);
+                updateStorageMeter();
+                return;
+            }
+
+            field.value = '';
             document.getElementById('newJournalTopic').value = '';
+            resetEntryImage();
+            setEntryType('text');
             closeModal('journalModal');
-            saveData();
+            render();
         }
 
         function saveGoalEntry() {
@@ -2773,6 +3062,7 @@
 
         function saveMusicPaused() {
             try { localStorage.setItem(MUSIC_STORAGE_KEY, musicPaused ? '1' : '0'); } catch (e) { /* storage unavailable */ }
+            updateStorageMeter();
         }
 
         function updateSoundIcon() {
