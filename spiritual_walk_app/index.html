@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Church in Edison - Spiritual Walk App</title>
+    <title>Walk with the Lord - Spiritual Walk App</title>
     <link rel="icon" type="image/png" href="logo-transparent-192.png">
     <link rel="apple-touch-icon" href="logo-transparent-192.png">
     <!-- Tailwind CSS for styling -->
@@ -44,14 +44,14 @@
     <!-- Top Header -->
     <header class="bg-stoneBg border-b border-stone-200 sticky top-0 z-50 px-4 py-3 flex justify-between items-center shadow-sm">
         <div class="flex items-center space-x-3">
-            <img src="logo-192.png" alt="The Church in Edison" class="w-11 h-11 shrink-0 object-contain" style="mix-blend-mode: multiply;">
+            <img src="logo-192.png" alt="Walk with the Lord" class="w-11 h-11 shrink-0 object-contain" style="mix-blend-mode: multiply;">
             <div>
-                <h1 class="text-lg font-bold serif-font text-charcoal">The Church in Edison</h1>
+                <h1 class="text-lg font-bold serif-font text-charcoal">Walk with the Lord</h1>
                 <p class="text-xs text-stone-600" data-i18n="appTagline">Spiritual Walk App</p>
             </div>
         </div>
         <!-- Storage meter: how much of the browser's localStorage is in use -->
-        <div id="storageMeter" class="flex-1 md:flex-none md:absolute md:left-1/2 md:-translate-x-1/2 px-2 text-center text-xs text-stone-600 tabular-nums"></div>
+        <!-- <div id="storageMeter" class="flex-1 md:flex-none md:absolute md:left-1/2 md:-translate-x-1/2 px-2 text-center text-xs text-stone-600 tabular-nums"></div> -->
         <!-- Sound toggle: pauses / resumes the background music -->
         <div>
             <button id="soundToggle" onclick="toggleMusic()" aria-label="Pause music" title="Pause music" class="text-2xl leading-none p-1.5 rounded-lg hover:bg-stone-200 transition">🔊</button>
@@ -120,15 +120,14 @@
                         <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm flex flex-col justify-between">
                             <div class="flex items-center justify-between mb-3">
                                 <span class="text-sm font-bold text-charcoal" data-i18n="cardJournal">Journal Entries Posted</span>
-                                <span class="text-lg">📖</span>
                             </div>
                             <div id="statsGridJournal" class="grid grid-cols-2 gap-2 pt-2 border-t border-stone-100 text-center">
                                 <div class="bg-stone-50 p-2 rounded-lg">
-                                    <p class="text-2xl font-bold text-olive" id="statJournalLifetime">0</p>
+                                    <p class="text-2xl font-bold text-black" id="statJournalLifetime">0</p>
                                     <p class="text-[10px] uppercase font-semibold text-stone-500" data-i18n="lifetime">Lifetime</p>
                                 </div>
                                 <div class="bg-stone-50 p-2 rounded-lg">
-                                    <p class="text-2xl font-bold text-terracotta" id="statJournalYTD">0</p>
+                                    <p class="text-2xl font-bold text-black" id="statJournalYTD">0</p>
                                     <p class="text-[10px] uppercase font-semibold text-stone-500" data-i18n="ytd">Year to Date</p>
                                 </div>
                             </div>
@@ -139,15 +138,14 @@
                         <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm flex flex-col justify-between">
                             <div class="flex items-center justify-between mb-3">
                                 <span class="text-sm font-bold text-charcoal" data-i18n="cardGoals">Goals Achieved</span>
-                                <span class="text-lg">📈</span>
                             </div>
                             <div id="statsGridMilestone" class="grid grid-cols-2 gap-2 pt-2 border-t border-stone-100 text-center">
                                 <div class="bg-stone-50 p-2 rounded-lg">
-                                    <p class="text-2xl font-bold text-olive" id="statMilestoneLifetime">0</p>
+                                    <p class="text-2xl font-bold text-black" id="statMilestoneLifetime">0</p>
                                     <p class="text-[10px] uppercase font-semibold text-stone-500" data-i18n="lifetime">Lifetime</p>
                                 </div>
                                 <div class="bg-stone-50 p-2 rounded-lg">
-                                    <p class="text-2xl font-bold text-terracotta" id="statMilestoneYTD">0</p>
+                                    <p class="text-2xl font-bold text-black" id="statMilestoneYTD">0</p>
                                     <p class="text-[10px] uppercase font-semibold text-stone-500" data-i18n="ytd">Year to Date</p>
                                 </div>
                             </div>
@@ -158,15 +156,14 @@
                         <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm flex flex-col justify-between">
                             <div class="flex items-center justify-between mb-3">
                                 <span class="text-sm font-bold text-charcoal" data-i18n="cardPrayers">Prayers Answered</span>
-                                <span class="text-lg">🙏</span>
                             </div>
                             <div id="statsGridPrayer" class="grid grid-cols-2 gap-2 pt-2 border-t border-stone-100 text-center">
                                 <div class="bg-stone-50 p-2 rounded-lg">
-                                    <p class="text-2xl font-bold text-olive" id="statPrayerLifetime">0</p>
+                                    <p class="text-2xl font-bold text-black" id="statPrayerLifetime">0</p>
                                     <p class="text-[10px] uppercase font-semibold text-stone-500" data-i18n="lifetime">Lifetime</p>
                                 </div>
                                 <div class="bg-stone-50 p-2 rounded-lg">
-                                    <p class="text-2xl font-bold text-terracotta" id="statPrayerYTD">0</p>
+                                    <p class="text-2xl font-bold text-black" id="statPrayerYTD">0</p>
                                     <p class="text-[10px] uppercase font-semibold text-stone-500" data-i18n="ytd">Year to Date</p>
                                 </div>
                             </div>
@@ -187,7 +184,7 @@
                 <!-- Church Events Section on Home Page -->
                 <div class="space-y-3">
                     <div>
-                        <h3 class="text-xl serif-font font-bold text-charcoal" data-i18n="eventsTitle">📅 The Church in Edison Events</h3>
+                        <h3 class="text-xl serif-font font-bold text-charcoal" data-i18n="eventsTitle">📅 Church Events</h3>
                         <p class="text-xs text-stone-600" data-i18n="eventsSub">Upcoming gatherings and community fellowships.</p>
                     </div>
                     <div id="eventsList" class="space-y-3">
@@ -205,8 +202,11 @@
                         <p class="text-sm text-stone-600" data-i18n="journalSub">Private reflections on your daily walk with the Lord.</p>
                     </div>
                     <div class="flex items-center space-x-4">
-                        <button onclick="openSharingModal('journals')" class="sharing-btn text-xs font-semibold text-charcoal bg-white border border-stone-300 hover:border-olive px-3 py-1.5 rounded-lg shadow-sm transition max-w-[16rem] truncate"><span class="text-stone-500 font-normal" data-i18n="sharingWith">Sharing With:</span> <span id="sharingSummary-journals"></span></button>
-                        <button onclick="openModal('journalModal')" class="bg-olive text-white text-sm font-semibold px-4 py-2 rounded-lg shadow hover:bg-opacity-90 transition" data-i18n="newEntry">+ New Entry</button>
+                        <button onclick="openSharingModal('journals')" class="sharing-btn bg-white text-charcoal border border-stone-300 hover:border-olive text-sm font-semibold px-4 py-2 rounded-lg shadow-sm transition" data-i18n="share">Share</button>
+                        <button onclick="document.getElementById('journalImportFile').click()" class="bg-white text-charcoal border border-stone-300 hover:border-olive text-sm font-semibold px-4 py-2 rounded-lg shadow-sm transition" data-i18n="importCsv">Import</button>
+                        <input type="file" id="journalImportFile" accept=".csv,text/csv" onchange="importJournalCsv(this)" class="hidden">
+                        <button onclick="exportJournalCsv()" class="bg-white text-charcoal border border-stone-300 hover:border-olive text-sm font-semibold px-4 py-2 rounded-lg shadow-sm transition" data-i18n="exportCsv">Export</button>
+                        <button onclick="openModal('journalModal')" class="bg-olive text-white text-sm font-semibold px-4 py-2 rounded-lg shadow hover:bg-opacity-90 transition" data-i18n="newEntry">New Entry</button>
                     </div>
                 </div>
                 <div id="journalsTopicFilter"class="flex flex-wrap items-center gap-2"></div>
@@ -220,11 +220,11 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
                         <h2 class="text-2xl serif-font font-bold" data-i18n="navGoals">Spiritual Goals</h2>
-                        <p class="text-sm text-stone-600" data-i18n="goalsSub">Your step-by-step spiritual milestones and habits at The Church in Edison.</p>
+                        <p class="text-sm text-stone-600" data-i18n="goalsSub">Your step-by-step spiritual milestones and habits.</p>
                     </div>
                     <div class="flex items-center space-x-4">
-                        <button onclick="openSharingModal('milestones')" class="sharing-btn text-xs font-semibold text-charcoal bg-white border border-stone-300 hover:border-olive px-3 py-1.5 rounded-lg shadow-sm transition max-w-[16rem] truncate"><span class="text-stone-500 font-normal" data-i18n="sharingWith">Sharing With:</span> <span id="sharingSummary-milestones"></span></button>
-                        <button onclick="openModal('goalModal')" class="bg-olive text-white text-sm font-semibold px-4 py-2 rounded-lg shadow hover:bg-opacity-90 transition" data-i18n="addGoal">+ Spiritual Goal</button>
+                        <button onclick="openSharingModal('milestones')" class="sharing-btn bg-white text-charcoal border border-stone-300 hover:border-olive text-sm font-semibold px-4 py-2 rounded-lg shadow-sm transition" data-i18n="share">Share</button>
+                        <button onclick="openModal('goalModal')" class="bg-olive text-white text-sm font-semibold px-4 py-2 rounded-lg shadow hover:bg-opacity-90 transition" data-i18n="addGoal">New Spiritual Goal</button>
                     </div>
                 </div>
                 <div id="milestonesTopicFilter" class="flex flex-wrap items-center gap-2"></div>
@@ -241,8 +241,8 @@
                         <p class="text-sm text-stone-600" data-i18n="prayersSub">Lifting requests and burdens up to the Lord.</p>
                     </div>
                     <div class="flex items-center space-x-4">
-                        <button onclick="openSharingModal('prayers')" class="sharing-btn text-xs font-semibold text-charcoal bg-white border border-stone-300 hover:border-olive px-3 py-1.5 rounded-lg shadow-sm transition max-w-[16rem] truncate"><span class="text-stone-500 font-normal" data-i18n="sharingWith">Sharing With:</span> <span id="sharingSummary-prayers"></span></button>
-                        <button onclick="openModal('prayerModal')" class="bg-olive text-white text-sm font-semibold px-4 py-2 rounded-lg shadow hover:bg-opacity-90 transition" data-i18n="addPrayer">+ Prayer Burden</button>
+                        <button onclick="openSharingModal('prayers')" class="sharing-btn bg-white text-charcoal border border-stone-300 hover:border-olive text-sm font-semibold px-4 py-2 rounded-lg shadow-sm transition" data-i18n="share">Share</button>
+                        <button onclick="openModal('prayerModal')" class="bg-olive text-white text-sm font-semibold px-4 py-2 rounded-lg shadow hover:bg-opacity-90 transition" data-i18n="addPrayer">New Prayer Burden</button>
                     </div>
                 </div>
                 <div id="prayersTopicFilter" class="flex flex-wrap items-center gap-2"></div>
@@ -258,7 +258,7 @@
                         <h2 class="text-2xl serif-font font-bold" data-i18n="navLife">My Christian Life</h2>
                         <p class="text-sm text-stone-600" data-i18n="lifeSub">A chronicle of your personal history and spiritual experience.</p>
                     </div>
-                    <button onclick="openSharingModal('christianLife')" class="sharing-btn text-xs font-semibold text-charcoal bg-white border border-stone-300 hover:border-olive px-3 py-1.5 rounded-lg shadow-sm transition max-w-[16rem] truncate"><span class="text-stone-500 font-normal" data-i18n="sharingWith">Sharing With:</span> <span id="sharingSummary-christianLife"></span></button>
+                    <button onclick="openSharingModal('christianLife')" class="sharing-btn self-start sm:self-auto bg-white text-charcoal border border-stone-300 hover:border-olive text-sm font-semibold px-4 py-2 rounded-lg shadow-sm transition" data-i18n="share">Share</button>
                 </div>
 
                 <!-- Callout Message -->
@@ -312,10 +312,10 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
                         <h2 class="text-2xl serif-font font-bold" data-i18n="navProfile">Profile</h2>
-                        <p class="text-sm text-stone-600" data-i18n="profileSub">Your personal and spiritual profile at The Church in Edison.</p>
+                        <p class="text-sm text-stone-600" data-i18n="profileSub">Your personal and spiritual profile.</p>
                     </div>
                     <div class="flex items-center space-x-4">
-                        <button onclick="openSharingModal('profile')" class="sharing-btn text-xs font-semibold text-charcoal bg-white border border-stone-300 hover:border-olive px-3 py-1.5 rounded-lg shadow-sm transition max-w-[16rem] truncate"><span class="text-stone-500 font-normal" data-i18n="sharingWith">Sharing With:</span> <span id="sharingSummary-profile"></span></button>
+                        <button onclick="openSharingModal('profile')" class="sharing-btn bg-white text-charcoal border border-stone-300 hover:border-olive text-sm font-semibold px-4 py-2 rounded-lg shadow-sm transition" data-i18n="share">Share</button>
                     </div>
                 </div>
 
@@ -360,7 +360,7 @@
                             </label>
                             <div class="grid grid-cols-2 gap-2">
                                 <input type="text" id="profileChineseName" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm" data-i18n-placeholder="phChinese" placeholder="Chinese characters" oninput="updateProfileField('chineseName', this.value)">
-                                <input type="text" id="profileChinesePinyin"data-i18n-placeholder="phPinyin" placeholder="Pinyin" readonly tabindex="-1" title="Generated automatically from the Chinese Name" class="w-full bg-stone-100 border border-stone-300 rounded-lg p-2.5 text-sm text-stone-600 cursor-not-allowed">
+                                <input type="text" id="profileChinesePinyin"data-i18n-placeholder="phPinyin" placeholder="Pinyin" readonly tabindex="-1" title="Generated automatically from the Chinese Name" data-i18n-title="pinyinHint" class="w-full bg-stone-100 border border-stone-300 rounded-lg p-2.5 text-sm text-stone-600 cursor-not-allowed">
                             </div>
                         </div>
 
@@ -378,6 +378,28 @@
                             <input type="text" id="profilePhone" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm" oninput="updateProfileField('phoneNumber', this.value)">
                         </div>
 
+                        <!-- Church -->
+                        <div>
+                            <label for="profileChurch" class="block text-xs font-bold text-stone-500 uppercase mb-1" data-i18n="churchLabel">Church</label>
+                            <select id="profileChurch" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm" onchange="updateProfileField('church', this.value)">
+                                <option value="The Church in Edison">The Church in Edison</option>
+                                <option value="Iglesia Torre Fuerte">Iglesia Torre Fuerte</option>
+                                <option value="None" data-i18n="churchNone">None</option>
+                            </select>
+                        </div>
+
+                        <!-- Small Group -->
+                        <div>
+                            <label class="block text-xs font-bold text-stone-500 uppercase mb-1" data-i18n="smallGroup">Small Group</label>
+                            <select id="profileSmallGroup" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm" onchange="updateProfileField('smallGroup', this.value)">
+                                <option value="English" data-i18n="grpEnglish">English</option>
+                                <option value="Edison 1" data-i18n="grpEdison1">Edison 1</option>
+                                <option value="Edison 2" data-i18n="grpEdison2">Edison 2</option>
+                                <option value="Westfield" data-i18n="grpWestfield">Westfield</option>
+                                <option value="Other" data-i18n="grpOther">Other</option>
+                            </select>
+                        </div>
+
                         <!-- Year Saved -->
                         <div>
                             <label class="block text-xs font-bold text-stone-500 uppercase mb-1">
@@ -392,18 +414,6 @@
                                 <span data-i18n="yearBaptized">Year Baptized</span> <span class="text-olive font-bold" id="calcYearsBaptized"></span>
                             </label>
                             <input type="number" id="profileYearBaptized" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm" oninput="updateProfileField('yearBaptized', this.value)">
-                        </div>
-
-                        <!-- Small Group -->
-                        <div>
-                            <label class="block text-xs font-bold text-stone-500 uppercase mb-1" data-i18n="smallGroup">Small Group</label>
-                            <select id="profileSmallGroup" class="w-full bg-stone-50 border border-stone-300 rounded-lg p-2.5 text-sm" onchange="updateProfileField('smallGroup', this.value)">
-                                <option value="English" data-i18n="grpEnglish">English</option>
-                                <option value="Edison 1" data-i18n="grpEdison1">Edison 1</option>
-                                <option value="Edison 2" data-i18n="grpEdison2">Edison 2</option>
-                                <option value="Westfield" data-i18n="grpWestfield">Westfield</option>
-                                <option value="Other" data-i18n="grpOther">Other</option>
-                            </select>
                         </div>
 
                         <!-- Function in the Body of Christ -->
@@ -456,7 +466,7 @@
                 </div>
             </div>
 
-            <!-- VIEW: BIBLE (Recovery Version text, framed from text.recoveryversion.bible; loaded on first open) -->
+            <!-- VIEW: BIBLE (Recovery Version text, framed from text.recoveryversion.bible, or recoveryversion.com.tw in Chinese; loaded on first open) -->
             <div id="tab-bible" class="space-y-3 tab-content hidden">
                 <div class="flex justify-between items-center">
                     <h2 class="text-2xl serif-font font-bold" data-i18n="navBible">Bible</h2>
@@ -480,7 +490,7 @@
                     </div>
                     <p id="biblePlaceSaved" class="text-xs text-stone-500 mt-2"></p>
                 </div>
-                <iframe id="bibleFrame" title="Bible" loading="lazy" class="w-full bg-white border border-stone-200 rounded-xl shadow-sm" style="height: calc(100vh - 11rem); min-height: 420px;"></iframe>
+                <iframe id="bibleFrame" title="Bible" data-i18n-title="navBible" loading="lazy" class="w-full bg-white border border-stone-200 rounded-xl shadow-sm" style="height: calc(100vh - 11rem); min-height: 420px;"></iframe>
             </div>
 
             <!-- VIEW: VIEWING ANOTHER MEMBER'S SHARED JOURNEY (read-only, filled by script) -->
@@ -646,7 +656,7 @@
         <div class="bg-white rounded-2xl max-w-md w-full shadow-xl flex flex-col max-h-[85vh]">
             <div class="p-6 pb-4 border-b border-stone-100">
                 <h3 id="sharingTitle" class="text-lg font-bold serif-font">Sharing With</h3>
-                <p class="text-xs text-stone-500 mt-1" data-i18n="sharingSub">Check a whole small group or individual people. Nothing changes until you press Save.</p>
+                <p class="text-xs text-stone-500 mt-1"><span data-i18n="sharingSub">Check a whole church, small group or individual people. Nothing changes until you press Save.</span> <strong id="sharingNoOneNote" class="block mt-1 text-charcoal hidden" data-i18n="sharingNoOneNote">Currently Sharing with No One</strong></p>
             </div>
             <div id="sharingList" class="overflow-y-auto flex-1"></div>
             <div class="flex justify-end space-x-3 p-4 border-t border-stone-100">
@@ -713,22 +723,37 @@
                 ctaPrayer: "Add your first prayer burden!",
                 lifetime: "Lifetime",
                 ytd: "Year to Date",
-                eventsTitle: "📅 The Church in Edison Events",
+                eventsTitle: "📅 Church Events",
+                event1Title: "Lord's Table & Prophesying Meeting",
+                event2Title: "Prayer Meeting",
+                event3Title: "English Small Group Gathering",
+                event1Time: "Sunday @ 10:00 AM",
+                event2Time: "Tuesday @ 8:00 PM",
+                event3Time: "Friday @ 8:00 PM",
+                eventPlace: "Zoom / In-Person",
+                pinyinHint: "Generated automatically from the Chinese Name",
                 zoom: "Zoom",
                 maps: "Maps",
                 eventsSub: "Upcoming gatherings and community fellowships.",
                 saintBtn: "View a Saint's Journey",
-                sharingWith: "Sharing With:",
-                sharingNoOne: "No one",
                 sharingEveryone: "Everyone",
                 sharingTitle: "Sharing {section} With",
-                sharingSub: "Check a whole small group or individual people. Nothing changes until you press Save.",
+                sharingSub: "Check a whole church, small group or individual people. Nothing changes until you press Save.",
+                sharingNoOneNote: "Currently Sharing with No One",
                 journalSub: "Private reflections on your daily walk with the Lord.",
-                newEntry: "+ New Entry",
-                goalsSub: "Your step-by-step spiritual milestones and habits at The Church in Edison.",
-                addGoal: "+ Spiritual Goal",
+                newEntry: "New Entry",
+                exportCsv: "Export",
+                importCsv: "Import",
+                share: "Share",
+                importBadFile: "This file could not be imported. It needs these columns: date, entry_type, content, topic, description.",
+                importResult: "Imported: {n}. Already in your journal: {d}. Skipped as incomplete or invalid: {x}.",
+                imageUnavailable: "This image could not be loaded.",
+                minimizeEntry: "Minimize",
+                maximizeEntry: "Maximize",
+                goalsSub: "Your step-by-step spiritual milestones and habits.",
+                addGoal: "New Spiritual Goal",
                 prayersSub: "Lifting requests and burdens up to the Lord.",
-                addPrayer: "+ Prayer Burden",
+                addPrayer: "New Prayer Burden",
                 lifeSub: "A chronicle of your personal history and spiritual experience.",
                 lifeCallout: "Please fill in each section with as much detail as possible. Mention any meaningful human and spiritual events in your life. Especially describe your Christian walk to date.",
                 stageChildhood: "1. Childhood",
@@ -740,7 +765,7 @@
                 phAdolescence: "Share key turning points, youth experiences, struggles, or spiritual awakenings in your teen years...",
                 phYoung: "Detail your college/early career years, salvation experience, baptism, and growth in the church life...",
                 phAdult: "Describe your mature Christian walk, family life, service in the Body, and recent dealings with the Lord...",
-                profileSub: "Your personal and spiritual profile at The Church in Edison.",
+                profileSub: "Your personal and spiritual profile.",
                 profilePicLabel: "Profile Picture URL (Optional)",
                 picUpload: "Click to upload a photo from your device",
                 feedTitle: "📣 Activity Feed",
@@ -770,6 +795,8 @@
                 yearSaved: "Year Saved",
                 yearBaptized: "Year Baptized",
                 yearsSince: "{n} yrs since",
+                churchLabel: "Church",
+                churchNone: "None",
                 smallGroup: "Small Group",
                 functionBody: "Function in the Body of Christ",
                 bibleFreq: "Frequency of Bible Reading",
@@ -799,8 +826,6 @@
                 entryMany: "{n} entries",
                 memberOne: "{n} member",
                 memberMany: "{n} members",
-                personOne: "{n} person",
-                personMany: "{n} people",
                 addedLabel: "Added: {date}",
                 achievedLabel: "Achieved: {date}",
                 answeredLabel: "Answered: {date}",
@@ -866,7 +891,7 @@
                 topicLabel: "Topic (optional)",
                 phTopic: "e.g. Family, Church, Work",
                 filterByTopic: "Filter by topic:",
-                clearTopics: "Clear",
+                allTopics: "No Filter",
                 noTopicMatch: "No entries match the selected topics.",
                 alertPrayer: "Please enter a prayer request.",
                 readOnly: "Read-only",
@@ -914,22 +939,42 @@
                 ctaPrayer: "添加你的第一个祷告负担！",
                 lifetime: "累计",
                 ytd: "年初至今",
-                eventsTitle: "📅 The Church in Edison 活动",
+                eventsTitle: "📅 教会活动",
+                event1Title: "主日擘饼申言聚会",
+                event2Title: "祷告聚会",
+                event3Title: "英语小组聚会",
+                event1Time: "主日 上午 10:00",
+                event2Time: "周二 晚上 8:00",
+                event3Time: "周五 晚上 8:00",
+                eventPlace: "Zoom / 现场",
+                pinyinHint: "根据中文姓名自动生成",
+                topicLabel: "主题（可选）",
+                phTopic: "例如：家庭、教会、工作",
+                noTopicMatch: "没有符合所选主题的内容。",
                 zoom: "Zoom",
                 maps: "地图",
                 eventsSub: "即将举行的聚会与团契。",
                 saintBtn: "查看圣徒的历程",
-                sharingWith: "分享给：",
-                sharingNoOne: "无人",
                 sharingEveryone: "所有人",
                 sharingTitle: "与谁分享{section}",
-                sharingSub: "勾选整个小组或个人。按下保存前不会有任何改动。",
+                sharingSub: "可勾选整个教会、整个小组或个别成员。按“保存”后才会生效。",
+                sharingNoOneNote: "目前未与任何人分享",
                 journalSub: "你与主每日同行的私密反思。",
-                newEntry: "+ 新日记",
-                goalsSub: "你在 The Church in Edison 中的属灵里程碑与习惯。",
-                addGoal: "+ 属灵目标",
+                newEntry: "新日记",
+                exportCsv: "导出",
+                importCsv: "导入",
+                share: "分享",
+                filterByTopic: "按主题筛选：",
+                allTopics: "不筛选",
+                importBadFile: "无法导入此文件。文件需要包含以下列：date, entry_type, content, topic, description。",
+                importResult: "已导入：{n}。日记中已有：{d}。因不完整或无效而跳过：{x}。",
+                imageUnavailable: "无法加载这张图片。",
+                minimizeEntry: "最小化",
+                maximizeEntry: "最大化",
+                goalsSub: "你一步一步的属灵里程碑与习惯。",
+                addGoal: "新属灵目标",
                 prayersSub: "将请求与重担交托给主。",
-                addPrayer: "+ 代祷事项",
+                addPrayer: "新代祷事项",
                 lifeSub: "记录你个人的历史与属灵经历。",
                 lifeCallout: "请尽量详细地填写每一部分。请写下生命中有意义的人生与属灵事件，特别是描述你至今的基督徒生活。",
                 stageChildhood: "1. 童年",
@@ -941,7 +986,7 @@
                 phAdolescence: "分享你青少年时期的关键转折、青春经历、挣扎或属灵觉醒……",
                 phYoung: "详述你的大学或初入职场时期、得救经历、受洗以及在教会生活中的成长……",
                 phAdult: "描述你成熟的基督徒生活、家庭生活、在身体中的服事，以及近期与主的交通……",
-                profileSub: "你在 The Church in Edison 的个人与属灵档案。",
+                profileSub: "你的个人与属灵档案。",
                 profilePicLabel: "头像图片网址（可选）",
                 picUpload: "点击从设备上传照片",
                 feedTitle: "📣 动态",
@@ -971,6 +1016,8 @@
                 yearSaved: "得救年份",
                 yearBaptized: "受洗年份",
                 yearsSince: "{n} 年前",
+                churchLabel: "教会",
+                churchNone: "无",
                 smallGroup: "小组",
                 functionBody: "在基督身体中的职事",
                 bibleFreq: "读经频率",
@@ -1000,8 +1047,6 @@
                 entryMany: "{n} 条",
                 memberOne: "{n} 位成员",
                 memberMany: "{n} 位成员",
-                personOne: "{n} 人",
-                personMany: "{n} 人",
                 addedLabel: "添加于：{date}",
                 achievedLabel: "达成于：{date}",
                 answeredLabel: "应允于：{date}",
@@ -1110,22 +1155,42 @@
                 ctaPrayer: "¡Añade tu primera carga de oración!",
                 lifetime: "Total",
                 ytd: "Año en curso",
-                eventsTitle: "📅 Eventos de The Church in Edison",
+                eventsTitle: "📅 Eventos de la iglesia",
+                event1Title: "Reunión de la mesa del Señor y de profetizar",
+                event2Title: "Reunión de oración",
+                event3Title: "Reunión del grupo pequeño en inglés",
+                event1Time: "Domingo a las 10:00",
+                event2Time: "Martes a las 20:00",
+                event3Time: "Viernes a las 20:00",
+                eventPlace: "Zoom / Presencial",
+                pinyinHint: "Se genera automáticamente a partir del nombre chino",
+                topicLabel: "Tema (opcional)",
+                phTopic: "p. ej., Familia, Iglesia, Trabajo",
+                noTopicMatch: "No hay nada con el tema elegido.",
                 zoom: "Zoom",
                 maps: "Mapa",
                 eventsSub: "Próximas reuniones y comunión comunitaria.",
                 saintBtn: "Ver el recorrido de un santo",
-                sharingWith: "Compartido con:",
-                sharingNoOne: "Nadie",
                 sharingEveryone: "Todos",
                 sharingTitle: "Compartir {section} con",
-                sharingSub: "Marca un grupo pequeño completo o personas individuales. Nada cambia hasta que pulses Guardar.",
+                sharingSub: "Marca una iglesia entera, un grupo pequeño o personas concretas. Nada cambia hasta que pulses Guardar.",
+                sharingNoOneNote: "Actualmente no se comparte con nadie",
                 journalSub: "Reflexiones privadas sobre tu caminar diario con el Señor.",
-                newEntry: "+ Nueva entrada",
-                goalsSub: "Tus hitos y hábitos espirituales paso a paso en The Church in Edison.",
-                addGoal: "+ Meta espiritual",
+                newEntry: "Nueva entrada",
+                exportCsv: "Exportar",
+                importCsv: "Importar",
+                share: "Compartir",
+                filterByTopic: "Filtrar por tema:",
+                allTopics: "Sin filtro",
+                importBadFile: "No se pudo importar el archivo. Necesita estas columnas: date, entry_type, content, topic, description.",
+                importResult: "Importadas: {n}. Ya estaban en tu diario: {d}. Omitidas por incompletas o no válidas: {x}.",
+                imageUnavailable: "No se pudo cargar esta imagen.",
+                minimizeEntry: "Minimizar",
+                maximizeEntry: "Maximizar",
+                goalsSub: "Tus hitos y hábitos espirituales paso a paso.",
+                addGoal: "Nueva meta espiritual",
                 prayersSub: "Presentando peticiones y cargas al Señor.",
-                addPrayer: "+ Carga de oración",
+                addPrayer: "Nueva carga de oración",
                 lifeSub: "Una crónica de tu historia personal y experiencia espiritual.",
                 lifeCallout: "Por favor, completa cada sección con el mayor detalle posible. Menciona los acontecimientos humanos y espirituales significativos de tu vida. Describe especialmente tu caminar cristiano hasta hoy.",
                 stageChildhood: "1. Infancia",
@@ -1137,7 +1202,7 @@
                 phAdolescence: "Comparte los puntos de inflexión, experiencias juveniles, luchas o despertares espirituales de tu adolescencia...",
                 phYoung: "Detalla tus años de universidad o inicio de carrera, tu experiencia de salvación, tu bautismo y tu crecimiento en la vida de iglesia...",
                 phAdult: "Describe tu caminar cristiano maduro, tu vida familiar, tu servicio en el Cuerpo y tu trato reciente con el Señor...",
-                profileSub: "Tu perfil personal y espiritual en The Church in Edison.",
+                profileSub: "Tu perfil personal y espiritual.",
                 profilePicLabel: "URL de la foto de perfil (opcional)",
                 picUpload: "Haz clic para subir una foto desde tu dispositivo",
                 feedTitle: "📣 Actividad reciente",
@@ -1167,6 +1232,8 @@
                 yearSaved: "Año de salvación",
                 yearBaptized: "Año de bautismo",
                 yearsSince: "hace {n} años",
+                churchLabel: "Iglesia",
+                churchNone: "Ninguna",
                 smallGroup: "Grupo pequeño",
                 functionBody: "Función en el Cuerpo de Cristo",
                 bibleFreq: "Frecuencia de lectura bíblica",
@@ -1196,8 +1263,6 @@
                 entryMany: "{n} entradas",
                 memberOne: "{n} miembro",
                 memberMany: "{n} miembros",
-                personOne: "{n} persona",
-                personMany: "{n} personas",
                 addedLabel: "Añadido: {date}",
                 achievedLabel: "Logrado: {date}",
                 answeredLabel: "Respondido: {date}",
@@ -1306,22 +1371,42 @@
                 ctaPrayer: "첫 번째 기도 짐을 추가해 보세요!",
                 lifetime: "누적",
                 ytd: "올해",
-                eventsTitle: "📅 The Church in Edison 행사",
+                eventsTitle: "📅 교회 행사",
+                event1Title: "주의 상 및 신언 집회",
+                event2Title: "기도 집회",
+                event3Title: "영어 소그룹 집회",
+                event1Time: "주일 오전 10:00",
+                event2Time: "화요일 오후 8:00",
+                event3Time: "금요일 오후 8:00",
+                eventPlace: "Zoom / 현장 참석",
+                pinyinHint: "중국어 이름에서 자동으로 생성됩니다",
+                topicLabel: "주제 (선택)",
+                phTopic: "예: 가족, 교회, 직장",
+                noTopicMatch: "선택한 주제에 해당하는 항목이 없습니다.",
                 zoom: "Zoom",
                 maps: "지도",
                 eventsSub: "다가오는 모임과 교제.",
                 saintBtn: "성도의 여정 보기",
-                sharingWith: "공유 대상:",
-                sharingNoOne: "없음",
                 sharingEveryone: "모두",
                 sharingTitle: "{section} 공유 대상",
-                sharingSub: "소그룹 전체 또는 개인을 선택하세요. 저장을 누르기 전까지는 아무것도 바뀌지 않습니다.",
+                sharingSub: "교회 전체, 소그룹 전체 또는 개별 성도를 선택하세요. 저장을 눌러야 변경됩니다.",
+                sharingNoOneNote: "현재 아무와도 공유하지 않음",
                 journalSub: "주님과 함께하는 매일의 걸음에 대한 개인적인 묵상.",
-                newEntry: "+ 새 일기",
-                goalsSub: "The Church in Edison에서 걸어가는 단계별 영적 이정표와 습관.",
-                addGoal: "+ 영적 목표",
+                newEntry: "새 일기",
+                exportCsv: "내보내기",
+                importCsv: "가져오기",
+                share: "공유",
+                filterByTopic: "주제별 보기:",
+                allTopics: "필터 없음",
+                importBadFile: "이 파일을 가져올 수 없습니다. 다음 열이 필요합니다: date, entry_type, content, topic, description.",
+                importResult: "가져옴: {n}. 이미 일기에 있음: {d}. 불완전하거나 잘못되어 건너뜀: {x}.",
+                imageUnavailable: "이 이미지를 불러올 수 없습니다.",
+                minimizeEntry: "최소화",
+                maximizeEntry: "최대화",
+                goalsSub: "단계별 영적 이정표와 습관.",
+                addGoal: "새 영적 목표",
                 prayersSub: "요청과 짐을 주님께 올려드립니다.",
-                addPrayer: "+ 기도 제목",
+                addPrayer: "새 기도 제목",
                 lifeSub: "나의 개인사와 영적 체험을 기록합니다.",
                 lifeCallout: "각 항목을 최대한 자세히 작성해 주세요. 삶에서 의미 있었던 인간적·영적 사건을 적어 주시고, 특히 지금까지의 그리스도인 여정을 자세히 묘사해 주세요.",
                 stageChildhood: "1. 어린 시절",
@@ -1333,7 +1418,7 @@
                 phAdolescence: "사춘기 시절의 중요한 전환점, 청소년기의 경험, 어려움 또는 영적 깨어남을 나눠 주세요...",
                 phYoung: "대학 또는 사회 초년 시절, 구원의 경험, 세례, 교회 생활 속의 성장을 자세히 적어 주세요...",
                 phAdult: "성숙한 그리스도인 여정, 가정생활, 몸 된 교회에서의 섬김, 최근 주님과의 교제를 적어 주세요...",
-                profileSub: "The Church in Edison에서의 개인 및 영적 프로필입니다.",
+                profileSub: "개인 및 영적 프로필입니다.",
                 profilePicLabel: "프로필 사진 URL (선택)",
                 picUpload: "클릭하여 기기에서 사진 업로드",
                 feedTitle: "📣 활동 피드",
@@ -1363,6 +1448,8 @@
                 yearSaved: "구원받은 해",
                 yearBaptized: "세례 받은 해",
                 yearsSince: "{n}년 전",
+                churchLabel: "교회",
+                churchNone: "없음",
                 smallGroup: "소그룹",
                 functionBody: "그리스도의 몸 안에서의 역할",
                 bibleFreq: "성경 읽기 빈도",
@@ -1392,8 +1479,6 @@
                 entryMany: "{n}개",
                 memberOne: "{n}명",
                 memberMany: "{n}명",
-                personOne: "{n}명",
-                personMany: "{n}명",
                 addedLabel: "추가: {date}",
                 achievedLabel: "달성: {date}",
                 answeredLabel: "응답: {date}",
@@ -1500,7 +1585,6 @@
 
         function countEntries(n) { return t(n === 1 ? 'entryOne' : 'entryMany', { n }); }
         function countMembers(n) { return t(n === 1 ? 'memberOne' : 'memberMany', { n }); }
-        function countPeople(n) { return t(n === 1 ? 'personOne' : 'personMany', { n }); }
 
         // Small groups and sections that support "Sharing With"
         const SMALL_GROUPS = ["English", "Edison 1", "Edison 2", "Westfield", "Other"];
@@ -1632,6 +1716,8 @@
             }
         };
 
+        const DEFAULT_CHURCH = 'The Church in Edison';
+
         // Initial Default State for v3
         const defaultData = {
             profile: {
@@ -1644,20 +1730,18 @@
                 yearBaptized: 2021,
                 smallGroup: "English",
                 phoneNumber: "(732) 555-0194",
+                church: DEFAULT_CHURCH,
                 bibleReadingFreq: "Weekly",
                 speakingLeadingFreq: "Weekly",
                 functionInBody: "Shepard",
-                shared: true
             },
             christianLife: {
                 childhood: "",
                 adolescence: "",
                 youngAdulthood: "",
                 adulthood: "",
-                shared: true
             },
             journals: {
-                shared: true,
                 items: [
                     { id: 1, content: "Abiding in the vine requires a constant turning of our heart to the Lord throughout the day.", dateAdded: `${CURRENT_YEAR}-03-10` },
                     { id: 2, content: "Enjoyed sweet fellowship and mutual shepherding with the English small group.", dateAdded: `${CURRENT_YEAR}-01-22` },
@@ -1665,7 +1749,6 @@
                 ]
             },
             milestones: {
-                shared: true,
                 items: [
                     { id: 1, title: "Accepted Jesus Christ as Savior", status: "Achieved", dateAdded: "2020-05-10", dateAchieved: "2020-05-10" },
                     { id: 2, title: "Baptized into the Body", status: "Achieved", dateAdded: "2021-04-01", dateAchieved: "2021-04-18" },
@@ -1676,7 +1759,6 @@
                 ]
             },
             prayers: {
-                shared: true,
                 items: [
                     { id: 1, title: "Growth and building up of the English Small Group", status: "Active", dateAdded: `${CURRENT_YEAR}-02-01`, dateAnswered: "" },
                     { id: 2, title: "Salvation of college classmate", status: "Answered", dateAdded: `${CURRENT_YEAR}-01-10`, dateAnswered: `${CURRENT_YEAR}-04-12` },
@@ -1684,25 +1766,26 @@
                 ]
             },
             events: [
-                { id: 1, title: "Lord's Table & Prophesying Meeting", time: "Sunday @ 10:00 AM", location: "Zoom / Meeting Hall" },
-                { id: 2, title: "Prayer Meeting", time: "Tuesday @ 8:00 PM", location: "Zoom / Meeting Hall" },
-                { id: 3, title: "English Small Group", time: "Friday @ 8:00 PM", location: "Zoom / Rotating Homes" }
+                { id: 1, title: "Lord's Table & Prophesying Meeting", time: "Sunday @ 10:00 AM", location: "Zoom / In-Person", church: "The Church in Edison" },
+                { id: 2, title: "Prayer Meeting", time: "Tuesday @ 8:00 PM", location: "Zoom / In-Person", church: "The Church in Edison" },
+                { id: 3, title: "English Small Group Gathering", time: "Friday @ 8:00 PM", location: "Zoom / In-Person", church: "The Church in Edison" }
             ]
         };
 
-        // Converts older saved data (boolean "shared") to the "sharedWith" model.
-        // Old "shared: true" becomes "shared with every small group" so nothing is lost.
+        // Nothing is shared until the member chooses to. Data saved by earlier versions had every small
+        // group switched on by default, so that exact setting is cleared once.
         function migrateData(data) {
             if (!data.members) data.members = structuredClone(defaultMembers);
             SHARING_SECTIONS.forEach(key => {
                 if (!data[key]) data[key] = {};
-                if (!data[key].sharedWith) {
-                    data[key].sharedWith = data[key].shared
-                        ? { groups: [...SMALL_GROUPS], people: [] }
-                        : { groups: [], people: [] };
-                }
+                const sw = data[key].sharedWith;
+                const oldDefault = !data.privateByDefault && sw && !sw.people.length && SMALL_GROUPS.every(g => sw.groups.includes(g));
+                if (!sw || oldDefault) data[key].sharedWith = { groups: [], people: [] };
                 delete data[key].shared;
             });
+            data.privateByDefault = true;
+            // Events are set by the app, not the member: always show the current ones, not a saved copy
+            data.events = structuredClone(defaultData.events);
             return data;
         }
 
@@ -1721,19 +1804,8 @@
 
         // Sharing helpers
         function isSharing(sec) {
-            return sec.sharedWith.groups.length + sec.sharedWith.people.length > 0;
-        }
-
-        function sharingSummary(sec) {
-            const { groups, people } = sec.sharedWith;
-            if (!groups.length && !people.length) return t('sharingNoOne');
-            const extra = people.filter(id => {
-                const m = appData.members.find(x => x.id === id);
-                return !m || !groups.includes(m.group);
-            }).length;
-            const parts = SMALL_GROUPS.filter(g => groups.includes(g)).map(groupName);
-            if (extra) parts.push(countPeople(extra));
-            return parts.join(', ');
+            const { churches = [], groups, people } = sec.sharedWith;
+            return churches.length + groups.length + people.length > 0;
         }
 
         function escapeHtml(s) {
@@ -1761,29 +1833,29 @@
             return out + escapeHtml(text.slice(last));
         }
 
-        // ---- Storage meter in the header ----
-        // Browsers don't report the localStorage limit. 5 MB is the usual one, counted as the
-        // characters in every key and value saved by this site (other pages on the same domain included).
-        const STORAGE_LIMIT_MB = 5;
+        // // ---- Storage meter in the header ----
+        // // Browsers don't report the localStorage limit. 5 MB is the usual one, counted as the
+        // // characters in every key and value saved by this site (other pages on the same domain included).
+        // const STORAGE_LIMIT_MB = 5;
 
-        function updateStorageMeter() {
-            const el = document.getElementById('storageMeter');
-            let used = 0;
-            try {
-                for (let i = 0; i < localStorage.length; i++) {
-                    const key = localStorage.key(i);
-                    used += key.length + localStorage.getItem(key).length;
-                }
-            } catch (e) {
-                el.textContent = ''; // storage blocked: nothing to measure
-                return;
-            }
-            const usedMB = used / (1024 * 1024);
-            // Three decimals (about 1 KB) so that a single journal entry can move the number
-            // Two unbreakable pieces, so a narrow phone screen puts the percentage on its own line
-            el.innerHTML = `<span class="whitespace-nowrap">${usedMB.toFixed(3)} MB / ${STORAGE_LIMIT_MB} MB</span> <span class="whitespace-nowrap">(${(usedMB / STORAGE_LIMIT_MB * 100).toFixed(2)}%)</span>`;
-        }
-        window.addEventListener('storage', updateStorageMeter); // saved from another tab
+        // function updateStorageMeter() {
+        //     const el = document.getElementById('storageMeter');
+        //     let used = 0;
+        //     try {
+        //         for (let i = 0; i < localStorage.length; i++) {
+        //             const key = localStorage.key(i);
+        //             used += key.length + localStorage.getItem(key).length;
+        //         }
+        //     } catch (e) {
+        //         el.textContent = ''; // storage blocked: nothing to measure
+        //         return;
+        //     }
+        //     const usedMB = used / (1024 * 1024);
+        //     // Three decimals (about 1 KB) so that a single journal entry can move the number
+        //     // Two unbreakable pieces, so a narrow phone screen puts the percentage on its own line
+        //     el.innerHTML = `<span class="whitespace-nowrap">${usedMB.toFixed(3)} MB / ${STORAGE_LIMIT_MB} MB</span> <span class="whitespace-nowrap">(${(usedMB / STORAGE_LIMIT_MB * 100).toFixed(2)}%)</span>`;
+        // }
+        // window.addEventListener('storage', updateStorageMeter); // saved from another tab
 
         function saveData(shouldRender = true) {
             let saved = true;
@@ -1796,7 +1868,7 @@
                     alert(t('storageFull'));
                 }
             }
-            updateStorageMeter();
+            // updateStorageMeter();
             if (shouldRender) render();
             return saved;
         }
@@ -1811,11 +1883,16 @@
 
         function applyLanguage() {
             document.documentElement.lang = currentLang;
-            document.title = `The Church in Edison - ${t('appTagline')}`;
+            document.title = `Walk with the Lord - ${t('appTagline')}`;
             applyStaticTranslations();
             document.getElementById('languageSelect').value = currentLang;
             updateSoundIcon();
             render();
+            fillBibleBooks(document.getElementById('bibleBook').value || 0);
+            showSavedBiblePlace();
+            const frame = document.getElementById('bibleFrame');
+            const bibleUrl = bibleUrlFor(loadBiblePlace());
+            if (frame.getAttribute('src') && frame.getAttribute('src') !== bibleUrl) frame.src = bibleUrl;
             switchTab(currentTab);
         }
 
@@ -1826,15 +1903,30 @@
             } catch (e) {
                 // Storage unavailable: the choice still applies for this visit
             }
-            updateStorageMeter();
+            // updateStorageMeter();
             applyLanguage();
         }
 
         // ---- Bible tab: "Save Your Place" (book / chapter / verse) decides what the frame opens to ----
         const BIBLE_BASE = 'https://text.recoveryversion.bible/';
+        const BIBLE_BASE_ZH = 'https://recoveryversion.com.tw/verse/'; // used when the language is Chinese
         const BIBLE_PLACE_KEY = 'edison_church_app_bible_place';
         // [display name, file prefix, anchor prefix, verses in each chapter]
         const BIBLE_BOOKS = [["Genesis","01_Genesis","Gen",[31,25,24,26,32,22,24,22,29,32,32,20,18,24,21,16,27,33,38,18,34,24,20,67,34,35,46,22,35,43,55,32,20,31,29,43,36,30,23,23,57,38,34,34,28,34,31,22,33,26]],["Exodus","02_Exodus","Exo",[22,25,22,31,23,30,25,32,35,29,10,51,22,31,27,36,16,27,25,26,36,31,33,18,40,37,21,43,46,38,18,35,23,35,35,38,29,31,43,38]],["Leviticus","03_Leviticus","Lev",[17,16,17,35,19,30,38,36,24,20,47,8,59,57,33,34,16,30,37,27,24,33,44,23,55,46,34]],["Numbers","04_Numbers","Num",[54,34,51,49,31,27,89,26,23,36,35,16,33,45,41,50,13,32,22,29,35,41,30,25,18,65,23,31,40,16,54,42,56,29,34,13]],["Deuteronomy","05_Deuteronomy","Deu",[46,37,29,49,33,25,26,20,29,22,32,32,18,29,23,22,20,22,21,20,23,30,25,22,19,19,26,68,29,20,30,52,29,12]],["Joshua","06_Joshua","Jos",[18,24,17,24,15,27,26,35,27,43,23,24,33,15,63,10,18,28,51,9,45,34,16,33]],["Judges","07_Judges","Jud",[36,23,31,24,31,40,25,35,57,18,40,15,25,20,20,31,13,31,30,48,25]],["Ruth","08_Ruth","Rut",[22,23,18,22]],["1 Samuel","09_1Samuel","FSa",[28,36,21,22,12,21,17,22,27,27,15,25,23,52,35,23,58,30,24,42,15,23,29,22,44,25,12,25,11,31,13]],["2 Samuel","10_2Samuel","SSa",[27,32,39,12,25,23,29,18,13,19,27,31,39,33,37,23,29,33,43,26,22,51,39,25]],["1 Kings","11_1Kings","FKi",[53,46,28,34,18,38,51,66,28,29,43,33,34,31,34,34,24,46,21,43,29,53]],["2 Kings","12_2Kings","SKi",[18,25,27,44,27,33,20,29,37,36,21,21,25,29,38,20,41,37,37,21,26,20,37,20,30]],["1 Chronicles","13_1Chronicles","FCh",[54,55,24,43,26,81,40,40,44,14,47,40,14,17,29,43,27,17,19,8,30,19,32,31,31,32,34,21,30]],["2 Chronicles","14_2Chronicles","SCh",[17,18,17,22,14,42,22,18,31,19,23,16,22,15,19,14,19,34,11,37,20,12,21,27,28,23,9,27,36,27,21,33,25,33,27,23]],["Ezra","15_Ezra","Ezr",[11,70,13,24,17,22,28,36,15,44]],["Nehemiah","16_Nehemiah","Neh",[11,20,32,23,19,19,73,18,38,39,36,47,31]],["Esther","17_Esther","Est",[22,23,15,17,14,14,10,17,32,3]],["Job","18_Job","Job",[22,13,26,21,27,30,21,22,35,22,20,25,28,22,35,22,16,21,29,29,34,30,17,25,6,14,23,28,25,31,40,22,33,37,16,33,24,41,30,24,34,17]],["Psalms","19_Psalms","Psa",[6,12,8,8,12,10,17,9,20,18,7,8,6,7,5,11,15,50,14,9,13,31,6,10,22,12,14,9,11,12,24,11,22,22,28,12,40,22,13,17,13,11,5,26,17,11,9,14,20,23,19,9,6,7,23,13,11,11,17,12,8,12,11,10,13,20,7,35,36,5,24,20,28,23,10,12,20,72,13,19,16,8,18,12,13,17,7,18,52,17,16,15,5,23,11,13,12,9,9,5,8,28,22,35,45,48,43,13,31,7,10,10,9,8,18,19,2,29,176,7,8,9,4,8,5,6,5,6,8,8,3,18,3,3,21,26,9,8,24,13,10,7,12,15,21,10,20,14,9,6]],["Proverbs","20_Proverbs","Pro",[33,22,35,27,23,35,27,36,18,32,31,28,25,35,33,33,28,24,29,30,31,29,35,34,28,28,27,28,27,33,31]],["Ecclesiastes","21_Ecclesiastes","Ecc",[18,26,22,16,20,12,29,17,18,20,10,14]],["Song of Songs","22_SongofSongs","Son",[17,17,11,16,16,13,13,14]],["Isaiah","23_Isaiah","Isa",[31,22,26,6,30,13,25,22,21,34,16,6,22,32,9,14,14,7,25,6,17,25,18,23,12,21,13,29,24,33,9,20,24,17,10,22,38,22,8,31,29,25,28,28,25,13,15,22,26,11,23,15,12,17,13,12,21,14,21,22,11,12,19,12,25,24]],["Jeremiah","24_Jeremiah","Jer",[19,37,25,31,31,30,34,22,26,25,23,17,27,22,21,21,27,23,15,18,14,30,40,10,38,24,22,17,32,24,40,44,26,22,19,32,21,28,18,16,18,22,13,30,5,28,7,47,39,46,64,34]],["Lamentations","25_Lamentations","Lam",[22,22,66,22,22]],["Ezekiel","26_Ezekiel","Eze",[28,10,27,17,17,14,27,18,11,22,25,28,23,23,8,63,24,32,14,49,32,31,49,27,17,21,36,26,21,26,18,32,33,31,15,38,28,23,29,49,26,20,27,31,25,24,23,35]],["Daniel","27_Daniel","Dan",[21,49,30,37,31,28,28,27,27,21,45,13]],["Hosea","28_Hosea","Hos",[11,23,5,19,15,11,16,14,17,15,12,14,16,9]],["Joel","29_Joel","Joe",[20,32,21]],["Amos","30_Amos","Amo",[15,16,15,13,27,14,17,14,15]],["Obadiah","31_Obadiah","Oba",[21]],["Jonah","32_Jonah","Jon",[17,10,10,11]],["Micah","33_Micah","Mic",[16,13,12,13,15,16,20]],["Nahum","34_Nahum","Nah",[15,13,19]],["Habakkuk","35_Habakkuk","Hab",[17,20,19]],["Zephaniah","36_Zephaniah","Zep",[18,15,20]],["Haggai","37_Haggai","Hag",[15,23]],["Zechariah","38_Zechariah","Zec",[21,13,10,14,11,15,14,23,17,12,17,14,9,21]],["Malachi","39_Malachi","Mal",[14,17,18,6]],["Matthew","40_Matthew","Mat",[25,23,17,25,48,34,29,34,38,42,30,50,58,36,39,28,27,35,30,34,46,46,39,51,46,75,66,20]],["Mark","41_Mark","Mar",[45,28,35,41,43,56,37,38,50,52,33,44,37,72,47,20]],["Luke","42_Luke","Luk",[80,52,38,44,39,49,50,56,62,42,54,59,35,35,32,31,37,43,48,47,38,71,56,53]],["John","43_John","Joh",[51,25,36,54,47,71,53,59,41,42,57,50,38,31,27,33,26,40,42,31,25]],["Acts","44_Acts","Act",[26,47,26,37,42,15,60,40,43,48,30,25,52,28,41,40,34,28,41,38,40,30,35,27,27,32,44,31]],["Romans","45_Romans","Rom",[32,29,31,25,21,23,25,39,33,21,36,21,14,23,33,27]],["1 Corinthians","46_1Corinthians","FCo",[31,16,23,21,13,20,40,13,27,33,34,31,13,40,58,24]],["2 Corinthians","47_2Corinthians","SCo",[24,17,18,18,21,18,16,24,15,18,33,21,14]],["Galatians","48_Galatians","Gal",[24,21,29,31,26,18]],["Ephesians","49_Ephesians","Eph",[23,22,21,32,33,24]],["Philippians","50_Philippians","Phi",[30,30,21,23]],["Colossians","51_Colossians","Col",[29,23,25,18]],["1 Thessalonians","52_1Thessalonians","FTh",[10,20,13,18,28]],["2 Thessalonians","53_2Thessalonians","STh",[12,17,18]],["1 Timothy","54_1Timothy","FTi",[20,15,16,16,25,21]],["2 Timothy","55_2Timothy","STi",[18,26,17,22]],["Titus","56_Titus","Tit",[16,15,15]],["Philemon","57_Philemon","Phm",[25]],["Hebrews","58_Hebrews","Heb",[14,18,19,16,14,20,28,13,28,39,40,29,25]],["James","59_James","Jam",[27,26,18,17,20]],["1 Peter","60_1Peter","FPe",[25,25,22,19,14]],["2 Peter","61_2Peter","SPe",[21,22,18]],["1 John","62_1John","FJo",[10,29,24,21,21]],["2 John","63_2John","SJo",[13]],["3 John","64_3John","TJo",[14]],["Jude","65_Jude","Jde",[25]],["Revelation","66_Revelation","Rev",[20,29,22,11,14,17,17,13,21,11,19,18,18,20,8,21,18,24,21,15,27,21]]];
+
+        // Book names in the other languages, in the same order as BIBLE_BOOKS (which holds the English ones)
+        const BIBLE_BOOK_NAMES = {
+            'zh-Hans': ['创世记', '出埃及记', '利未记', '民数记', '申命记', '约书亚记', '士师记', '路得记', '撒母耳记上', '撒母耳记下', '列王纪上', '列王纪下', '历代志上', '历代志下', '以斯拉记', '尼希米记', '以斯帖记', '约伯记', '诗篇', '箴言', '传道书', '雅歌', '以赛亚书', '耶利米书', '耶利米哀歌', '以西结书', '但以理书', '何西阿书', '约珥书', '阿摩司书', '俄巴底亚书', '约拿书', '弥迦书', '那鸿书', '哈巴谷书', '西番雅书', '哈该书', '撒迦利亚书', '玛拉基书', '马太福音', '马可福音', '路加福音', '约翰福音', '使徒行传', '罗马书', '哥林多前书', '哥林多后书', '加拉太书', '以弗所书', '腓立比书', '歌罗西书', '帖撒罗尼迦前书', '帖撒罗尼迦后书', '提摩太前书', '提摩太后书', '提多书', '腓利门书', '希伯来书', '雅各书', '彼得前书', '彼得后书', '约翰一书', '约翰二书', '约翰三书', '犹大书', '启示录'],
+            'es': ['Génesis', 'Éxodo', 'Levítico', 'Números', 'Deuteronomio', 'Josué', 'Jueces', 'Rut', '1 Samuel', '2 Samuel', '1 Reyes', '2 Reyes', '1 Crónicas', '2 Crónicas', 'Esdras', 'Nehemías', 'Ester', 'Job', 'Salmos', 'Proverbios', 'Eclesiastés', 'Cantar de los Cantares', 'Isaías', 'Jeremías', 'Lamentaciones', 'Ezequiel', 'Daniel', 'Oseas', 'Joel', 'Amós', 'Abdías', 'Jonás', 'Miqueas', 'Nahúm', 'Habacuc', 'Sofonías', 'Hageo', 'Zacarías', 'Malaquías', 'Mateo', 'Marcos', 'Lucas', 'Juan', 'Hechos', 'Romanos', '1 Corintios', '2 Corintios', 'Gálatas', 'Efesios', 'Filipenses', 'Colosenses', '1 Tesalonicenses', '2 Tesalonicenses', '1 Timoteo', '2 Timoteo', 'Tito', 'Filemón', 'Hebreos', 'Santiago', '1 Pedro', '2 Pedro', '1 Juan', '2 Juan', '3 Juan', 'Judas', 'Apocalipsis'],
+            'ko': ['창세기', '출애굽기', '레위기', '민수기', '신명기', '여호수아', '사사기', '룻기', '사무엘상', '사무엘하', '열왕기상', '열왕기하', '역대상', '역대하', '에스라', '느헤미야', '에스더', '욥기', '시편', '잠언', '전도서', '아가', '이사야', '예레미야', '예레미야애가', '에스겔', '다니엘', '호세아', '요엘', '아모스', '오바댜', '요나', '미가', '나훔', '하박국', '스바냐', '학개', '스가랴', '말라기', '마태복음', '마가복음', '누가복음', '요한복음', '사도행전', '로마서', '고린도전서', '고린도후서', '갈라디아서', '에베소서', '빌립보서', '골로새서', '데살로니가전서', '데살로니가후서', '디모데전서', '디모데후서', '디도서', '빌레몬서', '히브리서', '야고보서', '베드로전서', '베드로후서', '요한일서', '요한이서', '요한삼서', '유다서', '요한계시록'],
+        };
+        function bibleBookName(i) { return (BIBLE_BOOK_NAMES[currentLang] || [])[i] || BIBLE_BOOKS[i][0]; }
+
+        function fillBibleBooks(selected) {
+            const sel = document.getElementById('bibleBook');
+            sel.innerHTML = BIBLE_BOOKS.map((b, i) => `<option value="${i}">${bibleBookName(i)}</option>`).join('');
+            sel.value = selected;
+        }
 
         let biblePlaceMemory = null; // fallback when localStorage is unavailable
 
@@ -1848,6 +1940,10 @@
         }
 
         function bibleUrlFor(place) {
+            if (currentLang === 'zh-Hans') { // book number (1-66) / chapter ?verse=
+                if (!place) return BIBLE_BASE_ZH + '1/1';
+                return BIBLE_BASE_ZH + (place.book + 1) + '/' + place.chapter + (place.verse ? '?verse=' + place.verse : '');
+            }
             if (!place) return BIBLE_BASE;
             const [, file, abbr] = BIBLE_BOOKS[place.book];
             return BIBLE_BASE + file + '_' + place.chapter + '.htm' + (place.verse ? '#' + abbr + place.chapter + '-' + place.verse : '');
@@ -1877,7 +1973,7 @@
             const p = loadBiblePlace();
             const el = document.getElementById('biblePlaceSaved');
             document.getElementById('bibleOpenLink').href = bibleUrlFor(p);
-            el.textContent = p ? t('biblePlaceSaved', { place: BIBLE_BOOKS[p.book][0] + ' ' + p.chapter + (p.verse ? ':' + p.verse : '') }) : '';
+            el.textContent = p ? t('biblePlaceSaved', { place: bibleBookName(p.book) + ' ' + p.chapter + (p.verse ? ':' + p.verse : '') }) : '';
         }
 
         function saveBiblePlace() {
@@ -1888,22 +1984,21 @@
             };
             biblePlaceMemory = place;
             try { localStorage.setItem(BIBLE_PLACE_KEY, JSON.stringify(place)); } catch (e) {}
-            updateStorageMeter();
+            // updateStorageMeter();
             showSavedBiblePlace();
             document.getElementById('bibleFrame').src = bibleUrlFor(place);
         }
 
         function initBiblePlace() {
             const bookSel = document.getElementById('bibleBook');
-            bookSel.innerHTML = BIBLE_BOOKS.map((b, i) => `<option value="${i}">${b[0]}</option>`).join('');
             const p = loadBiblePlace();
-            bookSel.value = p ? p.book : 0;
+            fillBibleBooks(p ? p.book : 0);
             fillBibleSelect('bibleChapter', BIBLE_BOOKS[+bookSel.value][3].length, p ? p.chapter : 1);
             fillBibleSelect('bibleVerse', BIBLE_BOOKS[+bookSel.value][3][+document.getElementById('bibleChapter').value - 1], p && p.verse, 'bibleVerseNone');
             showSavedBiblePlace();
         }
         initBiblePlace();
-        updateStorageMeter();
+        // updateStorageMeter();
 
         // Tab Navigation
         function switchTab(tabId) {
@@ -2034,7 +2129,9 @@
 
         function canView(journey, key) {
             const sw = journey[key].sharedWith;
-            return sw.people.includes(VIEWER_ID) || sw.groups.includes(appData.profile.smallGroup);
+            const church = appData.profile.church ?? DEFAULT_CHURCH;
+            return sw.people.includes(VIEWER_ID) || (sw.churches || []).includes(church)
+                || sw.groups.includes(groupKey(church, appData.profile.smallGroup));
         }
 
         function visibleSections(journey) {
@@ -2092,7 +2189,7 @@
                 }
                 if (canView(j, 'milestones')) {
                     j.milestones.items.forEach(m => {
-                        add(m.dateAdded, 'milestones', t('feedGoalAdded', { name }), '📈');
+                        add(m.dateAdded, 'milestones', t('feedGoalAdded', { name }), '✨');
                         if (m.status === 'Achieved') add(m.dateAchieved, 'milestones', t('feedGoalAchieved', { name }), '🏆');
                     });
                 }
@@ -2178,8 +2275,9 @@
                     <h3 class="text-xl serif-font font-bold text-charcoal">${t('eventsTitle')}</h3>
                     ${appData.events.map(e => `
                         <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm">
-                            <h3 class="font-bold text-charcoal text-sm">${escapeHtml(e.title)}</h3>
-                            <p class="text-xs text-stone-600 mt-0.5">🕒 ${escapeHtml(e.time)} &nbsp;|&nbsp; 📍 ${escapeHtml(e.location)}</p>
+                            <p class="text-[11px] font-bold uppercase tracking-wide text-olive">${escapeHtml(e.church || DEFAULT_CHURCH)}</p>
+                            <h3 class="font-bold text-charcoal text-sm">${escapeHtml(t(`event${e.id}Title`))}</h3>
+                            <p class="text-xs text-stone-600 mt-0.5">🕒 ${t(`event${e.id}Time`)} &nbsp;|&nbsp; 📍 ${t('eventPlace')}</p>
                         </div>`).join('')}
                 </div>`;
         }
@@ -2318,8 +2416,8 @@
         }
 
         // ---- Topics (optional label on Journal, Goal and Prayer entries) ----
-        // topicFilters holds the topics ticked in each section's filter bar. Nothing ticked = show everything.
-        const topicFilters = { journals: new Set(), milestones: new Set(), prayers: new Set() };
+        // The topic picked in each section's dropdown. Empty = show everything.
+        const topicFilters = { journals: '', milestones: '', prayers: '' };
 
         function normalizeTopic(s) { return String(s ?? '').trim(); }
 
@@ -2328,40 +2426,33 @@
             return tp ? `<span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-stone-100 text-stone-600 border border-stone-200">${escapeHtml(tp)}</span>` : '';
         }
 
-        // Draws the multi-select topic chips for one section, using only the topics that exist in that section.
+        // Draws the topic dropdown for one section, using only the topics that exist in that section.
         function renderTopicFilter(sectionKey, items) {
             const el = document.getElementById(`${sectionKey}TopicFilter`);
             const topics = [...new Set(items.map(i => normalizeTopic(i.topic)).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-            const active = topicFilters[sectionKey];
-            [...active].forEach(tp => { if (!topics.includes(tp)) active.delete(tp); }); // forget topics that no longer exist
+            if (!topics.includes(topicFilters[sectionKey])) topicFilters[sectionKey] = ''; // forget a topic that no longer exists
             if (!topics.length) { el.innerHTML = ''; return; }
-            const chips = topics.map(tp => {
-                const on = active.has(tp);
-                return `<button type="button" data-topic="${escapeHtml(tp)}" onclick="toggleTopicFilter('${sectionKey}', this.dataset.topic)" aria-pressed="${on}" class="text-xs px-3 py-1 rounded-full border transition ${on ? 'bg-olive text-white border-olive' : 'bg-white text-stone-600 border-stone-300 hover:border-olive'}">${escapeHtml(tp)}</button>`;
-            }).join('');
-            const clear = active.size ? `<button type="button" onclick="clearTopicFilter('${sectionKey}')" class="text-xs text-stone-500 underline px-2">${t('clearTopics')}</button>` : '';
-            el.innerHTML = `<span class="text-xs font-bold text-stone-500 uppercase mr-1">${t('filterByTopic')}</span>${chips}${clear}`;
+            const options = topics.map(tp => `<option value="${escapeHtml(tp)}"${tp === topicFilters[sectionKey] ? ' selected' : ''}>${escapeHtml(tp)}</option>`).join('');
+            el.innerHTML = `
+                <label for="${sectionKey}TopicSelect" class="text-xs font-bold text-stone-500 uppercase mr-1">${t('filterByTopic')}</label>
+                <select id="${sectionKey}TopicSelect" onchange="setTopicFilter('${sectionKey}', this.value)" class="max-w-[12rem] bg-white border border-stone-300 rounded-lg px-2 py-1.5 text-sm text-charcoal">
+                    <option value="">${t('allTopics')}</option>${options}
+                </select>`;
         }
 
-        function toggleTopicFilter(sectionKey, topic) {
-            const s = topicFilters[sectionKey];
-            if (s.has(topic)) s.delete(topic); else s.add(topic);
+        function setTopicFilter(sectionKey, topic) {
+            topicFilters[sectionKey] = topic;
             render();
+            document.getElementById(`${sectionKey}TopicSelect`).focus({ preventScroll: true });
         }
 
-        function clearTopicFilter(sectionKey) {
-            topicFilters[sectionKey].clear();
-            render();
-        }
-
-        // Keeps entries whose topic matches any ticked topic. Nothing ticked = all entries.
         function applyTopicFilter(sectionKey, items) {
-            const s = topicFilters[sectionKey];
-            return s.size ? items.filter(i => s.has(normalizeTopic(i.topic))) : items;
+            const topic = topicFilters[sectionKey];
+            return topic ? items.filter(i => normalizeTopic(i.topic) === topic) : items;
         }
 
         function emptyFor(sectionKey, emptyKey) {
-            return topicFilters[sectionKey].size ? t('noTopicMatch') : t(emptyKey);
+            return topicFilters[sectionKey] ? t('noTopicMatch') : t(emptyKey);
         }
 
         // Render Data to UI
@@ -2384,9 +2475,17 @@
             // An uploaded photo is stored as a data URL; keep that long text out of the URL box
             document.getElementById('profilePicture').value = (p.profilePicture || '').startsWith('data:') ? '' : (p.profilePicture || '');
             document.getElementById('profileYearBorn').value = p.yearBorn || '';
+            // Anything not in the list (nothing saved yet, or typed when this was a text box) shows the default
+            const churchSelect = document.getElementById('profileChurch');
+            churchSelect.value = [...churchSelect.options].some(o => o.value === p.church) ? p.church : DEFAULT_CHURCH;
             document.getElementById('profileYearSaved').value = p.yearSaved || '';
             document.getElementById('profileYearBaptized').value = p.yearBaptized || '';
-            document.getElementById('profileSmallGroup').value = SMALL_GROUPS.includes(p.smallGroup) ? p.smallGroup : 'Other';
+            // The named small groups belong to The Church in Edison; any other choice offers only "Other"
+            const groupChoices = churchSelect.value === DEFAULT_CHURCH ? SMALL_GROUPS : ['Other'];
+            if (!groupChoices.includes(p.smallGroup)) p.smallGroup = 'Other';
+            const groupSelect = document.getElementById('profileSmallGroup');
+            groupSelect.innerHTML = groupChoices.map(g => `<option value="${g}">${groupName(g)}</option>`).join('');
+            groupSelect.value = p.smallGroup;
             document.getElementById('profilePhone').value = p.phoneNumber || '';
             document.getElementById('profileBibleFreq').value = p.bibleReadingFreq || 'Weekly';
             document.getElementById('profileSpeakingFreq').value = p.speakingLeadingFreq || 'Weekly';
@@ -2394,11 +2493,6 @@
             document.getElementById('profileFunctionInBody').value = p.functionInBody || '';
 
             updateProfileCalculatedLabels();
-
-            // Update "Sharing With" button labels for each section
-            SHARING_SECTIONS.forEach(key => {
-                document.getElementById(`sharingSummary-${key}`).textContent = sharingSummary(appData[key]);
-            });
 
             // Populate My Christian Life Inputs
             const cl = appData.christianLife || {};
@@ -2441,16 +2535,7 @@
             // Render Journals (No Titles)
             renderTopicFilter('journals', appData.journals.items);
             const journalList = document.getElementById('journalList');
-            journalList.innerHTML = renderYearGroups(applyTopicFilter('journals', appData.journals.items), j => `
-                <div class="bg-white p-5 rounded-xl border border-stone-200 shadow-sm space-y-3">
-                    <p class="text-sm text-stone-700 whitespace-pre-line leading-relaxed ${j.hasImage ? 'italic' : ''}">${linkifyText(j.content)}</p>
-                    ${j.hasImage ? entryImageHtml(j.id) : ''}
-                    <div class="pt-3 border-t border-stone-100 flex justify-between items-center text-xs">
-                        <span class="flex items-center gap-2 flex-wrap"><span class="text-stone-400 font-medium">${j.dateAdded}</span>${topicBadge(j.topic)}</span>
-                        <button onclick="confirmPermanentDelete(() => deleteJournal(${j.id}))" class="text-xs text-red-500 hover:bg-red-50 px-2 py-1.5 rounded">${t('delete')}</button>
-                    </div>
-                </div>
-            `, j => j.dateAdded, 'journals', emptyFor('journals', 'journalsEmpty'));
+            journalList.innerHTML = renderYearGroups(applyTopicFilter('journals', appData.journals.items), journalCardHtml, j => j.dateAdded, 'journals', emptyFor('journals', 'journalsEmpty'));
 
             // Sort and Render Spiritual Goals
             const goals = [...appData.milestones.items].sort((a, b) => {
@@ -2521,8 +2606,9 @@
             eventsList.innerHTML = appData.events.map(e => `
                 <div class="bg-white p-4 rounded-xl border border-stone-200 shadow-sm flex justify-between items-center">
                     <div>
-                        <h3 class="font-bold text-charcoal text-sm">${e.title}</h3>
-                        <p class="text-xs text-stone-600 mt-0.5">🕒 ${e.time} &nbsp;|&nbsp; 📍 ${e.location}</p>
+                        <p class="text-[11px] font-bold uppercase tracking-wide text-olive">${escapeHtml(e.church || DEFAULT_CHURCH)}</p>
+                        <h3 class="font-bold text-charcoal text-sm">${t(`event${e.id}Title`)}</h3>
+                        <p class="text-xs text-stone-600 mt-0.5">🕒 ${t(`event${e.id}Time`)} &nbsp;|&nbsp; 📍 ${t('eventPlace')}</p>
                     </div>
                     <div class="flex items-center space-x-2">
                         ${CHURCH_MAPS_EVENT_IDS.includes(e.id) ? `<a href="${CHURCH_MAPS_URL}" target="_blank" rel="noopener noreferrer" class="text-xs bg-white text-charcoal border border-stone-300 px-3 py-1.5 rounded-lg font-medium hover:border-olive transition whitespace-nowrap">📍 ${t('maps')}</a>` : ''}
@@ -2549,7 +2635,9 @@
 
         function updateProfileField(field, value) {
             appData.profile[field] = value;
-            saveData(false);
+            // A new church changes which small groups are offered, so redraw
+            saveData(field === 'church');
+            if (field === 'church') saveData(false); // keep the small group the redraw settled on
             updateProfileCalculatedLabels();
         }
 
@@ -2602,63 +2690,113 @@
         let sharingSection = null;
         let sharingOpenGroups = new Set();
 
+        // Sharing has three levels: church, then small group, then person. A group is stored under its
+        // bare name for The Church in Edison (as before) and as "Church|Group" for any other church.
+        const CHURCHES = [DEFAULT_CHURCH, 'Iglesia Torre Fuerte'];
+        function churchGroups(church) { return church === DEFAULT_CHURCH ? SMALL_GROUPS : ['Other']; }
+        function groupKey(church, group) { return church === DEFAULT_CHURCH ? group : `${church}|${group}`; }
+        function churchMembers(church) { return appData.members.filter(m => (m.church || DEFAULT_CHURCH) === church); }
+
+        // True if any small group or person inside the church is picked
+        function hasPicksInChurch(draft, church) {
+            return churchGroups(church).some(g => draft.groups.includes(groupKey(church, g)))
+                || churchMembers(church).some(m => draft.people.includes(m.id));
+        }
+
         function openSharingModal(key) {
             sharingSection = key;
             const sw = appData[key].sharedWith;
-            sharingDraft = { groups: [...sw.groups], people: [...sw.people] };
-            sharingOpenGroups = new Set(SMALL_GROUPS);
+            sharingDraft = { churches: [...(sw.churches || [])], groups: [...sw.groups], people: [...sw.people] };
+            // Describes what is saved now, so it stays put while boxes are being ticked
+            document.getElementById('sharingNoOneNote').classList.toggle('hidden', isSharing(appData[key]));
+            // Churches start closed unless something inside is picked; their small groups start open
+            sharingOpenGroups = new Set(CHURCHES.flatMap(c => churchGroups(c).map(g => groupKey(c, g))));
+            CHURCHES.filter(c => hasPicksInChurch(sharingDraft, c)).forEach(c => sharingOpenGroups.add(c));
             document.getElementById('sharingTitle').textContent = t('sharingTitle', { section: sectionLabel(key) });
             renderSharingList();
             openModal('sharingModal');
         }
 
         function toggleSharingAll(checked) {
-            sharingDraft = { groups: checked ? [...SMALL_GROUPS] : [], people: [] };
+            sharingDraft = { churches: checked ? [...CHURCHES] : [], groups: [], people: [] };
             renderSharingList();
+        }
+
+        function renderSharingGroup(church, g) {
+            const d = sharingDraft;
+            const key = groupKey(church, g);
+            const members = churchMembers(church)
+                .filter(m => m.group === g)
+                .sort((a, b) => a.name.localeCompare(b.name));
+            const churchChecked = d.churches.includes(church);
+            const groupChecked = churchChecked || d.groups.includes(key);
+            const rows = members.map(m => {
+                const checked = groupChecked || d.people.includes(m.id);
+                return `
+                    <label class="flex items-center space-x-3 px-4 py-2 pl-20 hover:bg-stone-50 ${groupChecked ? 'opacity-60' : 'cursor-pointer'}">
+                        <input type="checkbox" class="rounded text-olive focus:ring-olive" ${checked ? 'checked' : ''} ${groupChecked ? 'disabled' : ''} onchange="toggleSharingPerson('${m.id}', this.checked)">
+                        <span class="text-sm text-charcoal">${escapeHtml(m.name)}</span>
+                    </label>`;
+            }).join('');
+            return `
+                <details class="border-t border-stone-100" ${sharingOpenGroups.has(key) ? 'open' : ''} ontoggle="setSharingGroupOpen('${key}', this.open)">
+                    <summary class="flex items-center justify-between px-4 py-3 pl-10 cursor-pointer select-none">
+                        <span class="flex items-center space-x-3">
+                            <input type="checkbox" class="rounded text-olive focus:ring-olive" ${groupChecked ? 'checked' : ''} ${churchChecked ? 'disabled' : ''} onclick="event.stopPropagation()" onchange="toggleSharingGroup('${key}', this.checked)">
+                            <span class="text-sm font-semibold text-charcoal">${groupName(g)}</span>
+                        </span>
+                        <span class="text-xs text-stone-500">${countMembers(members.length)}</span>
+                    </summary>
+                    ${rows || `<p class="px-4 py-2 pl-20 text-xs text-stone-500">${t('noMembers')}</p>`}
+                </details>`;
         }
 
         function renderSharingList() {
             const d = sharingDraft;
-            const allChecked = SMALL_GROUPS.every(g => d.groups.includes(g));
+            const allChecked = CHURCHES.every(c => d.churches.includes(c));
             const everyoneRow = `
                 <label class="flex items-center space-x-3 px-4 py-3 bg-stoneBg border-b border-stone-200 cursor-pointer select-none">
                     <input type="checkbox" class="rounded text-olive focus:ring-olive" ${allChecked ? 'checked' : ''} onchange="toggleSharingAll(this.checked)">
                     <span class="text-sm font-bold text-charcoal">${t('sharingEveryone')}</span>
                 </label>`;
-            document.getElementById('sharingList').innerHTML = everyoneRow + SMALL_GROUPS.map(g => {
-                const members = appData.members
-                    .filter(m => m.group === g)
-                    .sort((a, b) => a.name.localeCompare(b.name));
-                const groupChecked = d.groups.includes(g);
-                const rows = members.map(m => {
-                    const checked = groupChecked || d.people.includes(m.id);
-                    return `
-                        <label class="flex items-center space-x-3 px-4 py-2 pl-12 hover:bg-stone-50 ${groupChecked ? 'opacity-60' : 'cursor-pointer'}">
-                            <input type="checkbox" class="rounded text-olive focus:ring-olive" ${checked ? 'checked' : ''} ${groupChecked ? 'disabled' : ''} onchange="toggleSharingPerson('${m.id}', this.checked)">
-                            <span class="text-sm text-charcoal">${escapeHtml(m.name)}</span>
-                        </label>`;
-                }).join('');
+            const list = document.getElementById('sharingList');
+            list.innerHTML = everyoneRow + CHURCHES.map(church => {
+                const checked = d.churches.includes(church);
+                // A dash in the box shows that only part of a closed church is picked
+                const partly = !checked && hasPicksInChurch(d, church);
                 return `
-                    <details class="border-b border-stone-200" ${sharingOpenGroups.has(g) ? 'open' : ''} ontoggle="setSharingGroupOpen('${g}', this.open)">
+                    <details class="border-b border-stone-200" ${sharingOpenGroups.has(church) ? 'open' : ''} ontoggle="setSharingGroupOpen('${church}', this.open)">
                         <summary class="flex items-center justify-between px-4 py-3 bg-stoneBg cursor-pointer select-none">
                             <span class="flex items-center space-x-3">
-                                <input type="checkbox" class="rounded text-olive focus:ring-olive" ${groupChecked ? 'checked' : ''} onclick="event.stopPropagation()" onchange="toggleSharingGroup('${g}', this.checked)">
-                                <span class="text-sm font-bold text-charcoal">${groupName(g)}</span>
+                                <input type="checkbox" class="rounded text-olive focus:ring-olive" ${checked ? 'checked' : ''} ${partly ? 'data-partly' : ''} onclick="event.stopPropagation()" onchange="toggleSharingChurch('${church}', this.checked)">
+                                <span class="text-sm font-bold text-charcoal">${church}</span>
                             </span>
-                            <span class="text-xs text-stone-500">${countMembers(members.length)}</span>
+                            <span class="text-xs text-stone-500">${countMembers(churchMembers(church).length)}</span>
                         </summary>
-                        ${rows || `<p class="px-4 py-2 pl-12 text-xs text-stone-500">${t('noMembers')}</p>`}
+                        ${churchGroups(church).map(g => renderSharingGroup(church, g)).join('')}
                     </details>`;
             }).join('');
+            list.querySelectorAll('[data-partly]').forEach(box => { box.indeterminate = true; });
         }
 
         function setSharingGroupOpen(g, isOpen) {
             if (isOpen) sharingOpenGroups.add(g); else sharingOpenGroups.delete(g);
         }
 
-        function toggleSharingGroup(g, checked) {
-            sharingDraft.groups = sharingDraft.groups.filter(x => x !== g);
-            if (checked) sharingDraft.groups.push(g);
+        // Picking a whole church replaces any narrower picks inside it
+        function toggleSharingChurch(church, checked) {
+            const keys = churchGroups(church).map(g => groupKey(church, g));
+            const ids = churchMembers(church).map(m => m.id);
+            sharingDraft.churches = sharingDraft.churches.filter(x => x !== church);
+            sharingDraft.groups = sharingDraft.groups.filter(x => !keys.includes(x));
+            sharingDraft.people = sharingDraft.people.filter(x => !ids.includes(x));
+            if (checked) sharingDraft.churches.push(church);
+            renderSharingList();
+        }
+
+        function toggleSharingGroup(key, checked) {
+            sharingDraft.groups = sharingDraft.groups.filter(x => x !== key);
+            if (checked) sharingDraft.groups.push(key);
             renderSharingList();
         }
 
@@ -2669,7 +2807,8 @@
         }
 
         function saveSharing() {
-            appData[sharingSection].sharedWith = { groups: [...sharingDraft.groups], people: [...sharingDraft.people] };
+            const { churches, groups, people } = sharingDraft;
+            appData[sharingSection].sharedWith = { churches: [...churches], groups: [...groups], people: [...people] };
             closeModal('sharingModal');
             saveData();
         }
@@ -2951,14 +3090,47 @@
         function shownImageHtml(id) {
             let src = null;
             try { src = localStorage.getItem(IMAGE_KEY_PREFIX + id); } catch (e) {}
-            return src
-                ? `<img src="${escapeHtml(src)}" alt="" class="max-w-full h-auto mx-auto rounded-lg">`
+            const url = !src && appData.journals.items.find(e => e.id === id)?.imageUrl;
+            return src || url
+                ? `<img src="${escapeHtml(src || url)}" alt="" onerror="showImageUnavailable(this)" class="max-w-full h-auto mx-auto rounded-lg">`
                 : `<p class="text-xs text-stone-500">${t('imageMissing')}</p>`;
+        }
+
+        function showImageUnavailable(img) {
+            img.outerHTML = `<p class="text-xs text-stone-500">${t('imageUnavailable')}</p>`;
         }
 
         function showEntryImage(id) {
             revealedImages.add(id);
             document.getElementById('entryImage-' + id).innerHTML = shownImageHtml(id);
+        }
+
+        // ---- Journal cards: each can be minimized to just its date and Delete button ----
+        const minimizedEntries = new Set(); // for this visit only
+
+        function journalCardHtml(j) {
+            const small = minimizedEntries.has(j.id);
+            const label = t(small ? 'maximizeEntry' : 'minimizeEntry');
+            const icon = small ? '<path d="M5 12h14M12 5v14"/>' : '<path d="M5 12h14"/>';
+            return `
+                <div class="relative bg-white rounded-xl border border-stone-200 shadow-sm ${small ? 'py-3 pl-5 pr-12' : 'p-5 space-y-3'}">
+                    <button type="button" id="toggleEntry-${j.id}" onclick="toggleEntry(${j.id})" aria-label="${label}" title="${label}" aria-expanded="${!small}" class="absolute top-3 right-3 w-7 h-7 flex items-center justify-center rounded text-stone-500 hover:bg-stone-100">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${icon}</svg>
+                    </button>
+                    ${small ? '' : `
+                    <p class="text-sm text-stone-700 whitespace-pre-line leading-relaxed pr-8 ${j.hasImage ? 'italic' : ''}">${linkifyText(j.content)}</p>
+                    ${j.hasImage ? entryImageHtml(j.id) : ''}`}
+                    <div class="${small ? '' : 'pt-3 border-t border-stone-100 '}flex justify-between items-center text-xs">
+                        <span class="flex items-center gap-2 flex-wrap"><span class="text-stone-400 font-medium">${j.dateAdded}</span>${small ? '' : topicBadge(j.topic)}</span>
+                        <button onclick="confirmPermanentDelete(() => deleteJournal(${j.id}))" class="text-xs text-red-500 hover:bg-red-50 px-2 py-1.5 rounded">${t('delete')}</button>
+                    </div>
+                </div>`;
+        }
+
+        function toggleEntry(id) {
+            if (!minimizedEntries.delete(id)) minimizedEntries.add(id);
+            render();
+            document.getElementById('toggleEntry-' + id).focus({ preventScroll: true });
         }
 
         function saveJournalEntry() {
@@ -2995,7 +3167,7 @@
             if (!saveData(false)) {
                 appData.journals.items.shift();
                 if (isImage) localStorage.removeItem(IMAGE_KEY_PREFIX + entry.id);
-                updateStorageMeter();
+                // updateStorageMeter();
                 return;
             }
 
@@ -3005,6 +3177,140 @@
             setEntryType('text');
             closeModal('journalModal');
             render();
+        }
+
+        // ---- Journal export ----
+        // Stand-in for every uploaded image until entries map to their own S3 locations
+        const IMAGE_EXPORT_URL = 'https://www.walk-with-the-lord.com/images/image-799';
+
+        // Every value is quoted so commas, quotes and line breaks in an entry stay in one cell
+        function journalCsv() {
+            const rows = [['date', 'entry_type', 'content', 'topic', 'description']];
+            // Newest date first; entries from the same day keep their newest-added-first order
+            [...appData.journals.items].sort((a, b) => b.dateAdded.localeCompare(a.dateAdded)).forEach(e => rows.push(e.hasImage
+                ? [e.dateAdded, 'Image', e.imageUrl || IMAGE_EXPORT_URL, e.topic, e.content]
+                : [e.dateAdded, 'Text', e.content, e.topic, '']));
+            return rows.map(row => row.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
+        }
+
+        function exportJournalCsv() {
+            // The leading byte order mark makes Excel read non-English text correctly
+            const url = URL.createObjectURL(new Blob(['\uFEFF' + journalCsv()], { type: 'text/csv;charset=utf-8' }));
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `faith-journal-${new Date().toISOString().split('T')[0]}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        // ---- Journal import (same columns as the export) ----
+        const CSV_COLUMNS = ['date', 'entry_type', 'content', 'topic', 'description'];
+
+        // Splits CSV text into rows of cells, allowing quoted cells with commas, quotes and line breaks
+        function parseCsv(text) {
+            const rows = [];
+            let row = [], cell = '', quoted = false;
+            text = text.replace(/^\uFEFF/, '');
+            for (let i = 0; i < text.length; i++) {
+                const c = text[i];
+                if (quoted) {
+                    if (c !== '"') cell += c;
+                    else if (text[i + 1] === '"') { cell += '"'; i++; }
+                    else quoted = false;
+                } else if (c === '"' && !cell) quoted = true;
+                else if (c === ',') { row.push(cell); cell = ''; }
+                else if (c === '\n' || c === '\r') {
+                    if (c === '\r' && text[i + 1] === '\n') i++;
+                    row.push(cell); rows.push(row); row = []; cell = '';
+                } else cell += c;
+            }
+            if (cell || row.length) { row.push(cell); rows.push(row); }
+            return rows.filter(r => r.some(v => v.trim()));
+        }
+
+        // Returns YYYY-MM-DD, or null. Also accepts M/D/YYYY, which Excel writes when it re-saves a CSV.
+        function parseCsvDate(value) {
+            const v = value.trim();
+            let m = v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+            if (!m) {
+                const us = v.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+                if (!us) return null;
+                m = [v, us[3], us[1], us[2]];
+            }
+            const iso = `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+            const d = new Date(iso + 'T00:00:00Z');
+            return !isNaN(d) && d.toISOString().startsWith(iso) ? iso : null; // rejects e.g. February 30
+        }
+
+        // Two entries count as the same if their date, type, wording and topic all match
+        function entryKey(e) {
+            return JSON.stringify([e.dateAdded, !!e.hasImage, e.content.replace(/\r\n?/g, '\n').trim(), e.topic || '']);
+        }
+
+        // Adds the file's entries to the journal; nothing already there is changed or removed
+        async function importJournalCsv(input) {
+            const file = input.files && input.files[0];
+            input.value = ''; // lets the same file be picked again
+            if (!file) return;
+            let rows;
+            try {
+                rows = parseCsv(await file.text());
+            } catch (e) {
+                rows = [];
+            }
+            const header = (rows.shift() || []).map(h => h.trim().toLowerCase());
+            const at = CSV_COLUMNS.map(name => header.indexOf(name));
+            if (at.includes(-1)) {
+                alert(t('importBadFile'));
+                return;
+            }
+
+            const existing = {};
+            appData.journals.items.forEach(e => { existing[entryKey(e)] = (existing[entryKey(e)] || 0) + 1; });
+            const added = [];
+            let duplicates = 0, invalid = 0;
+            let id = Math.max(Date.now(), ...appData.journals.items.map(e => e.id + 1));
+            rows.forEach(row => {
+                const [date, type, content, topic, description] = at.map(i => row[i] || '');
+                const kind = type.trim().toLowerCase();
+                const isImage = kind === 'image';
+                const entry = {
+                    id,
+                    content: (isImage ? description : content).trim(),
+                    dateAdded: parseCsvDate(date),
+                    topic: normalizeTopic(topic.slice(0, 60))
+                };
+                if (isImage) {
+                    entry.hasImage = true;
+                    entry.imageUrl = content.trim();
+                }
+                if (!entry.dateAdded || !entry.content || (!isImage && kind !== 'text') || (isImage && !/^https:\/\/\S+$/i.test(entry.imageUrl))) {
+                    invalid++;
+                    return;
+                }
+                const key = entryKey(entry);
+                if (existing[key]) {
+                    existing[key]--;
+                    duplicates++;
+                    return;
+                }
+                added.push(entry);
+                id++;
+            });
+
+            if (added.length) {
+                const before = appData.journals.items;
+                appData.journals.items = [...added, ...before].sort((a, b) => b.dateAdded.localeCompare(a.dateAdded));
+                if (!saveData(false)) { // storage full: keep the journal as it was
+                    appData.journals.items = before;
+                    // updateStorageMeter();
+                    return;
+                }
+                render();
+            }
+            alert(t('importResult', { n: added.length, d: duplicates, x: invalid }));
         }
 
         function saveGoalEntry() {
@@ -3062,7 +3368,7 @@
 
         function saveMusicPaused() {
             try { localStorage.setItem(MUSIC_STORAGE_KEY, musicPaused ? '1' : '0'); } catch (e) { /* storage unavailable */ }
-            updateStorageMeter();
+            // updateStorageMeter();
         }
 
         function updateSoundIcon() {
