@@ -675,8 +675,9 @@
         // Picks today's verse by day of the year (Dec 31 in a leap year reuses day 365)
         function dailyVerse() {
             const now = new Date();
-            const dayOfYear = Math.floor((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(now.getFullYear(), 0, 0)) / 86400000);
-            const [ref, text] = DAILY_VERSES[(dayOfYear - 1) % DAILY_VERSES.length];
+            // Count calendar days in UTC: local midnights are an hour off during daylight saving time
+            const dayOfYear = (Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(now.getFullYear(), 0, 0)) / 86400000;
+            const [ref, text] = DAILY_VERSES[Math.min(dayOfYear, DAILY_VERSES.length) - 1];
             return { ref, text };
         }
 
